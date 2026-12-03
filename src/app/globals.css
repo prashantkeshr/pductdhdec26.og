@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #c9a84c;
+  --gold-dim: #a68b3a;
+  --gold-glow: #c9a84c30;
+  --navy: #0a1628;
+  --void: #050d1a;
+  --white: #ffffff;
+  --muted: #b8c5d6;
+  --dim: #6b7f96;
+  --surface: #0d1f36;
+  --border: rgba(255, 255, 255, 0.07);
+}
+
+@theme inline {
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+  --color-void: var(--void);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-surface: var(--surface);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1);   opacity: 0.4; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.6s ease both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--void);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--void);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: #2a3a4a; border-radius: 3px; }
+
+/* Hero entrance — CSS-only, no JS needed */
+.hero-word {
+  display: inline-block;
+  animation: var(--animate-fade-up);
+}
+.hero-word:nth-child(1) { animation-delay: 0.05s; }
+.hero-word:nth-child(2) { animation-delay: 0.12s; }
+.hero-word:nth-child(3) { animation-delay: 0.19s; }
+.hero-word:nth-child(4) { animation-delay: 0.26s; }
+.hero-word:nth-child(5) { animation-delay: 0.33s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word { animation: none; }
+}
+
+/* Gold shimmer text */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    #f5d980 40%,
+    var(--gold) 60%,
+    #a68b3a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Glass surface */
+.glass {
+  background: rgba(13, 31, 54, 0.6);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--border);
+}
+
+/* Category color accent bar */
+.accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
