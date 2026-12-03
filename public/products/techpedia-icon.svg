@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#08111a"/>
+  <!-- Knowledge globe outline -->
+  <circle cx="32" cy="30" r="16" stroke="#64a0c8" stroke-width="2" fill="none" opacity="0.9"/>
+  <!-- Latitude lines -->
+  <ellipse cx="32" cy="30" rx="10" ry="16" stroke="#64a0c8" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- Horizontal meridian -->
+  <line x1="16" y1="30" x2="48" y2="30" stroke="#64a0c8" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Top arc -->
+  <path d="M24 18 Q32 14 40 18" stroke="#64a0c8" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Bottom arc -->
+  <path d="M24 42 Q32 46 40 42" stroke="#64a0c8" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Search dot / magnify -->
+  <circle cx="45" cy="48" r="6" fill="#08111a" stroke="#64a0c8" stroke-width="2"/>
+  <line x1="49.5" y1="52.5" x2="53" y2="56" stroke="#64a0c8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="45" cy="48" r="2.5" fill="#64a0c8" opacity="0.5"/>
+</svg>

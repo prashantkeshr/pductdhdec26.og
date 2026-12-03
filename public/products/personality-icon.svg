@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#120a10"/>
+  <!-- Person head -->
+  <circle cx="32" cy="22" r="9" fill="rgba(212,123,171,0.15)" stroke="#d47bab" stroke-width="2"/>
+  <!-- Person body arc -->
+  <path d="M14 52 C14 40 50 40 50 52" stroke="#d47bab" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Inner mind sparkle -->
+  <path d="M32 16 L33 19 L32 22 L31 19Z" fill="#d47bab" opacity="0.7"/>
+  <circle cx="36" cy="20" r="1.5" fill="#d47bab" opacity="0.5"/>
+  <circle cx="28" cy="20" r="1.5" fill="#d47bab" opacity="0.5"/>
+  <!-- Growth sparks -->
+  <path d="M44 18 L46 14 M46 14 L44 15 M46 14 L47 16" stroke="#d47bab" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M20 18 L18 14 M18 14 L20 15 M18 14 L17 16" stroke="#d47bab" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#100a05"/>
+  <!-- Activity pulse line -->
+  <polyline points="10,36 18,36 22,22 26,42 30,28 34,36 38,36 42,24 46,36 54,36"
+    stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Trophy cup outline -->
+  <path d="M26 46 L38 46 M32 42 L32 46" stroke="#f97316" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M24 48 L40 48" stroke="#f97316" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <!-- Star above pulse -->
+  <path d="M32 10 L33.5 14 L38 14 L34.5 16.5 L36 21 L32 18.5 L28 21 L29.5 16.5 L26 14 L30.5 14Z"
+    fill="#f97316" opacity="0.3"/>
+</svg>

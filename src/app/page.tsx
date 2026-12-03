@@ -60,33 +60,30 @@ function Nav({ minimal }: { minimal?: boolean }) {
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
 function Hero() {
-  const featured = products.filter((p) => p.featured);
-  const grid = products.filter((_, i) => i < 12);
-
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-14">
-      {/* Background blobs */}
+    <section className="relative overflow-hidden pt-14" style={{ minHeight: "100svh", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      {/* Background */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-[-5%] left-[25%] w-[700px] h-[700px] rounded-full blur-[200px]"
-          style={{ background: "rgba(201,168,76,0.06)" }} />
-        <div className="absolute top-[30%] right-[0%] w-[500px] h-[500px] rounded-full blur-[180px]"
+        <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full blur-[180px]"
+          style={{ background: "rgba(201,168,76,0.07)" }} />
+        <div className="absolute top-[40%] right-[-5%] w-[500px] h-[500px] rounded-full blur-[160px]"
           style={{ background: "rgba(145,104,224,0.07)" }} />
-        <div className="absolute bottom-[0%] left-[-5%] w-[400px] h-[400px] rounded-full blur-[160px]"
+        <div className="absolute bottom-[5%] left-[-5%] w-[400px] h-[400px] rounded-full blur-[150px]"
           style={{ background: "rgba(46,168,168,0.06)" }} />
-        <svg className="absolute inset-0 w-full h-full opacity-30" aria-hidden>
+        <svg className="absolute inset-0 w-full h-full" aria-hidden>
           <defs>
             <pattern id="g" width="52" height="52" patternUnits="userSpaceOnUse">
-              <path d="M52 0L0 0 0 52" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
+              <path d="M52 0L0 0 0 52" fill="none" stroke="rgba(255,255,255,0.025)" strokeWidth="0.5"/>
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#g)"/>
         </svg>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left */}
-        <div>
-          <div className="flex items-center gap-2 mb-7">
+      <div className="relative max-w-7xl mx-auto px-6 w-full" style={{ paddingTop: "clamp(3rem,8vh,6rem)", paddingBottom: "clamp(2rem,6vh,5rem)" }}>
+        {/* Headline row */}
+        <div className="mb-10">
+          <div className="flex items-center gap-2 mb-6">
             {Object.values(CATEGORY_COLORS).map((c, i) => (
               <span key={i} className="rounded-full" style={{ background: c, width: 7, height: 7, opacity: 0.8, display: "block" }}/>
             ))}
@@ -94,82 +91,110 @@ function Hero() {
               products.dhurta.org
             </span>
           </div>
-          <h1 className="font-semibold leading-[1.06] tracking-tight mb-6"
-            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(3rem,6vw,5.2rem)", color: "#fff" }}>
-            <span className="hero-word block">16 products.</span>
-            <span className="hero-word block text-shimmer">One universe.</span>
-          </h1>
-          <p className="text-lg leading-relaxed mb-10 max-w-md" style={{ color: "#b8c5d6" }}>
-            Apps, platforms, tools, developer utilities, media, research, and books — all built
-            privacy-first, all crafted to last.
-          </p>
-          <div className="flex flex-wrap gap-7 mb-10">
-            {[
-              { n: products.filter(p => p.status === "live").length,   l: "Live" },
-              { n: products.filter(p => p.status === "beta").length,   l: "In beta" },
-              { n: products.filter(p => p.status === "coming-soon").length, l: "Coming soon" },
-            ].map(({ n, l }) => (
-              <div key={l}>
-                <div className="text-3xl font-bold text-white tabular-nums"
-                  style={{ fontFamily: "var(--font-display)" }}>{n}</div>
-                <div className="text-[12px] mt-0.5" style={{ color: "#6b7f96" }}>{l}</div>
-              </div>
-            ))}
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+            <div>
+              <h1 className="font-semibold leading-[1.06] tracking-tight mb-4"
+                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.8rem,5.5vw,5rem)", color: "#fff" }}>
+                <span className="hero-word block">16 products.</span>
+                <span className="hero-word block text-shimmer">One universe.</span>
+              </h1>
+              <p className="leading-relaxed max-w-sm"
+                style={{ color: "#6b7f96", fontSize: "clamp(0.9rem,1.4vw,1rem)" }}>
+                Apps, platforms, tools, developer utilities, media, research, and books — built privacy-first, crafted to last.
+              </p>
+            </div>
+            <div className="flex items-end justify-start lg:justify-end gap-10 lg:pb-1">
+              {[
+                { n: products.filter(p => p.status === "live").length,   l: "Live", dot: "#34d399" },
+                { n: products.filter(p => p.status === "beta").length,   l: "In beta", dot: "#fbbf24" },
+                { n: products.filter(p => p.status === "coming-soon").length, l: "Coming", dot: "#6b7f96" },
+              ].map(({ n, l, dot }) => (
+                <div key={l} className="flex flex-col gap-1">
+                  <div className="text-4xl font-bold text-white tabular-nums" style={{ fontFamily: "var(--font-display)", lineHeight: 1 }}>{n}</div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded-full block" style={{ background: dot, width: 5, height: 5 }}/>
+                    <span className="text-[11px]" style={{ color: "#6b7f96", fontFamily: "var(--font-mono)" }}>{l}</span>
+                  </div>
+                </div>
+              ))}
+              <a href="#products"
+                className="ml-4 hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-[13px] transition-all hover:opacity-90 shrink-0"
+                style={{ background: "rgba(201,168,76,0.15)", color: "#c9a84c",
+                         border: "1px solid rgba(201,168,76,0.3)", fontFamily: "var(--font-display)" }}>
+                Explore all <ArrowRight size={13}/>
+              </a>
+            </div>
           </div>
-          <a href="#products"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-[14px] transition-all hover:opacity-90"
-            style={{ background: "rgba(201,168,76,0.15)", color: "#c9a84c",
-                     border: "1px solid rgba(201,168,76,0.3)", fontFamily: "var(--font-display)" }}>
-            Explore all products <ArrowRight size={14}/>
-          </a>
         </div>
 
-        {/* Right — floating icon mosaic */}
-        <div className="relative hidden lg:grid" style={{ gridTemplateColumns: "repeat(4, 1fr)", gap: 12, padding: "24px 0" }}>
-          {grid.map((p, i) => {
+        {/* Product icon grid — ALWAYS visible at all viewport sizes */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(8, 1fr)",
+          gap: "clamp(6px,1vw,12px)",
+        }}>
+          {products.map((p, i) => {
             const color = CATEGORY_COLORS[p.category];
-            const delay = `${i * 0.4}s`;
-            const dur = `${6 + (i % 4)}s`;
+            const dur = `${6 + (i % 5)}s`;
+            const delay = `${i * 0.3}s`;
             return (
               <Link key={p.slug} href={`/products/${p.slug}/`}
-                className="flex flex-col items-center justify-center rounded-2xl p-3 gap-2 group"
+                className="flex flex-col items-center justify-center gap-1.5 rounded-2xl group"
                 style={{
-                  background: `${color}10`,
-                  border: `1px solid ${color}25`,
+                  background: `${color}0d`,
+                  border: `1px solid ${color}20`,
                   aspectRatio: "1",
+                  padding: "clamp(8px,1.5vw,16px)",
                   animation: `float ${dur} ease-in-out infinite`,
                   animationDelay: delay,
-                  transition: "background 0.2s, border-color 0.2s",
+                  transition: "background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
                 }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.background = `${color}22`;
-                  (e.currentTarget as HTMLElement).style.borderColor = `${color}50`;
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.background = `${color}20`;
+                  el.style.borderColor = `${color}45`;
+                  el.style.boxShadow = `0 0 20px ${color}18`;
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.background = `${color}10`;
-                  (e.currentTarget as HTMLElement).style.borderColor = `${color}25`;
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.background = `${color}0d`;
+                  el.style.borderColor = `${color}20`;
+                  el.style.boxShadow = "";
                 }}
               >
                 {p.icon ? (
-                  <Image src={p.icon} alt={p.name} width={28} height={28}
-                    style={{ width: 28, height: 28 }} className="object-contain" unoptimized/>
+                  <Image src={p.icon} alt={p.name}
+                    width={32} height={32}
+                    style={{ width: "clamp(20px,2.5vw,32px)", height: "clamp(20px,2.5vw,32px)" }}
+                    className="object-contain" unoptimized/>
                 ) : (
-                  <span className="text-lg font-bold" style={{ color, fontFamily: "var(--font-display)" }}>
+                  <span className="font-bold" style={{ color, fontFamily: "var(--font-display)", fontSize: "clamp(14px,1.8vw,20px)" }}>
                     {p.name[0]}
                   </span>
                 )}
-                <span className="text-[9px] text-center leading-tight opacity-70"
-                  style={{ color: "#b8c5d6", fontFamily: "var(--font-display)" }}>
+                <span className="text-center leading-tight hidden sm:block"
+                  style={{ color: "#6b7f96", fontSize: "clamp(7px,0.7vw,10px)", fontFamily: "var(--font-display)" }}>
                   {p.name.length > 10 ? p.name.slice(0, 9) + "…" : p.name}
                 </span>
               </Link>
             );
           })}
         </div>
+
+        {/* Mobile CTA */}
+        <div className="mt-8 sm:hidden">
+          <a href="#products"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-[13px]"
+            style={{ background: "rgba(201,168,76,0.15)", color: "#c9a84c",
+                     border: "1px solid rgba(201,168,76,0.3)", fontFamily: "var(--font-display)" }}>
+            Explore all products <ArrowRight size={13}/>
+          </a>
+        </div>
       </div>
 
       {/* Scroll hint */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-25">
         <div className="w-px h-10 bg-gradient-to-b from-transparent to-[#c9a84c]"/>
       </div>
     </section>
