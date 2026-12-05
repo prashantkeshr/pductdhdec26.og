@@ -1,525 +1,350 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { products, researchAreas, timeline, CATEGORY_COLORS, CATEGORY_LABELS, type ProductCategory } from "@/lib/products";
-import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { products, CATEGORY_LABELS, type Product, type ProductCategory } from "@/lib/products";
+import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 
-// ─── helpers ─────────────────────────────────────────────────────────────────
+const apps = products.filter((p) => p.category !== "books");
+const books = products.filter((p) => p.category === "books");
+const upcoming = products.filter((p) => p.status === "coming-soon");
+const featured = apps.filter((p) => p.status === "live");
 
-const STATUS = {
-  live:          { dot: "#34d399", label: "Live" },
-  beta:          { dot: "#fbbf24", label: "Beta" },
-  "coming-soon": { dot: "#6b7f96", label: "Soon" },
-};
+const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" } as const;
+const STATUS_DOT = { live: "bg-tertiary", beta: "bg-secondary", "coming-soon": "bg-outline" } as const;
 
-const CAT_ICONS: Record<string, string> = {
-  apps: "◎", platforms: "⬡", tools: "⚙", developer: "</>",
-  media: "▶", research: "⬟", books: "▣",
-};
+const ACCENTS = ["text-primary", "text-secondary", "text-tertiary"] as const;
+const HOVER_BORDERS = ["hover:border-primary", "hover:border-secondary", "hover:border-tertiary"] as const;
+const OFFSETS = ["", "translate-y-3", "-translate-y-2", "translate-y-2", "-translate-y-3", "translate-y-1", "-translate-y-1"];
 
-type Filter = ProductCategory | "all";
-
-// ─── Nav ─────────────────────────────────────────────────────────────────────
-
-function Nav({ minimal }: { minimal?: boolean }) {
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50"
-      style={{ background: "rgba(5,13,26,0.85)", backdropFilter: "blur(16px)",
-               borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <span style={{ fontFamily: "var(--font-display)", color: "#c9a84c", fontWeight: 600, fontSize: 15 }}>
-            Dhurta
-          </span>
-          <span style={{ fontFamily: "var(--font-mono)", color: "#3a4a5a", fontSize: 12 }}>/products</span>
-        </Link>
-        {!minimal && (
-          <nav className="hidden sm:flex items-center gap-5">
-            {["#products", "#research", "#timeline"].map((h) => (
-              <a key={h} href={h}
-                className="text-[13px] transition-colors hover:text-white"
-                style={{ color: "#6b7f96", fontFamily: "var(--font-display)" }}>
-                {h.slice(1).charAt(0).toUpperCase() + h.slice(2)}
-              </a>
-            ))}
-            <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[13px] font-medium px-3.5 py-1.5 rounded-full"
-              style={{ background: "rgba(201,168,76,0.12)", color: "#c9a84c",
-                       border: "1px solid rgba(201,168,76,0.25)", fontFamily: "var(--font-display)" }}>
-              dhurta.org <ArrowUpRight size={11} />
-            </a>
-          </nav>
-        )}
-      </div>
-    </header>
-  );
+function ProductIcon({ product, size }: { product: Product; size: number }) {
+  if (!product.icon) {
+    return <span className="font-headline text-primary" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={product.icon} alt="" width={size} height={size} className="object-contain" style={{ width: size, height: size }} />;
 }
 
-// ─── Hero ─────────────────────────────────────────────────────────────────────
-
 function Hero() {
+  const [hint, setHint] = useState("Hover or tap an icon");
   return (
-    <section className="relative overflow-hidden pt-14" style={{ minHeight: "100svh", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full blur-[180px]"
-          style={{ background: "rgba(201,168,76,0.07)" }} />
-        <div className="absolute top-[40%] right-[-5%] w-[500px] h-[500px] rounded-full blur-[160px]"
-          style={{ background: "rgba(145,104,224,0.07)" }} />
-        <div className="absolute bottom-[5%] left-[-5%] w-[400px] h-[400px] rounded-full blur-[150px]"
-          style={{ background: "rgba(46,168,168,0.06)" }} />
-        <svg className="absolute inset-0 w-full h-full" aria-hidden>
-          <defs>
-            <pattern id="g" width="52" height="52" patternUnits="userSpaceOnUse">
-              <path d="M52 0L0 0 0 52" fill="none" stroke="rgba(255,255,255,0.025)" strokeWidth="0.5"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#g)"/>
-        </svg>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 w-full" style={{ paddingTop: "clamp(3rem,8vh,6rem)", paddingBottom: "clamp(2rem,6vh,5rem)" }}>
-        {/* Headline row */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 mb-6">
-            {Object.values(CATEGORY_COLORS).map((c, i) => (
-              <span key={i} className="rounded-full" style={{ background: c, width: 7, height: 7, opacity: 0.8, display: "block" }}/>
-            ))}
-            <span style={{ fontFamily: "var(--font-mono)", color: "#3a4a5a", fontSize: 11, marginLeft: 6 }}>
-              products.dhurta.org
-            </span>
+    <section id="top" className="relative overflow-hidden border-b border-outline-variant bg-surface-low">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-high/80 backdrop-blur-md border border-outline-variant">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="font-mono text-mono-sm text-on-surface">DHURTA · {apps.length} PRODUCTS</span>
           </div>
+          <h1 className="font-headline text-display-m md:text-display text-on-surface text-balance">
+            Every Dhurta product, live in one place.
+          </h1>
+          <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Hover any icon to preview it, browse the featured rail, or open a product to try it right here on the page.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#products" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-150 font-body text-label-lg font-semibold">
+              Browse all {apps.length} products
+            </a>
+            <a href="#contact" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-surface-high/80 backdrop-blur-md text-on-surface border border-outline-variant hover:border-secondary transition-colors duration-150 font-body text-label-lg font-semibold">
+              Contact us
+            </a>
+          </div>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
-            <div>
-              <h1 className="font-semibold leading-[1.06] tracking-tight mb-4"
-                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.8rem,5.5vw,5rem)", color: "#fff" }}>
-                <span className="hero-word block">16 products.</span>
-                <span className="hero-word block text-shimmer">One universe.</span>
-              </h1>
-              <p className="leading-relaxed max-w-sm"
-                style={{ color: "#6b7f96", fontSize: "clamp(0.9rem,1.4vw,1rem)" }}>
-                Apps, platforms, tools, developer utilities, media, research, and books — built privacy-first, crafted to last.
-              </p>
+        <div className="lg:col-span-7">
+          <div className="relative bg-surface-lowest/70 backdrop-blur-md border border-outline-variant rounded-lg p-5 sm:p-8">
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <span className="font-mono text-mono-sm text-tertiary">INTERACTIVE ICON MATRIX</span>
+              <span aria-live="polite" className="font-mono text-mono-sm text-on-surface-variant truncate">{hint}</span>
             </div>
-            <div className="flex items-end justify-start lg:justify-end gap-10 lg:pb-1">
-              {[
-                { n: products.filter(p => p.status === "live").length,   l: "Live", dot: "#34d399" },
-                { n: products.filter(p => p.status === "beta").length,   l: "In beta", dot: "#fbbf24" },
-                { n: products.filter(p => p.status === "coming-soon").length, l: "Coming", dot: "#6b7f96" },
-              ].map(({ n, l, dot }) => (
-                <div key={l} className="flex flex-col gap-1">
-                  <div className="text-4xl font-bold text-white tabular-nums" style={{ fontFamily: "var(--font-display)", lineHeight: 1 }}>{n}</div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="rounded-full block" style={{ background: dot, width: 5, height: 5 }}/>
-                    <span className="text-[11px]" style={{ color: "#6b7f96", fontFamily: "var(--font-mono)" }}>{l}</span>
-                  </div>
-                </div>
+            <div className="grid grid-cols-4 sm:grid-cols-5 gap-4 items-center justify-items-center py-4">
+              {apps.map((p, i) => (
+                <Link key={p.slug} href={`/products/${p.slug}/`} aria-label={p.name}
+                  onMouseEnter={() => setHint(`${p.name} · ${p.tagline}`)}
+                  onFocus={() => setHint(`${p.name} · ${p.tagline}`)}
+                  className={`scatter-tile ${OFFSETS[i % OFFSETS.length]} relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-surface-mid/75 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} hover:scale-110 transition-transform duration-150 flex items-center justify-center`}>
+                  <ProductIcon product={p} size={32} />
+                </Link>
               ))}
-              <a href="#products"
-                className="ml-4 hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-[13px] transition-all hover:opacity-90 shrink-0"
-                style={{ background: "rgba(201,168,76,0.15)", color: "#c9a84c",
-                         border: "1px solid rgba(201,168,76,0.3)", fontFamily: "var(--font-display)" }}>
-                Explore all <ArrowRight size={13}/>
-              </a>
             </div>
           </div>
         </div>
-
-        {/* Product icon grid — ALWAYS visible at all viewport sizes */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(8, 1fr)",
-          gap: "clamp(6px,1vw,12px)",
-        }}>
-          {products.map((p, i) => {
-            const color = CATEGORY_COLORS[p.category];
-            const dur = `${6 + (i % 5)}s`;
-            const delay = `${i * 0.3}s`;
-            return (
-              <Link key={p.slug} href={`/products/${p.slug}/`}
-                className="flex flex-col items-center justify-center gap-1.5 rounded-2xl group"
-                style={{
-                  background: `${color}0d`,
-                  border: `1px solid ${color}20`,
-                  aspectRatio: "1",
-                  padding: "clamp(8px,1.5vw,16px)",
-                  animation: `float ${dur} ease-in-out infinite`,
-                  animationDelay: delay,
-                  transition: "background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.background = `${color}20`;
-                  el.style.borderColor = `${color}45`;
-                  el.style.boxShadow = `0 0 20px ${color}18`;
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.background = `${color}0d`;
-                  el.style.borderColor = `${color}20`;
-                  el.style.boxShadow = "";
-                }}
-              >
-                {p.icon ? (
-                  <Image src={p.icon} alt={p.name}
-                    width={32} height={32}
-                    style={{ width: "clamp(20px,2.5vw,32px)", height: "clamp(20px,2.5vw,32px)" }}
-                    className="object-contain" unoptimized/>
-                ) : (
-                  <span className="font-bold" style={{ color, fontFamily: "var(--font-display)", fontSize: "clamp(14px,1.8vw,20px)" }}>
-                    {p.name[0]}
-                  </span>
-                )}
-                <span className="text-center leading-tight hidden sm:block"
-                  style={{ color: "#6b7f96", fontSize: "clamp(7px,0.7vw,10px)", fontFamily: "var(--font-display)" }}>
-                  {p.name.length > 10 ? p.name.slice(0, 9) + "…" : p.name}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Mobile CTA */}
-        <div className="mt-8 sm:hidden">
-          <a href="#products"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-[13px]"
-            style={{ background: "rgba(201,168,76,0.15)", color: "#c9a84c",
-                     border: "1px solid rgba(201,168,76,0.3)", fontFamily: "var(--font-display)" }}>
-            Explore all products <ArrowRight size={13}/>
-          </a>
-        </div>
-      </div>
-
-      {/* Scroll hint */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-25">
-        <div className="w-px h-10 bg-gradient-to-b from-transparent to-[#c9a84c]"/>
       </div>
     </section>
   );
 }
 
-// ─── Category tiles ───────────────────────────────────────────────────────────
-
-function CategoryTiles({ active, onChange }: {
-  active: Filter;
-  onChange: (f: Filter) => void;
-}) {
-  const counts: Partial<Record<Filter, number>> = { all: products.length };
-  for (const p of products) counts[p.category] = (counts[p.category] ?? 0) + 1;
-
-  const cats: Filter[] = ["all", "apps", "platforms", "tools", "developer", "media", "research", "books"];
-
+function RailCard({ p, i, hidden }: { p: Product; i: number; hidden?: boolean }) {
   return (
-    <div className="max-w-7xl mx-auto px-6 pb-10">
-      <div className="flex flex-wrap gap-3">
-        {cats.map((c) => {
-          const color = c === "all" ? "#c9a84c" : CATEGORY_COLORS[c];
-          const isActive = active === c;
-          return (
-            <button key={c} onClick={() => onChange(c)}
-              className="cat-card flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-[13px] font-medium"
-              style={isActive
-                ? { background: `${color}18`, color, border: `1px solid ${color}40`,
-                    fontFamily: "var(--font-display)", boxShadow: `0 0 20px ${color}18` }
-                : { background: "rgba(255,255,255,0.03)", color: "#6b7f96",
-                    border: "1px solid rgba(255,255,255,0.06)", fontFamily: "var(--font-display)" }
-              }>
-              {c !== "all" && (
-                <span className="text-[13px]" style={{ color: isActive ? color : "#4a5a6a" }}>
-                  {CAT_ICONS[c]}
-                </span>
-              )}
-              {c === "all" ? "All products" : CATEGORY_LABELS[c]}
-              <span className="text-[11px] rounded-full px-1.5 py-px"
-                style={{ background: isActive ? `${color}20` : "rgba(255,255,255,0.05)",
-                         color: isActive ? color : "#4a5a6a" }}>
-                {counts[c] ?? 0}
-              </span>
-            </button>
-          );
-        })}
+    <Link href={`/products/${p.slug}/`} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}
+      className={`w-[300px] sm:w-[340px] shrink-0 rounded-md bg-surface-mid/90 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} p-6 flex flex-col justify-between gap-4 transition-colors duration-150`}>
+      <div className="flex items-center justify-between gap-3">
+        <span className={`font-mono text-mono-sm ${ACCENTS[i % 3]}`}>{CATEGORY_LABELS[p.category].toUpperCase()}</span>
+        <span className="font-mono text-mono-sm text-on-surface-variant truncate">
+          {p.url ? new URL(p.url).hostname : STATUS_LABEL[p.status]}
+        </span>
       </div>
-    </div>
-  );
-}
-
-// ─── Product card ─────────────────────────────────────────────────────────────
-
-function ProductCard({ product, large }: { product: (typeof products)[number]; large?: boolean }) {
-  const color = CATEGORY_COLORS[product.category];
-  const status = STATUS[product.status];
-
-  return (
-    <Link href={`/products/${product.slug}/`} className="product-card block h-full rounded-2xl"
-      style={{
-        background: `linear-gradient(135deg, ${color}0a 0%, rgba(13,31,54,0.5) 60%)`,
-        border: `1px solid ${color}20`,
-      }}
-      onMouseEnter={e => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = `${color}50`;
-        el.style.boxShadow = `0 0 40px ${color}18, 0 20px 60px rgba(0,0,0,0.3)`;
-      }}
-      onMouseLeave={e => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = `${color}20`;
-        el.style.boxShadow = "";
-      }}>
-      {/* Glow blob */}
-      <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at 20% 30%, ${color}15 0%, transparent 65%)` }}/>
-
-      <div className="relative p-5 flex flex-col h-full gap-3">
-        {/* Top row */}
-        <div className="flex items-start justify-between">
-          <div className="rounded-xl flex items-center justify-center overflow-hidden"
-            style={{ width: large ? 52 : 42, height: large ? 52 : 42,
-                     background: `${color}18`, border: `1px solid ${color}28` }}>
-            {product.icon ? (
-              <Image src={product.icon} alt={product.name}
-                width={large ? 28 : 22} height={large ? 28 : 22}
-                style={{ width: large ? 28 : 22, height: large ? 28 : 22 }}
-                className="object-contain" unoptimized/>
-            ) : (
-              <span style={{ color, fontFamily: "var(--font-display)", fontWeight: 700,
-                             fontSize: large ? 20 : 16 }}>
-                {product.name[0]}
-              </span>
-            )}
-          </div>
-          <span className="text-[10px] px-2 py-0.5 rounded-full border shrink-0"
-            style={{ color, borderColor: `${color}30`, background: `${color}0d`,
-                     fontFamily: "var(--font-mono)" }}>
-            {CATEGORY_LABELS[product.category]}
-          </span>
-        </div>
-
-        {/* Name + tagline */}
-        <div className="flex-1">
-          <h3 className="font-semibold text-white leading-tight mb-1"
-            style={{ fontFamily: "var(--font-display)", fontSize: large ? 18 : 15 }}>
-            {product.name}
-          </h3>
-          <p className="leading-relaxed line-clamp-2"
-            style={{ color: "#b8c5d6", fontSize: large ? 13 : 12 }}>
-            {product.tagline}
-          </p>
-        </div>
-
-        {/* Features (large cards show more) */}
-        {large && (
-          <ul className="space-y-1">
-            {product.features.slice(0, 3).map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <span className="rounded-full shrink-0" style={{ background: color, width: 4, height: 4 }}/>
-                <span className="text-[12px]" style={{ color: "#6b7f96" }}>{f}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* Footer */}
-        <div className="flex items-center justify-between pt-2"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-          <div className="flex items-center gap-1.5">
-            <span className="rounded-full" style={{ background: status.dot, width: 6, height: 6, display: "block" }}/>
-            <span style={{ color: "#6b7f96", fontFamily: "var(--font-mono)", fontSize: 11 }}>
-              {status.label}
-            </span>
-          </div>
-          <span className="flex items-center gap-1 text-[12px] font-medium transition-opacity opacity-0 group-hover:opacity-100"
-            style={{ color }}>
-            Explore <ArrowRight size={11}/>
-          </span>
+      <div className="flex items-center gap-4">
+        <ProductIcon product={p} size={40} />
+        <div>
+          <h3 className="font-headline text-headline-md text-on-surface">{p.name}</h3>
+          <p className="font-body text-body-md text-on-surface-variant mt-1">{p.tagline}</p>
         </div>
       </div>
     </Link>
   );
 }
 
-// ─── Products section ─────────────────────────────────────────────────────────
+function FeaturedRail() {
+  return (
+    <section id="showcase" className="border-b border-outline-variant bg-surface-lowest py-8 overflow-hidden">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 mb-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-5 rounded-full bg-primary" />
+          <h2 className="font-headline text-title-lg text-on-surface">Featured releases</h2>
+        </div>
+        <span className="font-mono text-mono-sm text-on-surface-variant hidden sm:block">AUTO-SLIDING · HOVER TO PAUSE</span>
+      </div>
+      <div className="cinema-rail w-full overflow-hidden">
+        <div className="cinema-track gap-6 px-4 sm:px-8">
+          {featured.map((p, i) => <RailCard key={p.slug} p={p} i={i} />)}
+          {featured.map((p, i) => <RailCard key={`${p.slug}-dup`} p={p} i={i} hidden />)}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-function ProductsSection() {
+type Filter = ProductCategory | "all";
+
+function ProductsGrid() {
   const [filter, setFilter] = useState<Filter>("all");
-  const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+  const cats = Array.from(new Set(apps.map((p) => p.category)));
+  const shown = filter === "all" ? apps : apps.filter((p) => p.category === filter);
+  const pill = (active: boolean) =>
+    active
+      ? "px-4 py-1.5 rounded-full bg-primary text-on-primary font-body text-label-sm font-semibold cursor-pointer"
+      : "px-4 py-1.5 rounded-full bg-surface-high border border-outline-variant text-on-surface font-body text-label-sm font-semibold hover:border-primary cursor-pointer";
 
   return (
-    <section id="products" className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-10">
-          <p style={{ fontFamily: "var(--font-mono)", color: "#3a4a5a", fontSize: 11,
-                      letterSpacing: "0.1em", marginBottom: 10 }}>— the full catalogue</p>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-white leading-tight"
-            style={{ fontFamily: "var(--font-display)" }}>
-            {products.length} products.{" "}
-            <span style={{ color: "#6b7f96", fontWeight: 400 }}>One ecosystem.</span>
-          </h2>
-        </div>
-        <CategoryTiles active={filter} onChange={setFilter}/>
-
-        {/* Bento grid */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gridAutoRows: "220px",
-          gap: 14,
-        }}>
-          {filtered.map((product) => (
-            <div key={product.slug}
-              style={product.featured
-                ? { gridColumn: "span 2", gridRow: "span 2" }
-                : {}}>
-              <ProductCard product={product} large={product.featured}/>
-            </div>
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <div className="text-center py-24" style={{ color: "#4a5a6a" }}>
-            No products in this category yet.
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-// ─── Research section ─────────────────────────────────────────────────────────
-
-function ResearchSection() {
-  return (
-    <section id="research" className="py-20 px-6" style={{ background: "rgba(13,31,54,0.3)" }}>
-      <div className="max-w-7xl mx-auto">
-        <p style={{ fontFamily: "var(--font-mono)", color: "#3a4a5a", fontSize: 11,
-                    letterSpacing: "0.1em", marginBottom: 10 }}>— technology focus</p>
-        <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-12"
-          style={{ fontFamily: "var(--font-display)" }}>
-          Research &amp; core technology
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {researchAreas.map((area, i) => (
-            <div key={area.id} className="relative rounded-2xl p-7 overflow-hidden group"
-              style={{ background: "rgba(13,31,54,0.6)", border: "1px solid rgba(255,255,255,0.06)" }}>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: `radial-gradient(ellipse at 10% 50%, ${area.color}10 0%, transparent 60%)` }}/>
-
-              <span style={{ fontFamily: "var(--font-mono)", color: area.color, opacity: 0.5, fontSize: 11, display: "block", marginBottom: 16 }}>
-                0{i + 1}
-              </span>
-              <h3 className="font-semibold text-white text-lg mb-2.5" style={{ fontFamily: "var(--font-display)" }}>
-                {area.title}
-              </h3>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: "#b8c5d6" }}>{area.description}</p>
-
-              <div className="flex flex-wrap gap-1.5">
-                {area.products.map((slug) => {
-                  const p = products.find(pr => pr.slug === slug);
-                  if (!p) return null;
-                  return (
-                    <Link key={slug} href={`/products/${slug}/`}
-                      className="text-[11px] px-2 py-0.5 rounded-full transition-opacity hover:opacity-80"
-                      style={{ color: area.color, background: `${area.color}12`,
-                               border: `1px solid ${area.color}25`, fontFamily: "var(--font-mono)" }}>
-                      {p.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Timeline section ─────────────────────────────────────────────────────────
-
-function TimelineSection() {
-  return (
-    <section id="timeline" className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <p style={{ fontFamily: "var(--font-mono)", color: "#3a4a5a", fontSize: 11,
-                    letterSpacing: "0.1em", marginBottom: 10 }}>— the journey</p>
-        <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-14"
-          style={{ fontFamily: "var(--font-display)" }}>
-          How Dhurta evolved
-        </h2>
-
-        <div className="relative">
-          <div className="absolute left-[88px] top-0 bottom-0 w-px hidden sm:block"
-            style={{ background: "linear-gradient(to bottom, transparent, rgba(201,168,76,0.3), transparent)" }}/>
-          <div className="space-y-8">
-            {timeline.map((item, i) => (
-              <div key={item.year} className="flex items-start gap-8 sm:gap-10">
-                <div className="w-14 text-right shrink-0 pt-0.5"
-                  style={{ fontFamily: "var(--font-mono)", color: "#c9a84c", fontSize: 13 }}>
-                  {item.year}
-                </div>
-                <div className="shrink-0 hidden sm:flex items-center justify-center pt-1.5">
-                  <div className="rounded-full ring-4"
-                    style={{
-                      width: 10, height: 10,
-                      background: i === timeline.length - 1 ? "#c9a84c" : "#2a3a4a",
-                      outline: i === timeline.length - 1 ? "4px solid rgba(201,168,76,0.2)" : "none",
-                      outlineOffset: "2px",
-                    }}/>
-                </div>
-                <p style={{ color: i === timeline.length - 1 ? "#e8dcc8" : "#b8c5d6", fontSize: 15, lineHeight: 1.6, flex: 1 }}>
-                  {item.event}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Footer ───────────────────────────────────────────────────────────────────
-
-function Footer() {
-  return (
-    <footer className="py-14 px-6" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+    <section id="products" className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section scroll-mt-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <div className="font-semibold text-white mb-1" style={{ fontFamily: "var(--font-display)" }}>Dhurta</div>
-          <p className="text-[13px]" style={{ color: "#6b7f96" }}>Privacy-first technology, built to last.</p>
+          <h2 className="font-headline text-headline-m md:text-headline text-on-surface">All Dhurta products</h2>
+          <p className="font-body text-body-md text-on-surface-variant mt-1">
+            Open any product to see its features and try it live on the page.
+          </p>
         </div>
-        <div className="flex gap-5">
-          {[{ label: "dhurta.org", href: "https://dhurta.org" },
-            { label: "GitHub", href: "https://github.com/prashantkeshr" }].map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[13px] transition-colors hover:text-white"
-              style={{ color: "#6b7f96", fontFamily: "var(--font-display)" }}>
-              {label} <ArrowUpRight size={11}/>
-            </a>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter products">
+          <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")} className={pill(filter === "all")}>
+            All ({apps.length})
+          </button>
+          {cats.map((c) => (
+            <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)} className={pill(filter === c)}>
+              {CATEGORY_LABELS[c]}
+            </button>
           ))}
         </div>
-        <p style={{ color: "#3a4a5a", fontFamily: "var(--font-mono)", fontSize: 11 }}>
-          © {new Date().getFullYear()} Dhurta
-        </p>
       </div>
-    </footer>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        {shown.map((p) => (
+          <Link key={p.slug} href={`/products/${p.slug}/`}
+            className="h-full bg-surface-mid/80 backdrop-blur-md border border-outline-variant hover:border-primary rounded-md p-6 flex flex-col justify-between gap-4 transition-colors duration-150">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-sm bg-surface-high border border-outline-variant flex items-center justify-center shrink-0">
+                <ProductIcon product={p} size={28} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-body text-title-lg font-semibold text-on-surface">{p.name}</h3>
+                <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant">
+                  <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[p.status]}`} />
+                  {STATUS_LABEL[p.status]}
+                </span>
+              </div>
+            </div>
+            <p className="font-body text-body-md text-on-surface-variant">{p.tagline}</p>
+            <span className="font-body text-label-sm font-semibold text-on-primary-container">Open product →</span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+function ResearchCard({ id, label, labelClass, hoverClass, title, body, detail, art }: {
+  id: string; label: string; labelClass: string; hoverClass: string;
+  title: string; body: string; detail: string; art: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <article className="bg-surface-mid/75 backdrop-blur-md border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-4">
+          <span className={`font-mono text-mono-sm ${labelClass}`}>{label}</span>
+          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
+            className={`px-3 py-1 rounded-full bg-surface-high border border-outline-variant text-on-surface font-body text-label-sm font-semibold ${hoverClass} cursor-pointer`}>
+            {open ? "Hide details" : "Inspect details"}
+          </button>
+        </div>
+        <h3 className="font-headline text-headline-md text-on-surface">{title}</h3>
+        <p className="font-body text-body-md text-on-surface-variant">{body}</p>
+        <div id={id} hidden={!open} className={`p-4 rounded-sm bg-surface-lowest border border-outline-variant font-mono text-mono-sm ${labelClass}`}>
+          {detail}
+        </div>
+      </div>
+      <div className="bg-surface-lowest/80 border border-outline-variant rounded-sm p-4 flex items-center justify-center">{art}</div>
+    </article>
+  );
+}
+
+function Research() {
+  return (
+    <section id="research" className="border-y border-outline-variant bg-surface-low scroll-mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section">
+        <div className="mb-8">
+          <h2 className="font-headline text-headline-m md:text-headline text-on-surface">Research and technology</h2>
+          <p className="font-body text-body-md text-on-surface-variant mt-1">
+            The connection technology behind Dhurta products: peer-to-peer links and wireless research.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <ResearchCard id="p2p-detail" label="P2P CONNECTION" labelClass="text-tertiary" hoverClass="hover:border-tertiary"
+            title="Peer-to-peer connection"
+            body="Devices connect to each other directly, so messages and files move between peers without passing through a central server. This is the foundation of Telepathy and Dhurta Sync."
+            detail="Used in: Telepathy, Dhurta Sync · Transport: WebRTC · Accounts: not required"
+            art={
+              <svg viewBox="0 0 360 110" fill="none" className="w-full max-w-[360px]" role="img" aria-label="Four devices linked directly to each other">
+                <line x1="60" y1="55" x2="180" y2="25" stroke="#6A9CFF" strokeOpacity="0.45" strokeWidth="1.5" />
+                <line x1="60" y1="55" x2="180" y2="85" stroke="#00D1B2" strokeOpacity="0.45" strokeWidth="1.5" />
+                <line x1="180" y1="25" x2="300" y2="55" stroke="#6A9CFF" strokeOpacity="0.45" strokeWidth="1.5" />
+                <line x1="180" y1="85" x2="300" y2="55" stroke="#00D1B2" strokeOpacity="0.45" strokeWidth="1.5" />
+                <circle cx="60" cy="55" r="9" fill="#E50914" className="signal-animate" />
+                <circle cx="180" cy="25" r="8" fill="#6A9CFF" className="signal-animate" />
+                <circle cx="180" cy="85" r="8" fill="#00D1B2" className="signal-animate" />
+                <circle cx="300" cy="55" r="9" fill="#E50914" className="signal-animate" />
+              </svg>
+            } />
+          <ResearchCard id="wireless-detail" label="WIRELESS TECHNOLOGY" labelClass="text-secondary" hoverClass="hover:border-secondary"
+            title="Wireless technology"
+            body="Research into short-range wireless links between nearby devices, extending direct connections to places without a shared network."
+            detail="Status: research in progress · Builds on: peer-to-peer connection"
+            art={
+              <svg viewBox="0 0 360 110" fill="none" className="w-full max-w-[360px]" role="img" aria-label="Wireless signal waves">
+                <path d="M20 55 Q60 15, 100 55 T180 55 T260 55 T340 55" stroke="#E50914" strokeWidth="2.2" />
+                <path d="M20 55 Q45 28, 70 55 T120 55 T170 55 T220 55 T270 55 T320 55" stroke="#00D1B2" strokeWidth="1.8" strokeDasharray="4 3" />
+                <circle cx="100" cy="55" r="4" fill="#6A9CFF" className="signal-animate" />
+                <circle cx="180" cy="55" r="4" fill="#6A9CFF" className="signal-animate" />
+                <circle cx="260" cy="55" r="4" fill="#6A9CFF" className="signal-animate" />
+              </svg>
+            } />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Books() {
+  return (
+    <section id="books" className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section scroll-mt-16">
+      <div className="mb-8">
+        <h2 className="font-headline text-headline-m md:text-headline text-on-surface">Published books</h2>
+        <p className="font-body text-body-md text-on-surface-variant mt-1">Textbooks written and published by Dhurta.org.</p>
+      </div>
+      <div className="flex flex-col gap-6">
+        {books.map((b, i) => (
+          <article key={b.slug} className="bg-surface-mid/80 backdrop-blur-md border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="flex items-start gap-6">
+              <div className="w-24 h-32 rounded-sm bg-primary text-on-primary p-2 flex flex-col justify-between shrink-0">
+                <span className="font-mono text-mono-sm">BOOK {String(i + 1).padStart(2, "0")}</span>
+                <span className="font-headline text-title-md leading-tight">CS &amp; Systems</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-headline text-headline-md text-on-surface">{b.name}</h3>
+                <p className="font-body text-body-md text-on-surface-variant max-w-prose">{b.description}</p>
+                <span className="font-mono text-mono-sm text-tertiary">{b.features.join(" · ")}</span>
+              </div>
+            </div>
+            <Link href={`/products/${b.slug}/`}
+              className="px-5 py-2.5 rounded-sm bg-surface-high border border-outline-variant hover:border-primary text-on-surface font-body text-label-lg font-semibold whitespace-nowrap shrink-0">
+              View the book
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Roadmap() {
+  return (
+    <section id="roadmap" className="border-t border-outline-variant bg-surface-low scroll-mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section">
+        <div className="mb-8">
+          <h2 className="font-headline text-headline-m md:text-headline text-on-surface">Coming next</h2>
+          <p className="font-body text-body-md text-on-surface-variant mt-1">Products in development across the Dhurta ecosystem.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {upcoming.map((p, i) => (
+            <Link key={p.slug} href={`/products/${p.slug}/`}
+              className={`bg-surface-mid/75 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} rounded-md p-6 flex flex-col gap-2 transition-colors duration-150`}>
+              <div className="flex items-center justify-between">
+                <span className={`font-mono text-mono-sm ${i % 3 === 0 ? "text-on-primary-container" : ACCENTS[i % 3]}`}>COMING SOON</span>
+                <ProductIcon product={p} size={28} />
+              </div>
+              <h3 className="font-body text-title-lg font-semibold text-on-surface">{p.name}</h3>
+              <p className="font-body text-body-md text-on-surface-variant">{p.tagline}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="border-t border-outline-variant bg-surface scroll-mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section">
+        <div className="bg-surface-mid/80 backdrop-blur-md border border-outline-variant rounded-lg p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col gap-2">
+            <span className="font-mono text-mono-sm text-on-primary-container">GET IN TOUCH</span>
+            <h2 className="font-headline text-headline-m md:text-headline text-on-surface">Contact Dhurta</h2>
+            <p className="font-body text-body-md text-on-surface-variant max-w-prose">
+              Reach out for product demos, research collaboration or questions about the books.
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-wrap gap-4 lg:justify-end">
+            <a href="https://dhurta.org/contact/" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg font-semibold">
+              Open the contact form <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-surface-high border border-outline-variant hover:border-secondary text-on-surface font-body text-label-lg font-semibold">
+              Visit dhurta.org
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <Nav/>
-      <Hero/>
-      <ProductsSection/>
-      <ResearchSection/>
-      <TimelineSection/>
-      <Footer/>
-    </>
+    <div className="min-h-screen flex flex-col">
+      <SiteNav />
+      <main className="flex-1">
+        <Hero />
+        <FeaturedRail />
+        <ProductsGrid />
+        <Research />
+        <Books />
+        <Roadmap />
+        <Contact />
+      </main>
+      <SiteFooter productCount={apps.length} />
+    </div>
   );
 }

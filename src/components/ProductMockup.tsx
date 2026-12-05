@@ -357,57 +357,6 @@ export function KernalMockup() {
   );
 }
 
-// ─── Veda ─────────────────────────────────────────────────────────────────────
-
-const VEDA_CARDS = [
-  { col: "Requirements", text: "User can export specs as PDF", tag: "P0" },
-  { col: "In Progress", text: "Build user flow diagram tool", tag: "P1" },
-  { col: "Done", text: "Define core entity models", tag: "P0" },
-  { col: "Done", text: "Setup API schema format", tag: "P2" },
-];
-
-export function VedaMockup() {
-  const color = "#7c6fcd";
-  const cols = ["Requirements", "In Progress", "Done"];
-
-  return (
-    <MockupShell bg="#09080f">
-      <TopBar title="Veda — Project Spec" color={color}
-        right={<span style={{ fontSize: 9, color: "#4a3a8a", fontFamily: "var(--font-mono)" }}>3 collaborators</span>}/>
-      <div className="flex gap-2 p-2 flex-1 overflow-x-auto">
-        {cols.map(col => (
-          <div key={col} className="shrink-0" style={{ width: 110 }}>
-            <div className="text-[10px] font-semibold mb-2 px-1"
-              style={{ color: `${color}99`, fontFamily: "var(--font-display)" }}>
-              {col}
-            </div>
-            <div className="space-y-1.5">
-              {VEDA_CARDS.filter(c => c.col === col).map((card, i) => (
-                <div key={i} className="rounded-lg p-2.5"
-                  style={{ background: `${color}12`, border: `1px solid ${color}20` }}>
-                  <div className="text-[10px] leading-tight mb-1.5" style={{ color: "#c8c0e8" }}>
-                    {card.text}
-                  </div>
-                  <span className="text-[9px] px-1.5 py-px rounded"
-                    style={{ background: `${color}25`, color }}>
-                    {card.tag}
-                  </span>
-                </div>
-              ))}
-              {col === "Requirements" && (
-                <div className="rounded-lg p-2 text-[10px] text-center"
-                  style={{ border: `1px dashed ${color}20`, color: `${color}50` }}>
-                  + Add card
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </MockupShell>
-  );
-}
-
 // ─── Sync ─────────────────────────────────────────────────────────────────────
 
 export function SyncMockup() {
@@ -780,7 +729,6 @@ export function getProductMockup(product: { slug: string; name: string; color: s
     case "voltara":      return <VoltaraMockup/>;
     case "senses":       return <SensesMockup/>;
     case "kernal":       return <KernalMockup/>;
-    case "veda":         return <VedaMockup/>;
     case "sync":         return <SyncMockup/>;
     case "career-studio":return <CareerStudioMockup/>;
     case "movi":         return <MoviMockup/>;

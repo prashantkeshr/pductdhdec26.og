@@ -3,12 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://products.dhurta.org"),
-  title: "Dhurta Products — Privacy-first apps, tools & platforms",
+  title: "Dhurta Products — apps, platforms, research and books",
   description:
-    "Every Dhurta product in one place — 16 privacy-first apps, platforms, tools, and research projects built for people who value craftsmanship and local-first computing.",
+    "Every Dhurta product in one place: apps, platforms, tools, research in peer-to-peer and wireless technology, and published books. Locally processed, security-by-design.",
   openGraph: {
     title: "Dhurta Products",
-    description: "16 privacy-first products. One portfolio.",
+    description: "Every Dhurta product, live in one place.",
     url: "https://products.dhurta.org",
     siteName: "Dhurta Products",
     type: "website",
@@ -27,7 +27,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Overpass:wght@400;600;700&family=Red+Hat+Mono:wght@500&display=swap"
           rel="stylesheet"
         />
       </head>
