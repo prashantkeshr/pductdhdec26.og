@@ -1,5 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { MAGNIFY, itemCenter, magnify, nextInView } from "./dock";
+import { MAGNIFY, itemCenter, magnify, nextInView, onShowAll, pointerInRow, showAll } from "./dock";
+
+describe("pointerInRow", () => {
+  it("puts a pointer over an item's center on that item, past the row's padding", () => {
+    const rowLeft = 300;
+    for (const index of [0, 4, 8]) {
+      const onScreen = rowLeft + MAGNIFY.pad + itemCenter(index);
+      expect(pointerInRow(onScreen, rowLeft)).toBe(itemCenter(index));
+    }
+  });
+});
+
+describe("showAll", () => {
+  it("reaches the grid until it stops listening", () => {
+    const target = new EventTarget();
+    let calls = 0;
+    const stop = onShowAll(() => calls++, target);
+    showAll(target);
+    stop();
+    showAll(target);
+    expect(calls).toBe(1);
+  });
+});
 
 describe("magnify", () => {
   const centers = [0, 1, 2, 3, 4, 5, 6].map(itemCenter);

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { bentoTiles, type BentoTile } from "@/lib/bento";
+import { onShowAll } from "@/lib/dock";
 import { CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, products, type ProductCategory } from "@/lib/products";
 import AppIcon from "./AppIcon";
 import { getDemo } from "./demos";
@@ -88,6 +89,8 @@ export default function BentoShowcase({ onSelect }: { onSelect(slug: string): vo
   const [filtered, setFiltered] = useState(false);
   const shown = filter === "all" ? apps : apps.filter((p) => p.category === filter);
   const options: Filter[] = ["all", ...categories];
+
+  useEffect(() => onShowAll(() => setFilter("all")), []);
 
   return (
     <section id="products" className="mx-auto max-w-[1280px] scroll-mt-16 px-4 py-16 sm:px-8 lg:py-24">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { LayoutGrid } from "lucide-react";
-import { itemCenter, magnify, nextInView } from "@/lib/dock";
+import { MAGNIFY, itemCenter, magnify, nextInView, pointerInRow, showAll } from "@/lib/dock";
 import { useReducedMotion } from "@/lib/reducedMotion";
 import { hubProducts } from "@/lib/select";
 import AppIcon from "./AppIcon";
@@ -109,7 +109,7 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
 
   const follow = (e: PointerEvent) => {
     if (reduced || !row.current) return;
-    pointer.set(e.clientX - row.current.getBoundingClientRect().left);
+    pointer.set(pointerInRow(e.clientX, row.current.getBoundingClientRect().left));
   };
   const rest = () => pointer.set(null);
   const focus = (index: number, target: HTMLElement) => {
@@ -123,7 +123,8 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
         <motion.div ref={plate} aria-hidden="true" className="dock-plate pointer-events-auto absolute bottom-0 h-[62px] rounded-[1.25rem]"
           style={{ scaleX: stretch }} />
         <div ref={scroller} className="dock-scroll relative overflow-x-auto overflow-y-hidden overscroll-x-contain">
-          <ul ref={row} className="pointer-events-auto mx-auto flex w-max gap-2 px-2.5 pb-[11px] pt-[7px]"
+          <ul ref={row} className="pointer-events-auto mx-auto flex w-max gap-2 pb-[11px] pt-[7px]"
+            style={{ paddingInline: MAGNIFY.pad }}
             // A finger magnifies while it presses; a mouse for as long as it is over the dock.
             onPointerDown={follow}
             onPointerMove={follow}
@@ -134,7 +135,7 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
           >
             <DockItem index={0} pointer={pointer} label="All products">
               {(className) => (
-                <a href="#products" aria-label="All products" className={`${className} dock-all`} onFocus={(e) => focus(0, e.currentTarget)}>
+                <a href="#products" aria-label="All products" className={`${className} dock-all`} onClick={() => showAll()} onFocus={(e) => focus(0, e.currentTarget)}>
                   <LayoutGrid size={20} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               )}

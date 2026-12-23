@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { MAGNIFY } from "@/lib/dock";
 import { hubProducts } from "@/lib/select";
 import FloatingDock from "./FloatingDock";
 
@@ -11,6 +12,10 @@ describe("FloatingDock", () => {
     expect(names).toEqual(["All products", ...hubProducts().map((p) => p.name)]);
     expect(html).toContain('href="#products"');
     for (const p of hubProducts()) expect(html).toMatch(new RegExp(`href="/products/${p.slug}/?"`));
+  });
+
+  it("pads the row by the amount the pointer math takes off", () => {
+    expect(html).toContain(`style="padding-inline:${MAGNIFY.pad}px"`);
   });
 
   it("marks nothing as in view before the browser has looked", () => {

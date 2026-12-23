@@ -1,5 +1,20 @@
 /** Dock geometry in pixels. Items sit in one row, `gap` apart. */
-export const MAGNIFY = { size: 44, gap: 8, max: 1.45, range: 120 } as const;
+export const MAGNIFY = { size: 44, gap: 8, pad: 10, max: 1.45, range: 120 } as const;
+
+/** A screen x as a distance along the items: the row's box starts `pad` before the first one. */
+export const pointerInRow = (clientX: number, rowLeft: number) => clientX - rowLeft - MAGNIFY.pad;
+
+const SHOW_ALL = "dock:show-all";
+
+/** The dock's "All" asks the grid to drop its category filter. */
+export const showAll = (target: EventTarget = window) => {
+  target.dispatchEvent(new Event(SHOW_ALL));
+};
+
+export function onShowAll(listener: () => void, target: EventTarget = window) {
+  target.addEventListener(SHOW_ALL, listener);
+  return () => target.removeEventListener(SHOW_ALL, listener);
+}
 
 /** Center of the item at `index`, measured from the left edge of the first. */
 export const itemCenter = (index: number) => index * (MAGNIFY.size + MAGNIFY.gap) + MAGNIFY.size / 2;
