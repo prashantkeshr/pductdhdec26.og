@@ -122,10 +122,6 @@ h1, h2, h3 { font-weight: 600; }
   border: 1px solid var(--color-outline-variant);
 }
 
-@keyframes pulse-signal {
-  0%, 100% { opacity: 0.45; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1.04); }
-}
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
@@ -163,14 +159,7 @@ h1, h2, h3 { font-weight: 600; }
   .hub-dial { animation: hub-turn 180s linear infinite; transform-origin: 500px 500px; }
 }
 
-.signal-animate {
-  animation: pulse-signal 3.2s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .signal-animate { animation: none !important; }
   html { scroll-behavior: auto; }
 }
 
@@ -275,3 +264,39 @@ a:active .app-icon-glow { opacity: 0.32; transform: scale(1.08); }
 [data-theme="light"] .code-kw  { color: #7b2cbf; }
 [data-theme="light"] .code-fn  { color: #1d4ed8; }
 [data-theme="light"] .code-num { color: #9a3412; }
+
+/* Bento cards. Hover, keyboard focus and touch press all light the same accent edge. */
+.bento-card {
+  background: var(--color-surface-mid);
+  border: 1px solid var(--color-outline-variant);
+}
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  /* Fades the edge out below the top, so it reads as light falling on the card. */
+  mask-image: linear-gradient(to bottom, #000, transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+.bento-card:focus-within::before,
+.bento-card:active::before { opacity: 1; }
+@media (hover: hover) {
+  .bento-card:hover::before { opacity: 1; }
+}
+@keyframes bento-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento-card::before { transition: opacity 200ms; }
+  .bento-preview, .bento-arrow { transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .bento-card:focus-within .bento-preview, .bento-card:active .bento-preview { transform: translateY(-4px); }
+  .bento-card:focus-within .bento-arrow, .bento-card:active .bento-arrow { transform: translateX(4px); }
+  @media (hover: hover) {
+    .bento-card:hover .bento-preview { transform: translateY(-4px); }
+    .bento-card:hover .bento-arrow { transform: translateX(4px); }
+  }
+  .bento-enter .bento-item { animation: bento-in 320ms ease-out calc(var(--i) * 40ms) backwards; }
+}
