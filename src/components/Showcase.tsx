@@ -11,7 +11,7 @@ export interface Openers {
   openSearch: () => void;
   openDetail: (slug: string) => void;
   /** Same, but the icon travels from the card into the drawer. */
-  openFromCard: (slug: string) => void;
+  openFromCard: (slug: string, iconLayoutId: string) => void;
 }
 
 /** Owns which overlay is open over a page, and returns focus when the last one closes. */
@@ -21,7 +21,8 @@ export default function Showcase({ children, dock }: {
   dock?: boolean;
 }) {
   const [overlay, dispatch] = useReducer(overlayReducer, null);
-  const [cardSlug, setCardSlug] = useState<string | null>(null);
+  /** The card icon the drawer was opened from, if it was opened from a card. */
+  const [cardIcon, setCardIcon] = useState<{ slug: string; layoutId: string } | null>(null);
   const current = useRef<Overlay>(null);
   /** What had focus before the first overlay opened; kept while one overlay replaces another. */
   const opener = useRef<HTMLElement | null>(null);
@@ -35,9 +36,9 @@ export default function Showcase({ children, dock }: {
     owesFocus.current = true;
     opener.current = document.activeElement as HTMLElement | null;
   };
-  const open = (slug: string, fromCard: boolean) => {
+  const open = (slug: string, iconLayoutId?: string) => {
     remember();
-    setCardSlug(fromCard ? slug : null);
+    setCardIcon(iconLayoutId ? { slug, layoutId: iconLayoutId } : null);
     dispatch({ type: "openDetail", slug });
   };
   const restoreFocus = (e: Event) => {
@@ -65,19 +66,19 @@ export default function Showcase({ children, dock }: {
     <>
       {children({
         openSearch: () => { remember(); dispatch({ type: "openSearch" }); },
-        openDetail: (slug) => open(slug, false),
-        openFromCard: (slug) => open(slug, true),
+        openDetail: (slug) => open(slug),
+        openFromCard: open,
       })}
-      {dock && <FloatingDock onSelect={(slug) => open(slug, false)} />}
+      {dock && <FloatingDock onSelect={(slug) => open(slug)} />}
       <AppDetailDrawer
-        item={product ? { product, fromCard: cardSlug === product.slug } : null}
+        item={product ? { product, iconLayoutId: cardIcon?.slug === product.slug ? cardIcon.layoutId : undefined } : null}
         onClose={() => dispatch({ type: "close", kind: "detail" })}
         onCloseAutoFocus={restoreFocus}
       />
       <CommandMenu
         open={overlay?.kind === "search"}
         onClose={() => dispatch({ type: "close", kind: "search" })}
-        onSelect={(slug) => open(slug, false)}
+        onSelect={(slug) => open(slug)}
         onCloseAutoFocus={restoreFocus}
       />
     </>

@@ -8,8 +8,8 @@ import ProductDetail from "./ProductDetail";
 
 export interface DrawerItem {
   product: Product;
-  /** Opened from its card, so the icon travels from there. */
-  fromCard: boolean;
+  /** Set when opened from a card, so the icon travels from there. */
+  iconLayoutId?: string;
 }
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
 export default function AppDetailDrawer({ item, onClose, onCloseAutoFocus }: Props) {
   // Keeps the content in place while the drawer fades out.
   const [shown, setShown] = useState(item);
-  if (item && (item.product !== shown?.product || item.fromCard !== shown.fromCard)) setShown(item);
+  if (item && (item.product !== shown?.product || item.iconLayoutId !== shown.iconLayoutId)) setShown(item);
 
   return (
     <Dialog.Root open={item !== null} onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -34,7 +34,7 @@ export default function AppDetailDrawer({ item, onClose, onCloseAutoFocus }: Pro
               {/* The panel slides on its own layer; a transform on an ancestor would move the icon's target. */}
               <div aria-hidden="true" className="drawer-panel absolute inset-0 border-l border-outline-variant bg-surface-mid" />
               <ProductDetail product={shown.product} variant="drawer" onNavigate={onClose}
-                iconLayoutId={shown.fromCard ? `icon-${shown.product.slug}` : undefined} />
+                iconLayoutId={shown.iconLayoutId} />
             </motion.div>
           </Dialog.Content>
         )}

@@ -18,6 +18,10 @@ describe("FloatingDock", () => {
     expect(html).toContain(`style="padding-inline:${MAGNIFY.pad}px"`);
   });
 
+  it("starts hidden and out of the tab order, leaving the hero clear", () => {
+    expect(html).toMatch(/<nav\b[^>]*\binert=""[^>]*\bdata-hidden="true"/);
+  });
+
   it("marks nothing as in view before the browser has looked", () => {
     expect(html).not.toContain("aria-current");
   });

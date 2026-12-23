@@ -65,7 +65,7 @@ function OpenApp({ product }: { product: Product }) {
   return (
     <a href={product.url} target="_blank" rel="noopener noreferrer"
       className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-lg bg-primary px-5 py-2.5 text-label-lg font-semibold text-on-primary transition-colors duration-150 hover:bg-primary-hover">
-      Open app <ArrowUpRight size={16} aria-hidden="true" />
+      {product.linkLabel ?? "Open app"} <ArrowUpRight size={16} aria-hidden="true" />
     </a>
   );
 }

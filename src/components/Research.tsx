@@ -81,7 +81,7 @@ export default function Research() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
           <ResearchCard id="p2p-detail" label="P2P connection" className="lg:col-span-7"
             title="Peer-to-peer connection"
-            body="Devices connect to each other directly, so messages and files move between peers without passing through a central server. This is the foundation of Telepathy and Dhurta Sync."
+            body="Devices connect to each other directly whenever the network allows. This is the foundation of Telepathy and Dhurta Sync."
             detail="Used in: Telepathy, Dhurta Sync · Transport: WebRTC · Accounts: not required"
             art={<PeerArt />} />
           <ResearchCard id="wireless-detail" label="Wireless technology" className="lg:col-span-5"

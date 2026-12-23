@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { bentoTiles, type BentoTile } from "@/lib/bento";
+import { bentoTiles, cardIconId, type BentoTile } from "@/lib/bento";
 import { onShowAll } from "@/lib/dock";
 import { CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, products, type ProductCategory } from "@/lib/products";
 import AppIcon from "./AppIcon";
@@ -23,7 +23,9 @@ const LG_SPAN: Record<BentoTile["lg"], string> = {
   12: "lg:col-span-12",
 };
 
-function Card({ tile, index, onSelect }: { tile: BentoTile; index: number; onSelect(slug: string): void }) {
+type OnSelect = (slug: string, iconLayoutId: string) => void;
+
+function Card({ tile, index, iconId, onSelect }: { tile: BentoTile; index: number; iconId: string; onSelect: OnSelect }) {
   const { product: p, large } = tile;
   const banner = large && tile.lg === 12;
 
@@ -36,7 +38,7 @@ function Card({ tile, index, onSelect }: { tile: BentoTile; index: number; onSel
       <article className={`bento-card relative flex w-full min-w-0 flex-col gap-5 rounded-2xl p-5 sm:p-6 ${banner ? "lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[1fr_auto] lg:gap-x-10" : ""}`}>
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
-            <AppIcon product={p} size={large ? 56 : 48} layoutId={`icon-${p.slug}`} />
+            <AppIcon product={p} size={large ? 56 : 48} layoutId={iconId} />
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
               <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[p.status]}`} />
               {STATUS_LABEL[p.status]}
@@ -69,7 +71,7 @@ function Card({ tile, index, onSelect }: { tile: BentoTile; index: number; onSel
             aria-label={`Full details of ${p.name}`}
             onNavigate={(e) => {
               e.preventDefault();
-              onSelect(p.slug);
+              onSelect(p.slug, iconId);
             }}
             // The ::after stretches the link over the card.
             className="inline-flex items-center gap-1.5 rounded-sm text-label-lg font-semibold text-on-surface after:absolute after:inset-0 after:rounded-2xl"
@@ -83,20 +85,23 @@ function Card({ tile, index, onSelect }: { tile: BentoTile; index: number; onSel
   );
 }
 
-export default function BentoShowcase({ onSelect }: { onSelect(slug: string): void }) {
-  const [filter, setFilter] = useState<Filter>("all");
+export default function BentoShowcase({ onSelect }: { onSelect: OnSelect }) {
+  // `grid` counts the sets of cards shown so far.
+  const [{ filter, grid }, setView] = useState<{ filter: Filter; grid: number }>({ filter: "all", grid: 0 });
   // Cards animate in only after a filter is used, never on first load.
   const [filtered, setFiltered] = useState(false);
   const shown = filter === "all" ? apps : apps.filter((p) => p.category === filter);
   const options: Filter[] = ["all", ...categories];
 
-  useEffect(() => onShowAll(() => setFilter("all")), []);
+  const show = (next: Filter) => setView((v) => (v.filter === next ? v : { filter: next, grid: v.grid + 1 }));
+
+  useEffect(() => onShowAll(() => show("all")), []);
 
   return (
     <section id="products" className="mx-auto max-w-[1280px] scroll-mt-16 px-4 py-16 sm:px-8 lg:py-24">
       <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading title="All Dhurta products">
-          Open any product to see its features and try it live on the page.
+          Open any product to see its features, or go to its page to try it live.
         </SectionHeading>
         <div role="group" aria-label="Filter products" className="flex flex-wrap gap-1 self-start rounded-2xl border border-outline-variant bg-surface-mid p-1 lg:self-auto lg:justify-end">
           {options.map((c) => (
@@ -104,7 +109,7 @@ export default function BentoShowcase({ onSelect }: { onSelect(slug: string): vo
               key={c}
               type="button"
               aria-pressed={filter === c}
-              onClick={() => { setFilter(c); setFiltered(true); }}
+              onClick={() => { show(c); setFiltered(true); }}
               className={`cursor-pointer rounded-xl px-3.5 py-2 text-label-sm font-semibold ${
                 filter === c ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface active:text-on-surface"
               }`}
@@ -115,9 +120,9 @@ export default function BentoShowcase({ onSelect }: { onSelect(slug: string): vo
         </div>
       </div>
 
-      <ul key={filter} className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5 ${filtered ? "bento-enter" : ""}`}>
+      <ul key={grid} className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5 ${filtered ? "bento-enter" : ""}`}>
         {bentoTiles(shown).map((tile, i) => (
-          <Card key={tile.product.slug} tile={tile} index={i} onSelect={onSelect} />
+          <Card key={tile.product.slug} tile={tile} index={i} iconId={cardIconId(tile.product.slug, grid)} onSelect={onSelect} />
         ))}
       </ul>
     </section>

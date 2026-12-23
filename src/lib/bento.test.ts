@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { products } from "./products";
-import { bentoTiles, LARGE_SLUGS, type BentoTile } from "./bento";
+import { bentoTiles, cardIconId, LARGE_SLUGS, type BentoTile } from "./bento";
 
 const apps = products.filter((p) => p.category !== "books");
 const subsets = [apps, ...Array.from(new Set(apps.map((p) => p.category)), (c) => apps.filter((p) => p.category === c))];
@@ -39,5 +39,13 @@ describe("bentoTiles", () => {
   it("is asymmetric: large cards in a shared row are unequal", () => {
     const [a, b] = bentoTiles(apps);
     expect(a.lg).not.toBe(b.lg);
+  });
+});
+
+describe("cardIconId", () => {
+  it("differs between sets of cards, so only card and drawer share an icon", () => {
+    expect(cardIconId("suite", 0)).toBe(cardIconId("suite", 0));
+    expect(cardIconId("suite", 0)).not.toBe(cardIconId("suite", 1));
+    expect(cardIconId("suite", 0)).not.toBe(cardIconId("sync", 0));
   });
 });

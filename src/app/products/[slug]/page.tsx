@@ -1,18 +1,33 @@
 import { products } from "@/lib/products";
 import ProductDetailClient from "@/components/ProductDetailClient";
 import { notFound } from "next/navigation";
+import type { Metadata, ResolvingMetadata } from "next";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
+  const title = `${product.name} — Dhurta Products`;
+  // A page's openGraph replaces the layout's whole, so the shared image is carried over.
+  const { openGraph } = await parent;
   return {
-    title: `${product.name} — Dhurta Products`,
+    title,
     description: product.description,
+    openGraph: {
+      title,
+      description: product.description,
+      url: `/products/${product.slug}/`,
+      siteName: "Dhurta Products",
+      type: "website",
+      images: openGraph?.images,
+    },
   };
 }
 

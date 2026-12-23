@@ -51,6 +51,26 @@ function useCardsInView() {
   return inView;
 }
 
+/** Whether the hero has moved up far enough that the dock cannot cover its caption. */
+function useHeroPassed() {
+  // False on the server and on first paint, so the two render alike.
+  const [passed, setPassed] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("ecosystem");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPassed(!entry.isIntersecting),
+      // Only the lower half counts: the dock waits until the hero has left it.
+      { rootMargin: "-50% 0px 0px 0px" },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  return passed;
+}
+
 /** Jumps, without smooth scrolling: the drawer locks the page at once and would cut a scroll short. */
 function showCard(slug: string) {
   const card = document.querySelector<HTMLElement>(`[data-product="${slug}"]`);
@@ -86,6 +106,7 @@ function DockItem({ index, pointer, label, current, children }: ItemProps) {
 export default function FloatingDock({ onSelect }: { onSelect(slug: string): void }) {
   const reduced = useReducedMotion();
   const inView = useCardsInView();
+  const shown = useHeroPassed();
   /** Pointer position along the row of items; null when nothing is magnified. */
   const pointer = useMotionValue<number | null>(null);
   const background = useSpring(useTransform(pointer, (x) => magnify(x, centers).grow), SPRING);
@@ -118,7 +139,9 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
   };
 
   return (
-    <nav aria-label="Product dock" className="dock pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3">
+    // Hidden is also inert: out of the tab order and out of reach while it fades.
+    <nav aria-label="Product dock" inert={!shown} data-hidden={!shown || undefined}
+      className="dock pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3">
       <div className="relative min-w-0 max-w-full">
         <motion.div ref={plate} aria-hidden="true" className="dock-plate pointer-events-auto absolute bottom-0 h-[62px] rounded-[1.25rem]"
           style={{ scaleX: stretch }} />

@@ -329,6 +329,10 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 /* Dock. It sits under the header (z-40) and the drawer and search (z-50). */
 .dock { bottom: calc(10px + env(safe-area-inset-bottom)); }
+.dock[data-hidden] { visibility: hidden; opacity: 0; transform: translateY(12px); }
+@media (prefers-reduced-motion: no-preference) {
+  .dock { transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 200ms; }
+}
 .dock-plate {
   inset-inline: 0;
   background: color-mix(in srgb, var(--color-surface-mid) 68%, transparent);

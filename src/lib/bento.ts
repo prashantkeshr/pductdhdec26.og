@@ -49,3 +49,9 @@ export function bentoTiles(list: Product[]): BentoTile[] {
     ...sized(compact[i] ?? [], false),
   ]).flat();
 }
+
+/**
+ * Shared by a card's icon and the drawer it opens. `grid` changes whenever the cards are
+ * replaced, so a new card never flies in from where the old one was.
+ */
+export const cardIconId = (slug: string, grid: number) => `icon-${grid}-${slug}`;

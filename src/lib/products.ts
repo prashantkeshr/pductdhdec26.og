@@ -23,6 +23,8 @@ export interface Product {
   tech: string[];
   features: string[];
   url: string | null;
+  /** Text of the button leading to `url`, where "Open app" would be wrong. */
+  linkLabel?: string;
   tags: string[];
   platforms?: Platform[];
   workflows?: string[];
@@ -276,6 +278,8 @@ export const products: Product[] = [
     tech: ["Electron", "React", "TypeScript", "Vite"],
     features: ["Tor Ghost Mode", "Chakra Shield", "Omni self-audit dashboard"],
     url: "https://browser.dhurta.org/",
+    // The url is where the app is downloaded, not the app itself.
+    linkLabel: "Visit site",
     platforms: ["Windows", "macOS", "Linux", "Android"],
     tags: ["browser", "privacy", "desktop"],
   },
@@ -294,43 +298,4 @@ export const products: Product[] = [
     url: null,
     tags: ["computer science", "education", "textbook"],
   },
-];
-
-export const researchAreas = [
-  {
-    id: "p2p",
-    title: "Peer-to-Peer Networks",
-    description: "Direct device communication without intermediary servers — applied in Telepathy and Sync.",
-    color: "#2ea8a8",
-    products: ["telepathy", "sync"],
-  },
-  {
-    id: "local-first",
-    title: "Local-First Computing",
-    description: "Data lives on your device, not in someone else's cloud, as in Suite, Career Studio and Kernal.",
-    color: "#52a876",
-    products: ["suite", "career-studio", "kernal"],
-  },
-  {
-    id: "privacy-tech",
-    title: "Privacy Technology",
-    description: "Designs that eliminate unnecessary data collection at the design level, not as a toggle.",
-    color: "#9168e0",
-    products: ["browser", "senses", "telepathy"],
-  },
-  {
-    id: "web-native",
-    title: "Web-Native Applications",
-    description: "Full-capability apps delivered through the browser — WebAssembly, IndexedDB, WebRTC, and Service Workers as first-class tools.",
-    color: "#e06b7e",
-    products: ["suite", "voltara", "veda"],
-  },
-];
-
-export const timeline = [
-  { year: "2022", event: "Dhurta founded. First research into local-first architecture." },
-  { year: "2023", event: "Dhurta Suite reaches 50 tools. Telepathy alpha ships." },
-  { year: "2024", event: "Voltara launches. Veda goes live." },
-  { year: "2025", event: "Prayogika Labs opens. P2P research expands to Sync." },
-  { year: "2026", event: "16 products across 7 categories. products.dhurta.org launched." },
 ];
