@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
+import { ORG_LOGO } from "@/lib/logos";
+import { upcomingProducts } from "@/lib/select";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function BrandMark({ size = 32 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 36 36" width={size} height={size} fill="none" className="text-primary shrink-0" aria-hidden="true">
-      <rect x="2" y="2" width="32" height="32" rx="6" stroke="currentColor" strokeWidth="2.4" />
-      <path d="M10 10H18C22.4 10 26 13.6 26 18C26 22.4 22.4 26 18 26H10V10Z" stroke="currentColor" strokeWidth="2.4" />
-      <circle cx="17" cy="18" r="3" fill="currentColor" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is.
+    <img src={ORG_LOGO} alt="" width={size} height={size} className="object-contain shrink-0" />
   );
 }
 
@@ -19,7 +18,7 @@ const NAV = [
   { href: "#books", label: "Books" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#contact", label: "Contact" },
-];
+].filter((n) => n.href !== "#roadmap" || upcomingProducts().length > 0);
 
 export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearch?: () => void }) {
   const prefix = onHome ? "" : "/";

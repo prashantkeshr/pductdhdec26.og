@@ -153,7 +153,7 @@ export default function HeroEcosystem({ onSelect }: { onSelect(slug: string): vo
       <div className="relative aspect-square">
         <OrbitRings />
         <div aria-hidden="true" className="hub-core absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-[72px] sm:size-24 rounded-full">
-          <BrandMark size={36} />
+          <BrandMark size={52} />
         </div>
         <ul aria-label="Dhurta products" className="absolute inset-0">
           {products.map((product, index) => (

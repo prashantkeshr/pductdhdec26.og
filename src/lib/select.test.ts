@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { products, type Product } from "./products";
-import { HUB_SLUGS, getPlatforms, hubProducts, searchProducts } from "./select";
+import { HUB_SLUGS, getPlatforms, hubProducts, searchProducts, upcomingProducts } from "./select";
 
 const bySlug = (slug: string): Product => {
   const found = products.find((p) => p.slug === slug);
@@ -30,7 +30,7 @@ describe("searchProducts", () => {
   it("matches name, tagline and features in any case, ignoring outer spaces", () => {
     expect(searchProducts("  vOlTaRa ").map((p) => p.slug)).toEqual(["voltara"]);
     expect(searchProducts("no middleman").map((p) => p.slug)).toEqual(["sync"]);
-    expect(searchProducts("PDF AND JSON").map((p) => p.slug)).toEqual(["career-studio"]);
+    expect(searchProducts("PDF AND DOCX").map((p) => p.slug)).toEqual(["career-studio"]);
   });
 
   it("returns nothing when there is no match", () => {
@@ -40,7 +40,7 @@ describe("searchProducts", () => {
 
 describe("getPlatforms", () => {
   it("claims no platform for a product without an address", () => {
-    expect(getPlatforms(bySlug("movi"))).toEqual([]);
+    expect(getPlatforms(bySlug("books-cs"))).toEqual([]);
   });
 
   it("claims Web for a product with an address", () => {
@@ -52,8 +52,47 @@ describe("getPlatforms", () => {
   });
 });
 
+describe("upcomingProducts", () => {
+  it("is empty now that nothing is coming soon", () => {
+    expect(upcomingProducts()).toEqual([]);
+  });
+
+  it("returns only coming-soon products", () => {
+    const soon: Product = { ...bySlug("suite"), status: "coming-soon" };
+    expect(upcomingProducts([bySlug("veda"), soon])).toEqual([soon]);
+  });
+});
+
 describe("product data", () => {
-  it("points Veda at its own domain", () => {
-    expect(bySlug("veda").url).toBe("https://veda.dhurta.org/");
+  it.each([
+    ["senses", "senses.dhurta.org"],
+    ["suite", "suite.dhurta.org"],
+    ["telepathy", "telepathy.dhurta.com"],
+    ["voltara", "voltara.dhurta.com"],
+    ["kernal", "kernal.dhurta.org"],
+    ["veda", "veda.dhurta.org"],
+    ["sync", "sync.dhurta.com"],
+    ["career-studio", "careerstudio.dhurta.org"],
+    ["movi", "movi.guru"],
+    ["personality", "personality.dhurta.org"],
+    ["namebloom", "babybloom.hle.co.in"],
+    ["sportiya", "sportiya.eport.live"],
+    ["techpedia", "techpedia.live"],
+    ["prayogika", "practiclelab.dhurta.org"],
+    ["browser", "browser.dhurta.org"],
+  ])("points %s at %s", (slug, host) => {
+    expect(bySlug(slug).url).toBe(`https://${host}/`);
+  });
+
+  it("leaves the book without an address", () => {
+    expect(bySlug("books-cs").url).toBeNull();
+  });
+
+  it("lists the browser's desktop platforms", () => {
+    expect(getPlatforms(bySlug("browser"))).toEqual(["Windows", "macOS", "Linux"]);
+  });
+
+  it.each(["sportiya", "techpedia", "browser"])("marks %s live", (slug) => {
+    expect(bySlug(slug).status).toBe("live");
   });
 });

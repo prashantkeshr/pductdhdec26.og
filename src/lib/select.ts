@@ -33,3 +33,7 @@ export function searchProducts(query: string): Product[] {
 export function getPlatforms(p: Product): Platform[] {
   return p.platforms ?? (p.url ? ["Web"] : []);
 }
+
+export function upcomingProducts(list: Product[] = products): Product[] {
+  return list.filter((p) => p.status === "coming-soon");
+}

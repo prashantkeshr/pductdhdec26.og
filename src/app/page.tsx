@@ -7,11 +7,12 @@ import { ArrowUpRight } from "lucide-react";
 import { products, CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, type ProductCategory } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import AppIcon from "@/components/AppIcon";
+import { upcomingProducts } from "@/lib/select";
 import HeroEcosystem from "@/components/HeroEcosystem";
 
 const apps = products.filter((p) => p.category !== "books");
 const books = products.filter((p) => p.category === "books");
-const upcoming = products.filter((p) => p.status === "coming-soon");
+const upcoming = upcomingProducts();
 
 const ACCENTS = ["text-on-primary-container", "text-secondary", "text-tertiary"] as const;
 const HOVER_BORDERS = ["hover:border-primary", "hover:border-secondary", "hover:border-tertiary"] as const;
@@ -209,6 +210,7 @@ function Books() {
 }
 
 function Roadmap() {
+  if (upcoming.length === 0) return null;
   return (
     <section id="roadmap" className="border-t border-outline-variant bg-surface-low scroll-mt-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-section">
