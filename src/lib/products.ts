@@ -49,6 +49,19 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   books: "Books",
 };
 
+export const STATUS_LABEL: Record<ProductStatus, string> = {
+  live: "Live",
+  beta: "Beta",
+  "coming-soon": "Coming soon",
+};
+
+/** Dot color classes that go with STATUS_LABEL. */
+export const STATUS_DOT: Record<ProductStatus, string> = {
+  live: "bg-tertiary",
+  beta: "bg-secondary",
+  "coming-soon": "bg-outline",
+};
+
 export const products: Product[] = [
   {
     slug: "senses",

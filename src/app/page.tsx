@@ -2,42 +2,38 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { products, CATEGORY_LABELS, type Product, type ProductCategory } from "@/lib/products";
+import { products, CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, type ProductCategory } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import AppIcon from "@/components/AppIcon";
+import HeroEcosystem from "@/components/HeroEcosystem";
 
 const apps = products.filter((p) => p.category !== "books");
 const books = products.filter((p) => p.category === "books");
 const upcoming = products.filter((p) => p.status === "coming-soon");
-const featured = apps.filter((p) => p.status === "live");
-
-const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" } as const;
-const STATUS_DOT = { live: "bg-tertiary", beta: "bg-secondary", "coming-soon": "bg-outline" } as const;
 
 const ACCENTS = ["text-on-primary-container", "text-secondary", "text-tertiary"] as const;
 const HOVER_BORDERS = ["hover:border-primary", "hover:border-secondary", "hover:border-tertiary"] as const;
-const OFFSETS = ["", "translate-y-3", "-translate-y-2", "translate-y-2", "-translate-y-3", "translate-y-1", "-translate-y-1"];
 
-function Hero() {
-  const [hint, setHint] = useState("Hover or tap an icon");
+function Hero({ onSelect }: { onSelect(slug: string): void }) {
   return (
-    <section id="top" className="relative overflow-hidden border-b border-outline-variant bg-surface-low">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section id="ecosystem" className="relative overflow-hidden border-b border-outline-variant bg-surface-low scroll-mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-high/80 backdrop-blur-md border border-outline-variant">
-            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="w-2 h-2 rounded-full bg-tertiary" />
             <span className="font-mono text-mono-sm text-on-surface">DHURTA · {apps.length} PRODUCTS</span>
           </div>
           <h1 className="font-headline text-display-m md:text-display text-on-surface text-balance">
             Every Dhurta product, live in one place.
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            Hover any icon to preview it, browse the featured rail, or open a product to try it right here on the page.
+            Apps, platforms, tools and research from one family. Pick a product from the hub, or explore the full list.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <a href="#products" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 font-body text-label-lg font-semibold">
-              Browse all {apps.length} products
+              Explore all apps
             </a>
             <a href="#contact" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-surface-high/80 backdrop-blur-md text-on-surface border border-outline-variant hover:border-secondary transition-colors duration-150 font-body text-label-lg font-semibold">
               Contact us
@@ -46,63 +42,7 @@ function Hero() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative bg-surface-lowest/70 backdrop-blur-md border border-outline-variant rounded-lg p-5 sm:p-8">
-            <div className="flex items-center justify-between gap-4 mb-6">
-              <span className="font-mono text-mono-sm text-tertiary">INTERACTIVE ICON MATRIX</span>
-              <span aria-live="polite" className="font-mono text-mono-sm text-on-surface-variant truncate">{hint}</span>
-            </div>
-            <div className="grid grid-cols-4 sm:grid-cols-5 gap-4 items-center justify-items-center py-4">
-              {apps.map((p, i) => (
-                <Link key={p.slug} href={`/products/${p.slug}/`} aria-label={p.name}
-                  onMouseEnter={() => setHint(`${p.name} · ${p.tagline}`)}
-                  onFocus={() => setHint(`${p.name} · ${p.tagline}`)}
-                  className={`scatter-tile ${OFFSETS[i % OFFSETS.length]} relative rounded-2xl hover:scale-110 transition-transform duration-150 flex items-center justify-center`}>
-                  <AppIcon product={p} size={60} />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RailCard({ p, i, hidden }: { p: Product; i: number; hidden?: boolean }) {
-  return (
-    <Link href={`/products/${p.slug}/`} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}
-      className={`w-[300px] sm:w-[340px] shrink-0 rounded-md bg-surface-mid/90 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} p-6 flex flex-col justify-between gap-4 transition-colors duration-150`}>
-      <div className="flex items-center justify-between gap-3">
-        <span className={`font-mono text-mono-sm ${ACCENTS[i % 3]}`}>{CATEGORY_LABELS[p.category].toUpperCase()}</span>
-        <span className="font-mono text-mono-sm text-on-surface-variant truncate">
-          {p.url ? new URL(p.url).hostname : STATUS_LABEL[p.status]}
-        </span>
-      </div>
-      <div className="flex items-center gap-4">
-        <AppIcon product={p} size={48} />
-        <div>
-          <h3 className="font-headline text-headline-md text-on-surface">{p.name}</h3>
-          <p className="font-body text-body-md text-on-surface-variant mt-1">{p.tagline}</p>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-function FeaturedRail() {
-  return (
-    <section id="showcase" className="border-b border-outline-variant bg-surface-lowest py-8 overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 mb-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-5 rounded-full bg-primary" />
-          <h2 className="font-headline text-title-lg text-on-surface">Featured releases</h2>
-        </div>
-        <span className="font-mono text-mono-sm text-on-surface-variant hidden sm:block">AUTO-SLIDING · HOVER TO PAUSE</span>
-      </div>
-      <div className="cinema-rail w-full overflow-hidden">
-        <div className="cinema-track gap-6 px-4 sm:px-8">
-          {featured.map((p, i) => <RailCard key={p.slug} p={p} i={i} />)}
-          {featured.map((p, i) => <RailCard key={`${p.slug}-dup`} p={p} i={i} hidden />)}
+          <HeroEcosystem onSelect={onSelect} />
         </div>
       </div>
     </section>
@@ -323,12 +263,15 @@ function Contact() {
 }
 
 export default function Home() {
+  // Until the detail drawer exists, selecting a product opens its page.
+  const router = useRouter();
+  const openProduct = (slug: string) => router.push(`/products/${slug}/`);
+
   return (
     <div className="min-h-screen flex flex-col">
       <SiteNav />
       <main className="flex-1">
-        <Hero />
-        <FeaturedRail />
+        <Hero onSelect={openProduct} />
         <ProductsGrid />
         <Research />
         <Books />

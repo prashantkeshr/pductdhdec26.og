@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function BrandMark({ size = 32 }: { size?: number }) {
@@ -13,7 +13,7 @@ export function BrandMark({ size = 32 }: { size?: number }) {
 }
 
 const NAV = [
-  { href: "#showcase", label: "Showcase" },
+  { href: "#ecosystem", label: "Ecosystem" },
   { href: "#products", label: "Products" },
   { href: "#research", label: "Research" },
   { href: "#books", label: "Books" },
@@ -21,7 +21,7 @@ const NAV = [
   { href: "#contact", label: "Contact" },
 ];
 
-export function SiteNav({ onHome = true }: { onHome?: boolean }) {
+export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearch?: () => void }) {
   const prefix = onHome ? "" : "/";
   return (
     <header className="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline-variant">
@@ -44,6 +44,12 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {onSearch && (
+            <button type="button" onClick={onSearch} aria-label="Search products" title="Search"
+              className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-sm bg-surface-high border border-outline-variant text-on-surface hover:border-secondary cursor-pointer">
+              <Search size={16} aria-hidden="true" />
+            </button>
+          )}
           <ThemeToggle />
           <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">

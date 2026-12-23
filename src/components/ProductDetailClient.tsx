@@ -3,12 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, RotateCw } from "lucide-react";
-import { type Product, products, CATEGORY_LABELS } from "@/lib/products";
+import { type Product, products, CATEGORY_LABELS, STATUS_LABEL } from "@/lib/products";
 import { getProductMockup } from "./ProductMockup";
 import { SiteNav, SiteFooter } from "./SiteChrome";
 import AppIcon from "./AppIcon";
-
-const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" } as const;
 
 function LiveContainer({ product }: { product: Product }) {
   const [mode, setMode] = useState<"live" | "preview">(product.url ? "live" : "preview");
