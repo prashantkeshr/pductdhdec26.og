@@ -9,6 +9,8 @@ export type ProductCategory =
 
 export type ProductStatus = "live" | "beta" | "coming-soon";
 
+export type Platform = "Web" | "Windows" | "macOS" | "Linux" | "iOS" | "Android";
+
 export interface Product {
   slug: string;
   name: string;
@@ -23,6 +25,9 @@ export interface Product {
   features: string[];
   url: string | null;
   tags: string[];
+  platforms?: Platform[];
+  workflows?: string[];
+  architecture?: string[];
 }
 
 export const CATEGORY_COLORS: Record<ProductCategory, string> = {
@@ -139,7 +144,7 @@ export const products: Product[] = [
     featured: false,
     tech: ["React", "TypeScript", "Vite"],
     features: ["Every school and state board", "IITs, NITs, IISc, AIIMS and NLUs", "Class 3 to PhD, free"],
-    url: "https://prashantkeshr.github.io/vdaag26.du.og/",
+    url: "https://veda.dhurta.org/",
     tags: ["education", "knowledge", "learning"],
   },
   {
