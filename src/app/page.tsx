@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { products, CATEGORY_LABELS, type Product, type ProductCategory } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
+import AppIcon from "@/components/AppIcon";
 
 const apps = products.filter((p) => p.category !== "books");
 const books = products.filter((p) => p.category === "books");
@@ -17,14 +18,6 @@ const STATUS_DOT = { live: "bg-tertiary", beta: "bg-secondary", "coming-soon": "
 const ACCENTS = ["text-on-primary-container", "text-secondary", "text-tertiary"] as const;
 const HOVER_BORDERS = ["hover:border-primary", "hover:border-secondary", "hover:border-tertiary"] as const;
 const OFFSETS = ["", "translate-y-3", "-translate-y-2", "translate-y-2", "-translate-y-3", "translate-y-1", "-translate-y-1"];
-
-function ProductIcon({ product, size }: { product: Product; size: number }) {
-  if (!product.icon) {
-    return <span className="font-headline text-on-primary-container" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
-  }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={product.icon} alt="" width={size} height={size} className="object-contain" style={{ width: size, height: size }} />;
-}
 
 function Hero() {
   const [hint, setHint] = useState("Hover or tap an icon");
@@ -63,8 +56,8 @@ function Hero() {
                 <Link key={p.slug} href={`/products/${p.slug}/`} aria-label={p.name}
                   onMouseEnter={() => setHint(`${p.name} · ${p.tagline}`)}
                   onFocus={() => setHint(`${p.name} · ${p.tagline}`)}
-                  className={`scatter-tile ${OFFSETS[i % OFFSETS.length]} relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-surface-mid/75 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} hover:scale-110 transition-transform duration-150 flex items-center justify-center`}>
-                  <ProductIcon product={p} size={32} />
+                  className={`scatter-tile ${OFFSETS[i % OFFSETS.length]} relative rounded-2xl hover:scale-110 transition-transform duration-150 flex items-center justify-center`}>
+                  <AppIcon product={p} size={60} />
                 </Link>
               ))}
             </div>
@@ -86,7 +79,7 @@ function RailCard({ p, i, hidden }: { p: Product; i: number; hidden?: boolean })
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <ProductIcon product={p} size={40} />
+        <AppIcon product={p} size={48} />
         <div>
           <h3 className="font-headline text-headline-md text-on-surface">{p.name}</h3>
           <p className="font-body text-body-md text-on-surface-variant mt-1">{p.tagline}</p>
@@ -153,9 +146,7 @@ function ProductsGrid() {
           <Link key={p.slug} href={`/products/${p.slug}/`}
             className="h-full bg-surface-mid/80 backdrop-blur-md border border-outline-variant hover:border-primary rounded-md p-6 flex flex-col justify-between gap-4 transition-colors duration-150">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-sm bg-surface-high border border-outline-variant flex items-center justify-center shrink-0">
-                <ProductIcon product={p} size={28} />
-              </div>
+              <AppIcon product={p} size={48} />
               <div className="min-w-0">
                 <h3 className="font-body text-title-lg font-semibold text-on-surface">{p.name}</h3>
                 <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant">
@@ -291,7 +282,7 @@ function Roadmap() {
               className={`bg-surface-mid/75 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} rounded-md p-6 flex flex-col gap-2 transition-colors duration-150`}>
               <div className="flex items-center justify-between">
                 <span className={`font-mono text-mono-sm ${ACCENTS[i % 3]}`}>COMING SOON</span>
-                <ProductIcon product={p} size={28} />
+                <AppIcon product={p} size={40} />
               </div>
               <h3 className="font-body text-title-lg font-semibold text-on-surface">{p.name}</h3>
               <p className="font-body text-body-md text-on-surface-variant">{p.tagline}</p>

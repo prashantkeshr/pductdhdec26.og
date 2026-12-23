@@ -6,16 +6,9 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, RotateCw } from "lucide-react";
 import { type Product, products, CATEGORY_LABELS } from "@/lib/products";
 import { getProductMockup } from "./ProductMockup";
 import { SiteNav, SiteFooter } from "./SiteChrome";
+import AppIcon from "./AppIcon";
 
 const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" } as const;
-
-function ProductIcon({ product, size }: { product: Product; size: number }) {
-  if (!product.icon) {
-    return <span className="font-headline text-on-primary-container" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
-  }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={product.icon} alt="" width={size} height={size} className="object-contain" style={{ width: size, height: size }} />;
-}
 
 function LiveContainer({ product }: { product: Product }) {
   const [mode, setMode] = useState<"live" | "preview">(product.url ? "live" : "preview");
@@ -93,13 +86,11 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               <div className="flex items-start gap-6">
                 {product.url ? (
                   <a href={product.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${product.name}`}
-                    className="w-16 h-16 rounded-md bg-surface-mid/80 backdrop-blur-md border border-outline-variant hover:border-primary flex items-center justify-center shrink-0">
-                    <ProductIcon product={product} size={36} />
+                    className="flex shrink-0 rounded-2xl">
+                    <AppIcon product={product} size={64} animate />
                   </a>
                 ) : (
-                  <div className="w-16 h-16 rounded-md bg-surface-mid/80 border border-outline-variant flex items-center justify-center shrink-0">
-                    <ProductIcon product={product} size={36} />
-                  </div>
+                  <AppIcon product={product} size={64} animate />
                 )}
                 <div className="flex flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">

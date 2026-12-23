@@ -162,6 +162,61 @@ h1, h2, h3 { font-weight: 600; }
   html { scroll-behavior: auto; }
 }
 
+/* AppIcon: glow, squircle container and stroke layers. --accent is the product color;
+   it is mixed toward white or slate so strokes keep 3:1 on either surface. */
+.app-icon {
+  --icon-ink: color-mix(in srgb, var(--accent) 80%, #ffffff);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-theme="light"] .app-icon { --icon-ink: color-mix(in srgb, var(--accent) 60%, #0f172a); }
+
+.app-icon-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(closest-side, var(--accent), transparent);
+  opacity: 0.14;
+  pointer-events: none;
+  transition: opacity 200ms, transform 200ms;
+}
+.app-icon:hover .app-icon-glow,
+a:focus-visible .app-icon-glow,
+a:active .app-icon-glow { opacity: 0.32; transform: scale(1.08); }
+
+.app-icon-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: color-mix(in srgb, var(--accent) 10%, var(--color-surface-mid));
+  stroke: color-mix(in srgb, var(--accent) 28%, transparent);
+  stroke-width: 1px;
+}
+
+.app-icon-glyph {
+  position: relative;
+  fill: none;
+  stroke: var(--icon-ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes icon-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-icon-draw path { animation: icon-draw 900ms ease-out backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-icon-glow { transition: none; }
+}
+
 /* Mock-app styles used inside the live preview container */
 .mockup-root {
   width: 100%;
