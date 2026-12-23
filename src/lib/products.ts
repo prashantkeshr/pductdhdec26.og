@@ -59,7 +59,7 @@ export const products: Product[] = [
     featured: true,
     tech: ["Astro", "TypeScript"],
     features: ["On-device ranking", "Locally processed", "Offline-ready"],
-    url: null,
+    url: "https://senses.dhurta.org/",
     tags: ["privacy", "media", "discovery"],
   },
   {
@@ -75,7 +75,7 @@ export const products: Product[] = [
     featured: true,
     tech: ["React", "TypeScript", "WebAssembly"],
     features: ["96 integrated tools", "Locally processed", "Enterprise-ready"],
-    url: null,
+    url: "https://suite.dhurta.org/",
     tags: ["productivity", "privacy", "tools"],
   },
   {
@@ -123,7 +123,7 @@ export const products: Product[] = [
     featured: false,
     tech: ["React", "TypeScript", "IndexedDB"],
     features: ["Full offline operation", "In-browser code execution", "Structured learning paths"],
-    url: null,
+    url: "https://kernal.dhurta.org/",
     tags: ["learning", "developer", "offline"],
   },
   {
@@ -203,7 +203,7 @@ export const products: Product[] = [
     featured: false,
     tech: ["Flutter", "Android"],
     features: ["On-device exploration", "Pattern tracking", "Growth intentions"],
-    url: null,
+    url: "https://personality.dhurta.org/",
     tags: ["wellness", "self-improvement", "mobile"],
   },
   {
@@ -283,7 +283,7 @@ export const products: Product[] = [
     featured: false,
     tech: ["Electron", "TypeScript", "Chromium"],
     features: ["Security-by-design", "Minimal data footprint", "Enterprise-ready"],
-    url: null,
+    url: "https://browser.dhurta.org/",
     tags: ["browser", "privacy", "enterprise"],
   },
   {
