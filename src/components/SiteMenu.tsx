@@ -46,8 +46,8 @@ export default function SiteMenu({ links }: { links: { href: string; label: stri
               </a>
             </li>
           ))}
-          {/* The header's own dhurta.org button does not fit below 360px. */}
-          <li className="min-[360px]:hidden">
+          {/* The header's own dhurta.org button does not fit below 384px. */}
+          <li className="min-[384px]:hidden">
             <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-md px-2 py-2.5 font-body text-label-lg font-semibold text-on-surface-variant hover:text-on-surface">
               dhurta.org <ArrowUpRight size={16} aria-hidden="true" />

@@ -303,7 +303,9 @@ a:active .app-icon-glow { opacity: 0.32; transform: scale(1.08); }
 
 /* Drawer and command search. Exit animations keep Radix content mounted until they end. */
 .overlay-scrim { background: rgb(2 6 23 / 0.6); }
-.drawer { padding-bottom: env(safe-area-inset-bottom); }
+.drawer { padding-bottom: env(safe-area-inset-bottom); padding-right: env(safe-area-inset-right); }
+/* The viewport covers the notch, so the page keeps clear of it in landscape. */
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .command-input:focus-visible { outline: none; }
 .command-menu:focus-within .command-input { caret-color: var(--color-secondary); }
 .command-item[data-selected="true"] {

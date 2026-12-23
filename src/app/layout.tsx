@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
+
+// "cover" lets env(safe-area-inset-*) report the notch and home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({
   children,

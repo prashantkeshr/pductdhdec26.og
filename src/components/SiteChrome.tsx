@@ -53,7 +53,7 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
           <ThemeToggle />
           <SiteMenu links={NAV.map((n) => ({ ...n, href: `${prefix}${n.href}` }))} />
           <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
-            className="max-[359px]:hidden inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
+            className="max-[383px]:hidden inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
             dhurta.org <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
