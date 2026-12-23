@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HUB_SLUGS } from "./select";
-import { HUB_RINGS, hubPosition, opensOnClick, tooltipPlacement } from "./hub";
+import { HUB_RINGS, hubPosition, opensOnClick } from "./hub";
 
 const positions = HUB_SLUGS.map((_, i) => hubPosition(i));
 const radius = ({ x, y }: { x: number; y: number }) => Math.hypot(x - 50, y - 50);
@@ -26,19 +26,10 @@ describe("hubPosition", () => {
   });
 });
 
-describe("tooltipPlacement", () => {
-  it("opens toward the middle of the stage", () => {
-    expect(tooltipPlacement(hubPosition(0))).toEqual({ side: "below", align: "center" });
-    expect(tooltipPlacement(hubPosition(2))).toEqual({ side: "above", align: "end" });
-    expect(tooltipPlacement(hubPosition(4))).toEqual({ side: "above", align: "center" });
-    expect(tooltipPlacement(hubPosition(6))).toEqual({ side: "above", align: "start" });
-  });
-});
-
 describe("opensOnClick", () => {
   const click = { pointerType: "touch", wasShowing: false, detail: 1 };
 
-  it("makes the first touch or pen tap show the tooltip only", () => {
+  it("makes the first touch or pen tap show the caption only", () => {
     expect(opensOnClick(click)).toBe(false);
     expect(opensOnClick({ ...click, pointerType: "pen" })).toBe(false);
   });

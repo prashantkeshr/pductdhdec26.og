@@ -16,16 +16,8 @@ export function hubPosition(index: number): Point {
   return { x: round(50 + r * Math.sin(angle)), y: round(50 - r * Math.cos(angle)) };
 }
 
-/** Keeps a node's tooltip on the stage by opening it toward the middle. */
-export function tooltipPlacement({ x, y }: Point) {
-  return {
-    side: y < 35 ? "below" : "above",
-    align: x < 40 ? "start" : x > 60 ? "end" : "center",
-  } as const;
-}
-
 /**
- * Touch has no hover, so the first tap only shows the tooltip.
+ * Touch has no hover, so the first tap only shows the caption.
  * `detail` is 0 for keyboard and assistive-technology activation.
  */
 export function opensOnClick({ pointerType, wasShowing, detail }: {

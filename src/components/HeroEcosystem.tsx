@@ -2,52 +2,53 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import Link from "next/link";
-import { HUB_RINGS, hubPosition, opensOnClick, tooltipPlacement } from "@/lib/hub";
+import { ArrowRight } from "lucide-react";
+import { HUB_RINGS, hubPosition, opensOnClick } from "@/lib/hub";
 import { CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, type Product } from "@/lib/products";
 import { hubProducts } from "@/lib/select";
 import AppIcon from "./AppIcon";
 import { BrandMark } from "./SiteChrome";
 
 const TILT_DEGREES = 16;
-
-const SIDE = { above: "bottom-full pb-3", below: "top-full pt-3" } as const;
-const ALIGN = { start: "left-0", center: "left-1/2 -translate-x-1/2", end: "right-0" } as const;
+// Visibility is transitioned too, otherwise it flips at once and cuts off the fade-out.
+const FADE = "transition-[opacity,visibility] duration-150 motion-reduce:transition-none";
 
 interface NodeProps {
   product: Product;
   index: number;
   active: boolean;
-  setActive: (next: (current: string | null) => string | null) => void;
+  /** Mouse over the node. */
+  onHover: (slug: string) => void;
+  /** Keyboard focus or first tap. */
+  onPick: (slug: string) => void;
   onSelect: (slug: string) => void;
 }
 
-function HubNode({ product, index, active, setActive, onSelect }: NodeProps) {
-  const point = hubPosition(index);
-  const { side, align } = tooltipPlacement(point);
-  const press = useRef({ pointerType: "mouse", wasShowing: false });
-  const tooltipId = `hub-tip-${product.slug}`;
+/** Runs onSelect for a plain click and leaves "open in a new tab" to the browser. */
+function plainClick(e: MouseEvent, run: () => void) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  run();
+}
 
-  const show = () => setActive(() => product.slug);
-  const hide = () => setActive((current) => (current === product.slug ? null : current));
+function HubNode({ product, index, active, onHover, onPick, onSelect }: NodeProps) {
+  const point = hubPosition(index);
+  const press = useRef({ pointerType: "mouse", wasShowing: false });
+  const descriptionId = `hub-about-${product.slug}`;
 
   const tilt = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse") return;
     const box = e.currentTarget.getBoundingClientRect();
-    // The tooltip is a child too, so clamp to the icon box.
-    const offset = (at: number, size: number) => Math.min(Math.max(at / size - 0.5, -0.5), 0.5);
-    const x = offset(e.clientX - box.left, box.width);
-    const y = offset(e.clientY - box.top, box.height);
+    const x = (e.clientX - box.left) / box.width - 0.5;
+    const y = (e.clientY - box.top) / box.height - 0.5;
     e.currentTarget.style.setProperty("--tilt-x", `${-y * TILT_DEGREES}deg`);
     e.currentTarget.style.setProperty("--tilt-y", `${x * TILT_DEGREES}deg`);
   };
 
-  const click = (e: MouseEvent) => {
-    // Let the browser handle "open in a new tab".
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
+  const click = (e: MouseEvent) => plainClick(e, () => {
     if (opensOnClick({ ...press.current, detail: e.detail })) onSelect(product.slug);
-    else show();
-  };
+    else onPick(product.slug);
+  });
 
   return (
     <li
@@ -61,45 +62,27 @@ function HubNode({ product, index, active, setActive, onSelect }: NodeProps) {
             data-hub-node
             data-active={active || undefined}
             aria-label={product.name}
-            aria-describedby={tooltipId}
+            aria-describedby={descriptionId}
             className="hub-node relative flex rounded-2xl"
             onPointerDown={(e) => { press.current = { pointerType: e.pointerType, wasShowing: active }; }}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse") show(); }}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(product.slug); }}
             onPointerMove={tilt}
             onPointerLeave={(e) => {
               if (e.pointerType !== "mouse") return;
               e.currentTarget.style.removeProperty("--tilt-x");
               e.currentTarget.style.removeProperty("--tilt-y");
-              hide();
             }}
-            onFocus={show}
-            onBlur={hide}
+            onFocus={() => onPick(product.slug)}
             onClick={click}
           >
-            {/* zoom, not scale: grows the icon and its hit area but not the tooltip text. */}
+            {/* zoom, not scale: grows the hit area along with the icon. */}
             <span className="hub-tilt flex sm:[zoom:1.1] lg:[zoom:1.15]">
               <AppIcon product={product} size={56} animate={active} />
             </span>
-            {/* Inside the link: it can be hovered, and tapping it counts as the second tap. */}
-            <span
-              id={tooltipId}
-              role="tooltip"
-              className={`absolute w-max ${SIDE[side]} ${ALIGN[align]} transition-opacity duration-150 motion-reduce:transition-none ${
-                active ? "opacity-100" : "invisible opacity-0 pointer-events-none"
-              }`}
-            >
-              <span className="flex flex-col gap-1 rounded-lg border border-outline-variant bg-surface-high px-3 py-2 text-left shadow-lg shadow-black/25">
-                <span className="font-body text-label-lg font-semibold text-on-surface">{product.name}</span>
-                <span className="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant">
-                  {CATEGORY_LABELS[product.category]}
-                  <span className="flex items-center gap-1.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[product.status]}`} />
-                    {STATUS_LABEL[product.status]}
-                  </span>
-                </span>
-              </span>
-            </span>
           </Link>
+          <span id={descriptionId} hidden>
+            {CATEGORY_LABELS[product.category]}, {STATUS_LABEL[product.status]}
+          </span>
         </div>
       </div>
     </li>
@@ -133,15 +116,25 @@ function OrbitRings() {
 }
 
 export default function HeroEcosystem({ onSelect }: { onSelect(slug: string): void }) {
-  const [active, setActive] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  // Outlives `active`, so the caption keeps its text while it fades out.
+  const [last, setLast] = useState<Product | null>(null);
+  const products = hubProducts();
+  const active = hovered ?? picked;
+  const remember = (slug: string) => setLast(products.find((p) => p.slug === slug) ?? null);
+  const hover = (slug: string) => { setHovered(slug); remember(slug); };
+  // Focus or tap takes over from a resting mouse, so the caption matches what Enter opens.
+  const pick = (slug: string) => { setHovered(null); setPicked(slug); remember(slug); };
 
-  // A tap elsewhere or Escape closes the tooltip.
+  // A tap elsewhere or Escape closes the caption.
   useEffect(() => {
     if (!active) return;
+    const close = () => { setHovered(null); setPicked(null); };
     const onPointerDown = (e: globalThis.PointerEvent) => {
-      if (!(e.target as Element).closest("[data-hub-node]")) setActive(null);
+      if (!(e.target as Element).closest("[data-hub-node], [data-hub-caption]")) close();
     };
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setActive(null); };
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -151,22 +144,58 @@ export default function HeroEcosystem({ onSelect }: { onSelect(slug: string): vo
   }, [active]);
 
   return (
-    <div className="w-full max-w-[560px] mx-auto">
+    // Hover ends on leaving the whole hub, not one node, so the caption link stays reachable.
+    <div
+      className="w-full max-w-[560px] mx-auto"
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(null); }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPicked(null); }}
+    >
       <div className="relative aspect-square">
         <OrbitRings />
         <div aria-hidden="true" className="hub-core absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-[72px] sm:size-24 rounded-full">
           <BrandMark size={36} />
         </div>
         <ul aria-label="Dhurta products" className="absolute inset-0">
-          {hubProducts().map((product, index) => (
+          {products.map((product, index) => (
             <HubNode key={product.slug} product={product} index={index} active={active === product.slug}
-              setActive={setActive} onSelect={onSelect} />
+              onHover={hover} onPick={pick} onSelect={onSelect} />
           ))}
         </ul>
       </div>
-      <p className="hidden pointer-coarse:block mt-3 text-center font-mono text-mono-sm text-on-surface-variant">
-        Tap an icon for details, tap again to open
-      </p>
+      {/* Below the stage so it never covers an icon; fixed height so nothing shifts. */}
+      <div className="relative mt-4 h-16">
+        <p className={`absolute inset-0 flex items-center justify-center text-center font-mono text-mono-sm text-on-surface-variant ${FADE} ${active ? "invisible opacity-0" : "opacity-100"}`}>
+          <span className="pointer-coarse:hidden">Hover or focus an icon for details</span>
+          <span className="hidden pointer-coarse:inline">Tap an icon for details, tap again to open</span>
+        </p>
+        {last && (
+          // A pointer shortcut that repeats the node's link, so it is left out of the tab order.
+          <Link
+            href={`/products/${last.slug}/`}
+            data-hub-caption
+            tabIndex={-1}
+            aria-hidden="true"
+            // Safari would otherwise blur the node and hide the caption before the click lands.
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={(e) => plainClick(e, () => onSelect(last.slug))}
+            className={`absolute inset-y-0 left-1/2 -translate-x-1/2 w-max max-w-full flex items-center gap-4 rounded-lg border border-outline-variant bg-surface-high px-4 hover:border-secondary ${FADE} ${
+              active ? "opacity-100" : "invisible opacity-0"
+            }`}
+          >
+            <span className="flex flex-col gap-1">
+              <span className="font-body text-label-lg font-semibold text-on-surface">{last.name}</span>
+              <span className="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant">
+                {CATEGORY_LABELS[last.category]}
+                <span className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[last.status]}`} />
+                  {STATUS_LABEL[last.status]}
+                </span>
+              </span>
+            </span>
+            <ArrowRight size={16} className="shrink-0 text-on-surface" />
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
