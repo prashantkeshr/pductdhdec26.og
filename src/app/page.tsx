@@ -43,7 +43,7 @@ function Hero() {
             Hover any icon to preview it, browse the featured rail, or open a product to try it right here on the page.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
-            <a href="#products" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-150 font-body text-label-lg font-semibold">
+            <a href="#products" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 font-body text-label-lg font-semibold">
               Browse all {apps.length} products
             </a>
             <a href="#contact" className="inline-flex items-center px-5 py-2.5 rounded-sm bg-surface-high/80 backdrop-blur-md text-on-surface border border-outline-variant hover:border-secondary transition-colors duration-150 font-body text-label-lg font-semibold">
@@ -317,7 +317,7 @@ function Contact() {
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-4 lg:justify-end">
             <a href="https://dhurta.org/contact/" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg font-semibold">
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-body text-label-lg font-semibold">
               Open the contact form <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"

@@ -46,7 +46,7 @@ function LiveContainer({ product }: { product: Product }) {
           </button>
           {product.url && (
             <a href={product.url} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-primary text-on-primary font-body text-label-sm font-semibold hover:bg-primary-container">
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-primary text-on-primary font-body text-label-sm font-semibold hover:bg-primary-hover">
               Pop out <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           )}
@@ -74,7 +74,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         <section className="border-b border-outline-variant bg-surface-low">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-8 flex flex-col gap-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <Link href="/#products" className="inline-flex items-center gap-1 self-start whitespace-nowrap shrink-0 text-on-surface-variant hover:text-primary transition-colors duration-150 font-body text-label-lg font-semibold">
+              <Link href="/#products" className="inline-flex items-center gap-1 self-start whitespace-nowrap shrink-0 text-on-surface-variant hover:text-on-primary-container transition-colors duration-150 font-body text-label-lg font-semibold">
                 <ArrowLeft size={18} aria-hidden="true" /> All products
               </Link>
               <nav aria-label="Switch product" className="flex flex-wrap items-center gap-1">

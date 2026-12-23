@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function BrandMark({ size = 32 }: { size?: number }) {
   return (
@@ -24,12 +25,12 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
   const prefix = onHome ? "" : "/";
   return (
     <header className="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline-variant">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-2 text-on-surface hover:text-primary transition-colors duration-150">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
+        <Link href="/" className="flex items-center gap-2 text-on-surface hover:text-on-primary-container transition-colors duration-150">
           <BrandMark />
           <span className="flex flex-col">
             <span className="font-body text-title-md font-semibold leading-none">Dhurta</span>
-            <span className="font-mono text-mono-sm text-on-surface-variant leading-none mt-1">products.dhurta.org</span>
+            <span className="hidden sm:block font-mono text-mono-sm text-on-surface-variant leading-none mt-1">products.dhurta.org</span>
           </span>
         </Link>
 
@@ -42,10 +43,13 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
           ))}
         </nav>
 
-        <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
-          dhurta.org <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
+            dhurta.org <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </header>
   );

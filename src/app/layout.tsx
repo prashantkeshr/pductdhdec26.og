@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://products.dhurta.org"),
@@ -21,15 +26,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // data-theme is rewritten by THEME_SCRIPT before React hydrates.
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Overpass:wght@400;600;700&family=Red+Hat+Mono:wght@500&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>
