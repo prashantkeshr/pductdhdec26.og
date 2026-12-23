@@ -29,16 +29,6 @@ export interface Product {
   architecture?: string[];
 }
 
-export const CATEGORY_COLORS: Record<ProductCategory, string> = {
-  apps: "#7c6fcd",
-  platforms: "#2ea8a8",
-  tools: "#c9a84c",
-  developer: "#52a876",
-  media: "#e06b7e",
-  research: "#5ab4d6",
-  books: "#4a9eff",
-};
-
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   apps: "Apps",
   platforms: "Platforms",

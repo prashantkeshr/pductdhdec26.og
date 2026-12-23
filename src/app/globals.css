@@ -130,10 +130,6 @@ h1, h2, h3 { font-weight: 600; }
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
-@keyframes slide-right {
-  from { opacity: 0; transform: translateX(-10px); }
-  to { opacity: 1; transform: translateX(0); }
-}
 
 /* Hub: entrance, idle float (±5px) and pointer tilt. Transform, opacity and stroke only. */
 .hub-core {
@@ -242,20 +238,40 @@ a:active .app-icon-glow { opacity: 0.32; transform: scale(1.08); }
   .app-icon-glow { transition: none; }
 }
 
-/* Mock-app styles used inside the live preview container */
+/* Product previews. --accent is the product color; --demo-ink keeps it readable on either theme. */
 .mockup-root {
+  --demo-ink: color-mix(in srgb, var(--accent) 70%, #ffffff);
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-size: 12px;
-  color: #e0e0e0;
   display: flex;
   flex-direction: column;
   position: relative;
+  font-size: 12px;
   font-family: var(--font-body);
+  background: var(--color-surface-lowest);
+  color: var(--color-on-surface);
+}
+[data-theme="light"] .mockup-root { --demo-ink: color-mix(in srgb, var(--accent) 45%, #0f172a); }
+.demo-bar {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.demo-ink { color: var(--demo-ink); }
+.demo-fill { background: var(--demo-ink); }
+.demo-tint { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.demo-edge { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+@media (hover: hover) {
+  .demo-hover:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+}
+.demo-art { fill: none; stroke: var(--demo-ink); stroke-width: 0.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-blink { animation: blink 1.2s ease-in-out infinite; }
+  .demo-art path { animation: icon-draw 1200ms ease-out backwards; }
 }
 .code-kw  { color: #c792ea; }
 .code-fn  { color: #82aaff; }
-.code-str { color: #c3e88d; }
 .code-num { color: #f78c6c; }
-.code-cmt { color: #546e7a; font-style: italic; }
+[data-theme="light"] .code-kw  { color: #7b2cbf; }
+[data-theme="light"] .code-fn  { color: #1d4ed8; }
+[data-theme="light"] .code-num { color: #9a3412; }

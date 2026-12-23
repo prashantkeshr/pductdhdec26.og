@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, RotateCw } from "lucide-react";
 import { type Product, products, CATEGORY_LABELS, STATUS_LABEL } from "@/lib/products";
-import { getProductMockup } from "./ProductMockup";
+import { getDemo } from "./demos";
 import { SiteNav, SiteFooter } from "./SiteChrome";
 import AppIcon from "./AppIcon";
 
@@ -47,7 +47,7 @@ function LiveContainer({ product }: { product: Product }) {
         {mode === "live" && product.url ? (
           <iframe src={product.url} title={`${product.name} live site`} loading="lazy" className="w-full h-full border-0 bg-surface-lowest" />
         ) : (
-          getProductMockup(product)
+          getDemo(product)
         )}
       </div>
     </div>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://products.dhurta.org"),
   title: "Dhurta Products — apps, platforms, research and books",
   description:
-    "Every Dhurta product in one place: apps, platforms, tools, research in peer-to-peer and wireless technology, and published books. Locally processed, security-by-design.",
+    "Every Dhurta product in one place: apps, platforms, tools, research in peer-to-peer and wireless technology, and published books.",
   openGraph: {
     title: "Dhurta Products",
     description: "Every Dhurta product, live in one place.",
