@@ -11,7 +11,7 @@ const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" 
 
 function ProductIcon({ product, size }: { product: Product; size: number }) {
   if (!product.icon) {
-    return <span className="font-headline text-primary" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
+    return <span className="font-headline text-on-primary-container" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
   }
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={product.icon} alt="" width={size} height={size} className="object-contain" style={{ width: size, height: size }} />;

@@ -14,13 +14,13 @@ const featured = apps.filter((p) => p.status === "live");
 const STATUS_LABEL = { live: "Live", beta: "Beta", "coming-soon": "Coming soon" } as const;
 const STATUS_DOT = { live: "bg-tertiary", beta: "bg-secondary", "coming-soon": "bg-outline" } as const;
 
-const ACCENTS = ["text-primary", "text-secondary", "text-tertiary"] as const;
+const ACCENTS = ["text-on-primary-container", "text-secondary", "text-tertiary"] as const;
 const HOVER_BORDERS = ["hover:border-primary", "hover:border-secondary", "hover:border-tertiary"] as const;
 const OFFSETS = ["", "translate-y-3", "-translate-y-2", "translate-y-2", "-translate-y-3", "translate-y-1", "-translate-y-1"];
 
 function ProductIcon({ product, size }: { product: Product; size: number }) {
   if (!product.icon) {
-    return <span className="font-headline text-primary" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
+    return <span className="font-headline text-on-primary-container" style={{ fontSize: size * 0.7 }}>{product.name[0]}</span>;
   }
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={product.icon} alt="" width={size} height={size} className="object-contain" style={{ width: size, height: size }} />;
@@ -290,7 +290,7 @@ function Roadmap() {
             <Link key={p.slug} href={`/products/${p.slug}/`}
               className={`bg-surface-mid/75 backdrop-blur-md border border-outline-variant ${HOVER_BORDERS[i % 3]} rounded-md p-6 flex flex-col gap-2 transition-colors duration-150`}>
               <div className="flex items-center justify-between">
-                <span className={`font-mono text-mono-sm ${i % 3 === 0 ? "text-on-primary-container" : ACCENTS[i % 3]}`}>COMING SOON</span>
+                <span className={`font-mono text-mono-sm ${ACCENTS[i % 3]}`}>COMING SOON</span>
                 <ProductIcon product={p} size={28} />
               </div>
               <h3 className="font-body text-title-lg font-semibold text-on-surface">{p.name}</h3>
