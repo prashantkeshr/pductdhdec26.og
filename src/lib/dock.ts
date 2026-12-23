@@ -1,0 +1,40 @@
+/** Dock geometry in pixels. Items sit in one row, `gap` apart. */
+export const MAGNIFY = { size: 44, gap: 8, max: 1.45, range: 120 } as const;
+
+/** Center of the item at `index`, measured from the left edge of the first. */
+export const itemCenter = (index: number) => index * (MAGNIFY.size + MAGNIFY.gap) + MAGNIFY.size / 2;
+
+/**
+ * Sizes each item by its distance from the pointer and pushes the others aside to make room.
+ * Both are transforms, so the row never reflows. `grow` is the width the row has gained.
+ */
+export function magnify(pointer: number | null, centers: number[]) {
+  const scales = centers.map((center) => {
+    const d = pointer === null ? Infinity : Math.abs(pointer - center);
+    return d < MAGNIFY.range ? 1 + ((MAGNIFY.max - 1) * (1 + Math.cos((Math.PI * d) / MAGNIFY.range))) / 2 : 1;
+  });
+  const extras = scales.map((s) => (s - 1) * MAGNIFY.size);
+  const grow = extras.reduce((sum, e) => sum + e, 0);
+  let before = 0;
+  const items = scales.map((scale, i) => {
+    const shift = before + extras[i] / 2 - grow / 2;
+    before += extras[i];
+    return { scale, shift };
+  });
+  return { items, grow };
+}
+
+/** Which cards are in the reading band, after what the observer just reported. */
+export function nextInView(
+  current: ReadonlySet<string>,
+  entries: { slug: string; isIntersecting: boolean }[],
+): ReadonlySet<string> {
+  const changed = entries.filter((e) => e.isIntersecting !== current.has(e.slug));
+  if (!changed.length) return current;
+  const next = new Set(current);
+  for (const e of changed) {
+    if (e.isIntersecting) next.add(e.slug);
+    else next.delete(e.slug);
+  }
+  return next;
+}

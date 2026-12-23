@@ -5,6 +5,7 @@ import { overlayReducer, type Overlay } from "@/lib/overlay";
 import { products } from "@/lib/products";
 import AppDetailDrawer from "./AppDetailDrawer";
 import CommandMenu from "./CommandMenu";
+import FloatingDock from "./FloatingDock";
 
 export interface Openers {
   openSearch: () => void;
@@ -14,7 +15,11 @@ export interface Openers {
 }
 
 /** Owns which overlay is open over a page, and returns focus when the last one closes. */
-export default function Showcase({ children }: { children: (openers: Openers) => ReactNode }) {
+export default function Showcase({ children, dock }: {
+  children: (openers: Openers) => ReactNode;
+  /** Shows the product dock, for the page that has the product cards. */
+  dock?: boolean;
+}) {
   const [overlay, dispatch] = useReducer(overlayReducer, null);
   const [cardSlug, setCardSlug] = useState<string | null>(null);
   const current = useRef<Overlay>(null);
@@ -63,6 +68,7 @@ export default function Showcase({ children }: { children: (openers: Openers) =>
         openDetail: (slug) => open(slug, false),
         openFromCard: (slug) => open(slug, true),
       })}
+      {dock && <FloatingDock onSelect={(slug) => open(slug, false)} />}
       <AppDetailDrawer
         item={product ? { product, fromCard: cardSlug === product.slug } : null}
         onClose={() => dispatch({ type: "close", kind: "detail" })}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { ORG_LOGO } from "@/lib/logos";
 import { upcomingProducts } from "@/lib/select";
+import SiteMenu from "./SiteMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function BrandMark({ size = 32 }: { size?: number }) {
@@ -50,8 +51,9 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
             </button>
           )}
           <ThemeToggle />
+          <SiteMenu links={NAV.map((n) => ({ ...n, href: `${prefix}${n.href}` }))} />
           <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
+            className="max-[359px]:hidden inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 whitespace-nowrap font-body text-label-lg font-semibold">
             dhurta.org <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>

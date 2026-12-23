@@ -47,9 +47,9 @@ function Hero({ onSelect }: { onSelect(slug: string): void }) {
 
 export default function Home() {
   return (
-    <Showcase>
+    <Showcase dock>
       {({ openSearch, openDetail, openFromCard }) => (
-        <div className="min-h-screen flex flex-col">
+        <div className="has-dock min-h-screen flex flex-col">
           <SiteNav onSearch={openSearch} />
           <main className="flex-1">
             <Hero onSelect={openDetail} />
