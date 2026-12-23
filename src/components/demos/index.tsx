@@ -17,7 +17,10 @@ const DEMOS: Record<string, ComponentType<{ product: Product }>> = {
   "career-studio": CareerStudioDemo,
 };
 
-export function getDemo(product: Product): ReactNode {
-  const Demo = DEMOS[product.slug] ?? LineIllustration;
-  return <Demo product={product} />;
+export const hasDemo = (product: Product) => product.slug in DEMOS;
+
+/** `bare` leaves the description and features out of the illustration, for places that already show them. */
+export function getDemo(product: Product, { bare = false } = {}): ReactNode {
+  const Demo = DEMOS[product.slug];
+  return Demo ? <Demo product={product} /> : <LineIllustration product={product} bare={bare} />;
 }

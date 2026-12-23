@@ -27,7 +27,7 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
         <Link href="/" className="flex items-center gap-2 text-on-surface hover:text-on-primary-container transition-colors duration-150">
           <BrandMark />
-          <span className="flex flex-col">
+          <span className="flex flex-col max-[359px]:sr-only">
             <span className="font-body text-title-md font-semibold leading-none">Dhurta</span>
             <span className="hidden sm:block font-mono text-mono-sm text-on-surface-variant leading-none mt-1">products.dhurta.org</span>
           </span>
@@ -44,7 +44,7 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
 
         <div className="flex items-center gap-2">
           {onSearch && (
-            <button type="button" onClick={onSearch} aria-label="Search products" title="Search"
+            <button type="button" onClick={onSearch} aria-label="Search products" title="Search (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K"
               className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-sm bg-surface-high border border-outline-variant text-on-surface hover:border-secondary cursor-pointer">
               <Search size={16} aria-hidden="true" />
             </button>

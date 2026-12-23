@@ -37,7 +37,7 @@ const MOTIFS: Record<ProductCategory, string[]> = {
 };
 
 /** Shown for products without a demo: line art plus the product's own copy, nothing invented. */
-export default function LineIllustration({ product }: { product: Product }) {
+export default function LineIllustration({ product, bare }: { product: Product; bare?: boolean }) {
   return (
     <DemoShell accent={product.color} title={product.name} note={STATUS_LABEL[product.status]} sample={false}>
       <div className="line-illustration flex-1 overflow-y-auto flex px-4 py-5">
@@ -50,12 +50,16 @@ export default function LineIllustration({ product }: { product: Product }) {
               <AppIcon product={product} size={56} />
             </span>
           </div>
-          <p className="text-body-md text-on-surface-variant">{product.description}</p>
-          <ul className="w-full border-t border-outline-variant">
-            {product.features.map((f) => (
-              <li key={f} className="border-b border-outline-variant py-2 text-label-sm text-on-surface">{f}</li>
-            ))}
-          </ul>
+          {!bare && (
+            <>
+              <p className="text-body-md text-on-surface-variant">{product.description}</p>
+              <ul className="w-full border-t border-outline-variant">
+                {product.features.map((f) => (
+                  <li key={f} className="border-b border-outline-variant py-2 text-label-sm text-on-surface">{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </DemoShell>

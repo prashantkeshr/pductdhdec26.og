@@ -35,7 +35,7 @@ function Card({ tile, index, onSelect }: { tile: BentoTile; index: number; onSel
       <article className={`bento-card relative flex w-full min-w-0 flex-col gap-5 rounded-2xl p-5 sm:p-6 ${banner ? "lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[1fr_auto] lg:gap-x-10" : ""}`}>
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
-            <AppIcon product={p} size={large ? 56 : 48} />
+            <AppIcon product={p} size={large ? 56 : 48} layoutId={`icon-${p.slug}`} />
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant">
               <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[p.status]}`} />
               {STATUS_LABEL[p.status]}

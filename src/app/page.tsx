@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { products } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import HeroEcosystem from "@/components/HeroEcosystem";
@@ -9,6 +8,7 @@ import Research from "@/components/Research";
 import Books from "@/components/Books";
 import Roadmap from "@/components/Roadmap";
 import Contact from "@/components/Contact";
+import Showcase from "@/components/Showcase";
 
 const apps = products.filter((p) => p.category !== "books");
 
@@ -46,22 +46,22 @@ function Hero({ onSelect }: { onSelect(slug: string): void }) {
 }
 
 export default function Home() {
-  // Until the detail drawer exists, selecting a product opens its page.
-  const router = useRouter();
-  const openProduct = (slug: string) => router.push(`/products/${slug}/`);
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <SiteNav />
-      <main className="flex-1">
-        <Hero onSelect={openProduct} />
-        <BentoShowcase onSelect={openProduct} />
-        <Research />
-        <Books />
-        <Roadmap />
-        <Contact />
-      </main>
-      <SiteFooter productCount={apps.length} />
-    </div>
+    <Showcase>
+      {({ openSearch, openDetail, openFromCard }) => (
+        <div className="min-h-screen flex flex-col">
+          <SiteNav onSearch={openSearch} />
+          <main className="flex-1">
+            <Hero onSelect={openDetail} />
+            <BentoShowcase onSelect={openFromCard} />
+            <Research />
+            <Books />
+            <Roadmap />
+            <Contact />
+          </main>
+          <SiteFooter productCount={apps.length} />
+        </div>
+      )}
+    </Showcase>
   );
 }
