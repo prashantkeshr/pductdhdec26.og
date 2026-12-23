@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { Check, FileArchive, Laptop, Smartphone } from "lucide-react";
 import type { Product } from "@/lib/products";
+import { useReducedMotion } from "@/lib/reducedMotion";
 import DemoShell from "./DemoShell";
 
 const DEVICES = [

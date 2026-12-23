@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
 import type { Product } from "@/lib/products";
+import { useReducedMotion } from "@/lib/reducedMotion";
 import DemoShell from "./DemoShell";
 
 const TOPICS = ["HTML", "CSS", "JavaScript", "Python", "SQL", "Git"];
