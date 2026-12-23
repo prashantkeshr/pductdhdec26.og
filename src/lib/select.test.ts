@@ -88,8 +88,12 @@ describe("product data", () => {
     expect(bySlug("books-cs").url).toBeNull();
   });
 
-  it("lists the browser's desktop platforms", () => {
-    expect(getPlatforms(bySlug("browser"))).toEqual(["Windows", "macOS", "Linux"]);
+  it("lists the browser's platforms", () => {
+    expect(getPlatforms(bySlug("browser"))).toEqual(["Windows", "macOS", "Linux", "Android"]);
+  });
+
+  it("describes the book as its cover does", () => {
+    expect(bySlug("books-cs").features).toEqual(["18 chapters in 6 parts", "18 Python labs", "90+ diagrams"]);
   });
 
   it.each(["sportiya", "techpedia", "browser"])("marks %s live", (slug) => {

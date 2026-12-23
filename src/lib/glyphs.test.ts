@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GLYPHS } from "./glyphs";
-import { LOGOS, ORG_LOGO } from "./logos";
+import { BOOK_COVERS, LOGOS, ORG_LOGO } from "./logos";
 import { products } from "./products";
 
 const publicFile = (url: string) => join(__dirname, "../../public", url);
@@ -26,8 +26,12 @@ describe("product icons", () => {
     expect(files.sort()).toEqual(used.sort());
   });
 
-  it("keeps every logo at 60 KB or less", () => {
-    for (const url of [...Object.values(LOGOS), ORG_LOGO]) {
+  it("has a cover file for the book", () => {
+    expect(existsSync(publicFile(BOOK_COVERS["books-cs"]))).toBe(true);
+  });
+
+  it("keeps every logo and cover at 60 KB or less", () => {
+    for (const url of [...Object.values(LOGOS), ...Object.values(BOOK_COVERS), ORG_LOGO]) {
       expect(statSync(publicFile(url)).size, url).toBeLessThanOrEqual(60 * 1024);
     }
   });

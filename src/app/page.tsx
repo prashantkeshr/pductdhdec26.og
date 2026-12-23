@@ -8,6 +8,7 @@ import { products, CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, type ProductCatego
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import AppIcon from "@/components/AppIcon";
 import { upcomingProducts } from "@/lib/select";
+import { BOOK_COVERS } from "@/lib/logos";
 import HeroEcosystem from "@/components/HeroEcosystem";
 
 const apps = products.filter((p) => p.category !== "books");
@@ -185,13 +186,14 @@ function Books() {
         <p className="font-body text-body-md text-on-surface-variant mt-1">Textbooks written and published by Dhurta.org.</p>
       </div>
       <div className="flex flex-col gap-6">
-        {books.map((b, i) => (
+        {books.map((b) => (
           <article key={b.slug} className="bg-surface-mid/80 backdrop-blur-md border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="flex items-start gap-6">
-              <div className="w-24 h-32 rounded-sm bg-primary text-on-primary p-2 flex flex-col justify-between shrink-0">
-                <span className="font-mono text-mono-sm">BOOK {String(i + 1).padStart(2, "0")}</span>
-                <span className="font-headline text-title-md leading-tight">CS &amp; Systems</span>
-              </div>
+              {BOOK_COVERS[b.slug] && (
+                // eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is.
+                <img src={BOOK_COVERS[b.slug]} alt={`Cover of ${b.name}`} width={96} height={137} loading="lazy"
+                  className="w-24 h-auto rounded-sm border border-outline-variant shrink-0" />
+              )}
               <div className="flex flex-col gap-1">
                 <h3 className="font-headline text-headline-md text-on-surface">{b.name}</h3>
                 <p className="font-body text-body-md text-on-surface-variant max-w-prose">{b.description}</p>

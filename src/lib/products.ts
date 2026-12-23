@@ -66,7 +66,7 @@ export const products: Product[] = [
   {
     slug: "senses",
     name: "Senses",
-    tagline: "See more.",
+    tagline: "Free photos, videos, music and 3D models.",
     description:
       "Discover and download free photos, videos, illustrations, vectors, music and 3D models.",
     category: "media",
@@ -278,7 +278,7 @@ export const products: Product[] = [
     name: "Dhurta Browser",
     tagline: "Software that answers to no one but you.",
     description:
-      "A privacy browser for Windows, macOS and Linux, with Tor-based Ghost Mode, the Chakra Shield one-switch protection bundle and an Omni self-audit dashboard.",
+      "A privacy browser for Windows, macOS, Linux and Android, with Tor-based Ghost Mode, the Chakra Shield one-switch protection bundle and an Omni self-audit dashboard.",
     category: "apps",
     status: "live",
     color: "#3ba877",
@@ -286,21 +286,21 @@ export const products: Product[] = [
     tech: ["Electron", "React", "TypeScript", "Vite"],
     features: ["Tor Ghost Mode", "Chakra Shield", "Omni self-audit dashboard"],
     url: "https://browser.dhurta.org/",
-    platforms: ["Windows", "macOS", "Linux"],
+    platforms: ["Windows", "macOS", "Linux", "Android"],
     tags: ["browser", "privacy", "desktop"],
   },
   {
     slug: "books-cs",
     name: "Foundations of Computer Science & Systems Design",
-    tagline: "From the Von Neumann machine to logic minimisation.",
+    tagline: "From Digital Logic to Software Architecture.",
     description:
-      "A structured textbook by Dhurta.org covering how computers work from the ground up — machine architecture, interrupts and DMA, number systems, binary codes, Boolean algebra and Karnaugh maps.",
+      "An integrated Python-driven textbook by Dhurta Organisation for diploma and undergraduate computer science: computing fundamentals, number systems, Boolean logic, logic design, Python programming, AI architecture and green computing.",
     category: "books",
     status: "live",
     color: "#4a9eff",
     featured: false,
     tech: ["Digital Book"],
-    features: ["10 chapters", "Machine architecture to digital logic", "Illustrated diagrams"],
+    features: ["18 chapters in 6 parts", "18 Python labs", "90+ diagrams"],
     url: null,
     tags: ["computer science", "education", "textbook"],
   },

@@ -15,8 +15,10 @@ export const LOGOS: Record<string, string> = Object.fromEntries(
     sportiya: "png",
     techpedia: "png",
     prayogika: "svg",
-    browser: "png",
+    browser: "webp",
   }).map(([slug, ext]) => [slug, `/products/${slug}.${ext}`]),
 );
+
+export const BOOK_COVERS: Record<string, string> = { "books-cs": "/books-cs-cover.webp" };
 
 export const ORG_LOGO = "/dhurta-logo.png";
