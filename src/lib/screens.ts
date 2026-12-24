@@ -3,7 +3,7 @@ const SHOTS: [slug: string, name: string][] = [
   ["eport", "eport"],
   ["suite", "Dhurta Suite"],
   ["voltara", "Voltara"],
-  ["motoryx", "Motoryx"],
+  ["motorx", "Motorx"],
   ["veda", "Veda"],
   ["search", "Dhurta Search"],
 ];

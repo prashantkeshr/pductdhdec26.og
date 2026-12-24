@@ -306,8 +306,8 @@ export const products: Product[] = [
     tags: ["search", "privacy", "ai"],
   },
   {
-    slug: "motoryx",
-    name: "Motoryx",
+    slug: "motorx",
+    name: "Motorx",
     tagline: "Every machine that moves.",
     description:
       "A vehicle encyclopedia with photos and specifications for cars, motorcycles, trucks, buses, construction, farm and mining machines, aircraft, helicopters, drones, missiles and trains.",

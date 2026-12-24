@@ -81,7 +81,7 @@ describe("product data", () => {
 
   it.each([
     ["search", "platforms", "live", "https://search.dhurta.com/"],
-    ["motoryx", "platforms", "beta", "https://motorx.eport.live/"],
+    ["motorx", "platforms", "beta", "https://motorx.eport.live/"],
     ["panchang", "apps", "beta", "https://tithi.hle.co.in/"],
     ["eport", "platforms", "beta", "https://eport.live/"],
     ["black", "developer", "live", "https://apps.microsoft.com/detail/9N408TJZ6G49"],

@@ -17,7 +17,7 @@ export const LOGOS: Record<string, string> = Object.fromEntries(
     prayogika: "svg",
     browser: "webp",
     search: "png",
-    motoryx: "svg",
+    motorx: "svg",
     panchang: "svg",
     eport: "svg",
     black: "png",
