@@ -1,109 +1,59 @@
-/* The outside of a box dressed like a Christmas window: velvet swags, tied-back curtains,
-   pine garlands with lights and baubles, and a wreath at the top. */
+/* A short red velvet cloth hung over the top of a box, shaded to look like real fabric. */
 
-import { Bow } from "./Garland";
+const HEM = "M0 30C50 100 250 100 300 30";
+const CLOTH = `M0 0H300V30C250 100 50 100 0 30Z`;
 
-const GREENS = ["#14402a", "#1f5c3a", "#38804f"];
-
-/** Needles along a run of branch, one path per shade. */
-function needles(point: (i: number) => [number, number, number], count: number, reach: number) {
-  const paths = ["", "", ""];
-  for (let i = 0; i < count; i++) {
-    const [x, y, heading] = point(i);
-    for (const side of [-1, 1]) {
-      const angle = heading + side * (0.6 + ((i * 7) % 9) / 14);
-      const length = reach * (0.6 + ((i * 11 + side * 3 + 3) % 10) / 22);
-      paths[(i + (side > 0 ? 1 : 0)) % 3] += `M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(angle) * length).toFixed(1)} ${(Math.sin(angle) * length).toFixed(1)}`;
-    }
-  }
-  return paths;
-}
-
-const Pine = ({ paths }: { paths: string[] }) =>
-  paths.map((d, i) => <path key={i} d={d} stroke={GREENS[i]} strokeWidth="1.8" strokeLinecap="round" />);
-
-const RUN = needles((i) => [i * 3, 30 + 4 * Math.sin((i / 40) * Math.PI * 2), 0], 41, 24);
-const RING = needles((i) => {
-  const a = (i / 70) * Math.PI * 2;
-  return [Math.cos(a) * 34, Math.sin(a) * 34, a + Math.PI / 2];
-}, 70, 17);
-
-function Bauble({ x, y, r, gold }: { x: number; y: number; r: number; gold?: boolean }) {
+/** One draped scallop. Soft, blurred shadows and highlights make the folds. */
+function Swag({ id }: { id: string }) {
   return (
-    <>
-      <circle cx={x} cy={y} r={r} fill={gold ? "url(#wd-gold)" : "url(#wd-red)"} />
-      <circle cx={x - r * 0.35} cy={y - r * 0.4} r={r * 0.22} fill="#fff" fillOpacity="0.8" />
-    </>
-  );
-}
-
-const Light = ({ x, y, late }: { x: number; y: number; late: number }) => (
-  <g className="garland-bulb" style={{ animationDelay: `${-late}s` }}>
-    <circle cx={x} cy={y} r="7" fill="url(#wd-glow)" />
-    <circle cx={x} cy={y} r="1.8" fill="#fff6d8" />
-  </g>
-);
-
-/** A thick pine garland, repeated along the width. */
-function PineRun({ className }: { className: string }) {
-  return (
-    <div className={`wd-run ${className}`}>
-      {Array.from({ length: 12 }, (_, i) => (
-        <svg key={i} viewBox="0 0 120 60" width="120" height="60" fill="none" overflow="visible">
-          <Pine paths={RUN} />
-          <Bauble x={28} y={34} r={8} gold={i % 2 === 1} />
-          <Bauble x={84} y={27} r={6} gold={i % 2 === 0} />
-          {[10, 46, 66, 104].map((x, k) => <Light key={x} x={x} y={k % 2 ? 38 : 24} late={(i + k) * 0.43 % 2} />)}
-        </svg>
-      ))}
-    </div>
-  );
-}
-
-/** A velvet drape swagged from the top, stretched to its share of the width. */
-function Swag() {
-  const hem = "M0 20C40 112 260 112 300 20";
-  return (
-    <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="wd-swag" fill="none">
-      <path d="M0 0H300V20C260 112 40 112 0 20Z" fill="url(#wd-velvet)" />
-      {[0, 1, 2].map((k) => (
-        <g key={k} strokeLinecap="round">
-          <path d={`M2 ${4 + k * 6}C50 ${30 + k * 22} 250 ${30 + k * 22} 298 ${4 + k * 6}`} stroke="#3a0309" strokeOpacity="0.65" strokeWidth="8" />
-          <path d={`M10 ${12 + k * 6}C60 ${40 + k * 22} 240 ${40 + k * 22} 290 ${12 + k * 6}`} stroke="#ff4d60" strokeOpacity="0.4" strokeWidth="4" />
+    <svg viewBox="0 0 300 92" preserveAspectRatio="none" className="wd-swag" fill="none">
+      <clipPath id={id}><path d={CLOTH} /></clipPath>
+      <path d={CLOTH} fill="url(#wd-velvet)" />
+      <g clipPath={`url(#${id})`} strokeLinecap="round">
+        <g filter="url(#wd-soft)">
+          {/* Valleys of the folds. */}
+          <path d="M0 6C60 30 240 30 300 6" stroke="#2a0106" strokeOpacity="0.8" strokeWidth="9" />
+          <path d="M0 17C55 58 245 58 300 17" stroke="#2a0106" strokeOpacity="0.75" strokeWidth="10" />
+          <path d="M8 30C65 86 235 86 292 30" stroke="#2a0106" strokeOpacity="0.55" strokeWidth="7" />
+          {/* Ridges catching the light. */}
+          <path d="M30 24C90 46 210 46 270 24" stroke="#ff3d52" strokeOpacity="0.75" strokeWidth="7" />
+          <path d="M45 48C100 74 200 74 255 48" stroke="#ff5567" strokeOpacity="0.65" strokeWidth="6" />
+          {/* The cloth bunched where it is gathered. */}
+          <path d="M0 0C14 20 30 30 56 36M0 0C8 30 18 42 34 52M300 0C286 20 270 30 244 36M300 0C292 30 282 42 266 52" stroke="#2a0106" strokeOpacity="0.65" strokeWidth="6" />
         </g>
-      ))}
-      <path d={hem} stroke="#c8922c" strokeWidth="9" strokeDasharray="1.5 2" />
-      <path d={hem} stroke="#f7d98a" strokeWidth="2.5" />
+        <path d="M80 62C120 76 180 76 220 62" stroke="#ffc4ca" strokeOpacity="0.3" strokeWidth="1.5" />
+      </g>
+      <path d={HEM} stroke="#8a6318" strokeWidth="7" strokeDasharray="1.2 1.8" />
+      <path d={HEM} stroke="#e9c465" strokeWidth="2" />
     </svg>
   );
 }
 
-/** One side curtain, pinched where it is tied back. The right one is the left, mirrored. */
-function Curtain({ side }: { side: "left" | "right" }) {
-  const edge = "M78 0C74 90 56 180 22 232C44 262 58 330 64 400";
+/** The short tail that falls at a corner. The right one is the left, mirrored. */
+function Tail({ side }: { side: "left" | "right" }) {
   return (
-    <div className={`wd-curtain wd-${side}`}>
-      <svg viewBox="0 0 80 400" preserveAspectRatio="none" fill="none" className="h-full w-full">
-        <path d={`M0 0H78${edge.slice(7)}H0Z`} fill="url(#wd-pleats)" />
-        {["M16 0C16 90 12 180 8 232C14 290 14 340 14 400", "M38 0C36 90 28 180 13 232C24 290 30 340 32 400", "M58 0C55 90 42 180 18 232C34 290 46 340 49 400"].map((d) => (
-          <g key={d}>
-            <path d={d} stroke="#3a0309" strokeOpacity="0.6" strokeWidth="7" />
-            <path d={d} transform="translate(5 0)" stroke="#ff5466" strokeOpacity="0.38" strokeWidth="3" />
-          </g>
-        ))}
-        <path d={edge} stroke="#c8922c" strokeWidth="6" strokeDasharray="1.5 2" />
-        <path d={edge} stroke="#f7d98a" strokeWidth="1.5" />
-      </svg>
-      {/* The tie-back: a gold cord, its tassel, and a sprig with a bauble. */}
-      <svg viewBox="-30 -30 60 90" className="wd-tie" fill="none">
-        <path d="M-26-2C-12 8 6 8 18-4" stroke="url(#wd-gold)" strokeWidth="6" strokeLinecap="round" />
-        <path d="M0 6V34" stroke="#d9a83c" strokeWidth="2" />
-        <path d="M-5 34H5L9 56H-9Z" fill="url(#wd-gold)" />
-        <path d="M-4 40V56M0 40V56M4 40V56" stroke="#8a6318" strokeWidth="1" />
-        <Pine paths={needles((i) => [-22 + i * 4, -6 + i * 0.6, 0], 11, 13)} />
-        <Bauble x={0} y={0} r={10} />
-      </svg>
-    </div>
+    <svg viewBox="0 0 60 120" className={`wd-tail wd-${side}`} fill="none">
+      <clipPath id={`wd-tail-${side}`}><path d="M0 0H56L52 62 40 70 36 90 22 96 18 112 0 120Z" /></clipPath>
+      <path d="M0 0H56L52 62 40 70 36 90 22 96 18 112 0 120Z" fill="url(#wd-velvet)" />
+      <g clipPath={`url(#wd-tail-${side})`} filter="url(#wd-soft)">
+        <path d="M14 0L10 120M34 0L31 100M50 0L48 70" stroke="#2a0106" strokeOpacity="0.75" strokeWidth="8" />
+        <path d="M4 0L2 120M24 0L21 104M43 0L41 76" stroke="#ff4456" strokeOpacity="0.6" strokeWidth="5" />
+      </g>
+      <path d="M56 0L52 62 40 70 36 90 22 96 18 112 0 120" stroke="#e9c465" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** A knot of the same cloth with a gold band, where two scallops meet. */
+function Knot({ at, className = "" }: { at: string; className?: string }) {
+  return (
+    <svg viewBox="-22 -18 44 52" className={`wd-knot ${className}`} style={{ left: at }} fill="none">
+      <path d="M-7 6L-14 32-2 26ZM7 6L14 32 2 26Z" fill="url(#wd-velvet)" />
+      <path d="M-18-6C-10-16 10-16 18-6 20 6 8 14 0 14S-20 6-18-6Z" fill="url(#wd-velvet)" />
+      <path d="M-13-7C-6-2-6 6-9 9M13-7C6-2 6 6 9 9" stroke="#2a0106" strokeOpacity="0.7" strokeWidth="3" strokeLinecap="round" />
+      <path d="M-11-9C-4-13 4-13 11-9" stroke="#ff5567" strokeOpacity="0.8" strokeWidth="3" strokeLinecap="round" />
+      <rect x="-4" y="-14" width="8" height="28" rx="3" fill="url(#wd-gold)" />
+    </svg>
   );
 }
 
@@ -112,42 +62,35 @@ export default function WindowDressing() {
     <div aria-hidden="true" className="wd">
       <svg width="0" height="0" className="absolute">
         <defs>
-          <linearGradient id="wd-velvet" x1="0" y1="0" x2="1" y2="0">
-            {["#4c030d", "#a80b23", "#dc1c36", "#86071a", "#b80f28", "#e0233d", "#8c081d", "#4c030d"].map((c, i) => <stop key={i} offset={i / 7} stopColor={c} />)}
+          <linearGradient id="wd-velvet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#5a0410" />
+            <stop offset="0.45" stopColor="#b80c26" />
+            <stop offset="0.75" stopColor="#99081f" />
+            <stop offset="1" stopColor="#5a0410" />
           </linearGradient>
-          <linearGradient id="wd-pleats" x1="0" y1="0" x2="1" y2="0">
-            {["#4c030d", "#b30d26", "#6e0614", "#cf1831", "#7a0718", "#b80f28"].map((c, i) => <stop key={i} offset={i / 5} stopColor={c} />)}
+          <linearGradient id="wd-gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#8a6318" />
+            <stop offset="0.45" stopColor="#ffe9a8" />
+            <stop offset="1" stopColor="#8a6318" />
           </linearGradient>
-          <radialGradient id="wd-red" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stopColor="#ff8f96" /><stop offset="0.4" stopColor="#c8102e" /><stop offset="1" stopColor="#4c030d" />
-          </radialGradient>
-          <radialGradient id="wd-gold" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stopColor="#fff3c4" /><stop offset="0.45" stopColor="#d9a83c" /><stop offset="1" stopColor="#7a5210" />
-          </radialGradient>
-          <radialGradient id="wd-glow">
-            <stop offset="0" stopColor="#ffd98a" stopOpacity="0.95" /><stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
-          </radialGradient>
+          <filter id="wd-soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.6" />
+          </filter>
         </defs>
       </svg>
-
-      <Curtain side="left" />
-      <Curtain side="right" />
-      <div className="wd-swags"><Swag /><Swag /><span className="wd-third"><Swag /></span></div>
-      <PineRun className="wd-top" />
-      <PineRun className="wd-sill" />
-
-      <div className="wd-wreath">
-        <svg viewBox="-56 -56 112 112" fill="none" className="h-full w-full">
-          <Pine paths={RING} />
-          {[30, 95, 150, 215, 270, 330].map((deg, i) => (
-            <Bauble key={deg} x={Math.cos((deg * Math.PI) / 180) * 34} y={Math.sin((deg * Math.PI) / 180) * 34} r={6} gold={i % 2 === 0} />
-          ))}
-          {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-            <Light key={deg} x={Math.cos((deg * Math.PI) / 180) * 36} y={Math.sin((deg * Math.PI) / 180) * 36} late={i * 0.3} />
-          ))}
-        </svg>
-        <Bow />
+      <div className="wd-swags">
+        <Swag id="wd-a" />
+        <Swag id="wd-b" />
+        <span className="wd-third"><Swag id="wd-c" /></span>
       </div>
+      <span className="wd-rail" />
+      <Tail side="left" />
+      <Tail side="right" />
+      <Knot at="0%" />
+      <Knot at="50%" className="wd-narrow" />
+      <Knot at="33.333%" className="wd-third" />
+      <Knot at="66.667%" className="wd-third" />
+      <Knot at="100%" />
     </div>
   );
 }
