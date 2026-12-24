@@ -686,6 +686,7 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 .garland-row { display: flex; justify-content: center; }
 .garland-tile { flex: none; width: 288px; height: 170px; }
 .garland-bow { position: absolute; left: 50%; top: -8px; width: 128px; height: 120px; transform: translateX(-50%); filter: drop-shadow(0 8px 10px rgb(2 6 23 / 0.45)); }
+.garland-small .garland-tile { width: 198px; height: 117px; }
 @media (max-width: 639px) {
   .garland-tile { width: 198px; height: 117px; }
   .garland-bow { width: 84px; height: 79px; top: -4px; }
@@ -708,24 +709,3 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 }
 @keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(0.4); } 82% { opacity: 1; transform: scale(1.2); } }
 @keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-
-/* The icon box wrapped as a present: satin across and down, folding over the edges, tied in a bow. */
-.gift { --gutter: 48px; --band: 22px; }
-.gift > ul { padding-top: calc(var(--band) + 28px); padding-left: var(--gutter); }
-.gift-wrap { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.ribbon { position: absolute; border: 0 solid #e9c465; box-shadow: 0 8px 14px -8px rgb(2 6 23 / 0.6); }
-.ribbon-across { left: -10px; right: -10px; top: 16px; height: var(--band); border-width: 1.5px 0; background: linear-gradient(to bottom, #8a0a1c, #d21a34 40%, #a90d24 70%, #6e0814); }
-.ribbon-down { top: -10px; bottom: -10px; left: calc((var(--gutter) - var(--band)) / 2); width: var(--band); border-width: 0 1.5px; background: linear-gradient(to right, #8a0a1c, #d21a34 40%, #a90d24 70%, #6e0814); }
-/* Where each end turns behind the box. */
-.ribbon-across::before, .ribbon-across::after, .ribbon-down::before, .ribbon-down::after { content: ""; position: absolute; background: #48040c; }
-.ribbon-across::before, .ribbon-across::after { top: 100%; width: 10px; height: 9px; }
-.ribbon-across::before { left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-.ribbon-across::after { right: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.ribbon-down::before, .ribbon-down::after { left: 100%; width: 9px; height: 10px; }
-.ribbon-down::before { top: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.ribbon-down::after { bottom: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.gift-wrap .garland-bow { left: calc(var(--gutter) / 2); top: -13px; width: 92px; height: 86px; }
-@media (max-width: 639px) {
-  .gift { --gutter: 28px; --band: 14px; }
-  .gift-wrap .garland-bow { width: 62px; height: 58px; top: -6px; }
-}
