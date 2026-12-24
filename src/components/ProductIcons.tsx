@@ -14,14 +14,14 @@ export default function ProductIcons({ onSelect }: { onSelect(slug: string): voi
       {products.map((p) => (
         <li key={p.slug} className="min-w-0">
           <button type="button" title={p.name} onClick={() => onSelect(p.slug)}
-            className="product-chip flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl px-1 py-2.5 text-on-surface-variant hover:bg-surface-high hover:text-on-surface">
+            className="product-chip flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-on-surface-variant hover:bg-surface-high hover:text-on-surface">
             <span className="product-chip-art flex">
               {BOOK_COVERS[p.slug] ? (
                 // eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is.
-                <img src={BOOK_COVERS[p.slug]} alt="" width={40} height={40} loading="lazy"
-                  className="size-10 rounded-lg border border-outline-variant object-cover object-top" />
+                <img src={BOOK_COVERS[p.slug]} alt="" width={52} height={52} loading="lazy"
+                  className="size-13 rounded-xl border border-outline-variant object-cover object-top" />
               ) : (
-                <AppIcon product={p} size={40} />
+                <AppIcon product={p} size={52} />
               )}
             </span>
             <span className="line-clamp-2 w-full break-words text-center text-label-sm leading-tight">{p.name}</span>
