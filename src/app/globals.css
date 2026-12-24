@@ -740,3 +740,15 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 @media (prefers-reduced-motion: reduce) { .sky { display: none; } }
 @keyframes twinkle { to { opacity: 0.35; } }
 @keyframes fall { to { transform: translate3d(0, 320px, 0); } }
+
+/* Christmas cloth: a row of scallops, centred, the ends clipped by the screen. */
+.drape { display: flex; justify-content: center; overflow: hidden; pointer-events: none; }
+.drape-swag { flex: none; width: 224px; height: 104px; margin-right: -24px; }
+.drape-small .drape-swag { width: 148px; height: 69px; margin-right: -16px; }
+@media (max-width: 639px) {
+  .drape-swag { width: 148px; height: 69px; margin-right: -16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drape-hang { animation: sway 4s ease-in-out infinite alternate; transform-origin: 0 8px; }
+}
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }

@@ -6,7 +6,7 @@ import { festivalFor } from "@/lib/festival";
 const never = () => () => {};
 
 /** Null on the server and while hydrating: the build date must not decide what visitors see. */
-function useFestival() {
+export function useFestival() {
   return useSyncExternalStore(never, () => festivalFor(new Date(), window.location.search), () => null);
 }
 

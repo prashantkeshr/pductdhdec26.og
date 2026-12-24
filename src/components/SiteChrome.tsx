@@ -62,7 +62,7 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
           </a>
         </div>
       </div>
-      <Lights className="top-full" />
+      {!onHome && <Lights className="top-full" />}
     </header>
     <Sky />
     </>

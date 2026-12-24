@@ -4,7 +4,7 @@ import type { CSSProperties, PointerEvent } from "react";
 import { BOOK_COVERS } from "@/lib/logos";
 import { products } from "@/lib/products";
 import AppIcon from "./AppIcon";
-import { Lights } from "./Festive";
+import Drape from "./Drape";
 
 /** Moves the pool of light to the mouse. Written to the element, so nothing re-renders. */
 function light(e: PointerEvent<HTMLElement>) {
@@ -20,7 +20,7 @@ export default function ProductIcons({ onSelect }: { onSelect(slug: string): voi
     <div className="launcher relative mb-10 overflow-hidden rounded-3xl" onPointerMove={light}>
       {/* Soft colour drifting behind the glass. */}
       <div aria-hidden="true" className="launcher-aurora"><span /><span /><span /></div>
-      <Lights />
+      <Drape className="drape-small relative" />
       <ul aria-label="Every Dhurta product" className="relative grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-x-1 gap-y-3 p-4 sm:p-6">
         {products.map((p) => (
           <li key={p.slug} className="min-w-0" style={{ "--accent": p.color } as CSSProperties}>
