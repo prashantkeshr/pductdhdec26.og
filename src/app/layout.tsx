@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { siteData } from "@/lib/seo";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -11,6 +13,8 @@ export const metadata: Metadata = {
   title: "Dhurta Products — apps, platforms, research and books",
   description:
     "Every Dhurta product in one place: apps, platforms, tools, research in peer-to-peer and wireless technology, and published books.",
+  // Product pages name their own address; this one is for the home page.
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Dhurta Products",
     description: "Every Dhurta product, live in one place.",
@@ -35,7 +39,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={siteData} />
+        {children}
+      </body>
     </html>
   );
 }

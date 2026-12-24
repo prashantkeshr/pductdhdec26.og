@@ -1,5 +1,7 @@
 import { products } from "@/lib/products";
+import JsonLd from "@/components/JsonLd";
 import ProductDetailClient from "@/components/ProductDetailClient";
+import { productData } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 
@@ -20,6 +22,7 @@ export async function generateMetadata(
   return {
     title,
     description: product.description,
+    alternates: { canonical: `/products/${product.slug}/` },
     openGraph: {
       title,
       description: product.description,
@@ -35,5 +38,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
-  return <ProductDetailClient product={product} />;
+  return (
+    <>
+      <JsonLd data={productData(product)} />
+      <ProductDetailClient product={product} />
+    </>
+  );
 }

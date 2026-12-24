@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 import { products } from "@/lib/products";
 
-export const metadata: Metadata = { title: "Page not found — Dhurta Products" };
+export const metadata: Metadata = { title: "Page not found — Dhurta Products", alternates: {} };
 
 export default function NotFound() {
   return (

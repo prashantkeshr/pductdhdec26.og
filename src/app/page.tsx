@@ -11,6 +11,8 @@ import SearchSpotlight from "@/components/SearchSpotlight";
 import SectionHeading from "@/components/SectionHeading";
 import AppIcon from "@/components/AppIcon";
 import { hubProducts } from "@/lib/select";
+import JsonLd from "@/components/JsonLd";
+import { listData } from "@/lib/seo";
 import BentoShowcase from "@/components/BentoShowcase";
 import Research from "@/components/Research";
 import Books from "@/components/Books";
@@ -95,6 +97,7 @@ export default function Home() {
         <div className="has-dock min-h-screen flex flex-col">
           <SiteNav onSearch={openSearch} />
           <main className="flex-1">
+            <JsonLd data={listData} />
             <Hero />
             <Ecosystem onSelect={openDetail} />
             <SearchSpotlight />
