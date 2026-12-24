@@ -4,6 +4,7 @@ import { products } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import HeroDevices from "@/components/HeroDevices";
 import HeroEcosystem from "@/components/HeroEcosystem";
+import IconBelt from "@/components/IconBelt";
 import SearchSpotlight from "@/components/SearchSpotlight";
 import SectionHeading from "@/components/SectionHeading";
 import AppIcon from "@/components/AppIcon";
@@ -74,6 +75,9 @@ function Ecosystem({ onSelect }: { onSelect(slug: string): void }) {
         </div>
         <div className="min-w-0 lg:col-span-7">
           <HeroEcosystem onSelect={onSelect} />
+        </div>
+        <div className="min-w-0 lg:col-span-12">
+          <IconBelt onSelect={onSelect} />
         </div>
       </div>
     </section>
