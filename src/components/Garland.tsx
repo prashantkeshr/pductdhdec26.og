@@ -29,10 +29,10 @@ const strand = (count: number, from: number, to: number, top: number, sag: numbe
 const BEADS = [...strand(34, 0, TILE, 24, 46), ...strand(18, 0, TILE / 2, 30, 20), ...strand(18, TILE / 2, TILE, 30, 20)];
 const BULBS = [...strand(9, 0, TILE / 2, 18, 16), ...strand(9, TILE / 2, TILE, 18, 16)];
 
-type Kind = "red" | "stripe" | "frost" | "lace" | "star" | "holly";
+export type Kind = "red" | "stripe" | "frost" | "lace" | "star" | "holly";
 
 /** One ornament, hung from (0, 0). */
-function Ornament({ kind, r }: { kind: Kind; r: number }) {
+export function Ornament({ kind, r }: { kind: Kind; r: number }) {
   if (kind === "star") {
     return (
       <g transform={`translate(0 ${r}) scale(${r / 20})`}>
@@ -130,29 +130,36 @@ function Bow() {
 
 const stops = (colours: string[]) => colours.map((c, i) => <stop key={i} offset={i / (colours.length - 1)} stopColor={c} />);
 
+/** The gradients the ornaments and cloth are painted with. */
+export function Paints() {
+  return (
+    <defs>
+      <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">{stops(["#6e0814", "#c4102c", "#870a1b"])}</linearGradient>
+      <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">{stops(["#fff0bd", "#d4a23a", "#f3d27a"])}</linearGradient>
+      <radialGradient id="ball-red" cx="0.34" cy="0.3" r="0.75">{stops(["#ff9aa0", "#cf1830", "#560611"])}</radialGradient>
+      <radialGradient id="ball-green" cx="0.34" cy="0.3" r="0.75">{stops(["#c9e6d2", "#4f8a6a", "#163d2b"])}</radialGradient>
+      <radialGradient id="ball-frost" cx="0.34" cy="0.3" r="0.75">{stops(["#f4fbf6", "#a9c4b6", "#5e7d70"])}</radialGradient>
+      <radialGradient id="ball-cream" cx="0.34" cy="0.3" r="0.75">{stops(["#ffffff", "#efe3cc", "#a8936b"])}</radialGradient>
+      <radialGradient id="glow">
+        <stop offset="0" stopColor="#ffd98a" stopOpacity="0.95" />
+        <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+  );
+}
+
 /** A Christmas garland across the top of a box: red velvet, pine, beads, warm lights and ornaments. */
-export default function Garland({ small }: { small?: boolean }) {
+export default function Garland() {
   if (useFestival()?.id !== "christmas") return null;
   return (
-    <div aria-hidden="true" className={`garland ${small ? "garland-small" : ""}`}>
+    <div aria-hidden="true" className="garland">
       <svg width="0" height="0" className="absolute">
-        <defs>
-          <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">{stops(["#6e0814", "#c4102c", "#870a1b"])}</linearGradient>
-          <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">{stops(["#fff0bd", "#d4a23a", "#f3d27a"])}</linearGradient>
-          <radialGradient id="ball-red" cx="0.34" cy="0.3" r="0.75">{stops(["#ff9aa0", "#cf1830", "#560611"])}</radialGradient>
-          <radialGradient id="ball-green" cx="0.34" cy="0.3" r="0.75">{stops(["#c9e6d2", "#4f8a6a", "#163d2b"])}</radialGradient>
-          <radialGradient id="ball-frost" cx="0.34" cy="0.3" r="0.75">{stops(["#f4fbf6", "#a9c4b6", "#5e7d70"])}</radialGradient>
-          <radialGradient id="ball-cream" cx="0.34" cy="0.3" r="0.75">{stops(["#ffffff", "#efe3cc", "#a8936b"])}</radialGradient>
-          <radialGradient id="glow">
-            <stop offset="0" stopColor="#ffd98a" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+        <Paints />
       </svg>
       <div className="garland-row">
         {Array.from({ length: 8 }, (_, i) => <Tile key={i} index={i} />)}
       </div>
-      {!small && <Bow />}
+      <Bow />
     </div>
   );
 }

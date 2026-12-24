@@ -3,13 +3,17 @@
 import { BOOK_COVERS } from "@/lib/logos";
 import { products } from "@/lib/products";
 import AppIcon from "./AppIcon";
-import Garland from "./Garland";
+import { useFestival } from "./Festive";
+import VelvetDrape from "./VelvetDrape";
 
 /** Everything Dhurta makes, books included, as small icons in one place. */
 export default function ProductIcons({ onSelect }: { onSelect(slug: string): void }) {
+  const christmas = useFestival()?.id === "christmas";
+
   return (
-    <div className="glass mb-10 overflow-hidden rounded-2xl">
-    <Garland small />
+    // Not clipped: the velvet rope rides over the top edge and past the sides.
+    <div className={`glass relative mb-10 rounded-2xl ${christmas ? "velvet-box mt-14" : ""}`}>
+    <VelvetDrape />
     <ul aria-label="Every Dhurta product" className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1 rounded-2xl p-3 sm:p-4">
       {products.map((p) => (
         <li key={p.slug} className="min-w-0">
