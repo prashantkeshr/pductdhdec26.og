@@ -1,3 +1,4 @@
+import { Lights, Sky } from "./Festive";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { CATEGORY_LABELS, products, type ProductCategory } from "@/lib/products";
@@ -26,6 +27,7 @@ const NAV = [
 export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearch?: () => void }) {
   const prefix = onHome ? "" : "/";
   return (
+    <>
     <header className="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline-variant">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
         <Link href="/" className="flex items-center gap-2 text-on-surface hover:text-on-primary-container transition-colors duration-150">
@@ -60,7 +62,10 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
           </a>
         </div>
       </div>
+      <Lights className="top-full" />
     </header>
+    <Sky />
+    </>
   );
 }
 
