@@ -686,6 +686,7 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 .garland-row { display: flex; justify-content: center; }
 .garland-tile { flex: none; width: 288px; height: 170px; }
 .garland-bow { position: absolute; left: 50%; top: -8px; width: 128px; height: 120px; transform: translateX(-50%); filter: drop-shadow(0 8px 10px rgb(2 6 23 / 0.45)); }
+.garland-small .garland-tile { width: 198px; height: 117px; }
 @media (max-width: 639px) {
   .garland-tile { width: 198px; height: 117px; }
   .garland-bow { width: 84px; height: 79px; top: -4px; }
@@ -708,37 +709,3 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 }
 @keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(0.4); } 82% { opacity: 1; transform: scale(1.2); } }
 @keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-
-/* The icon box at Christmas: red velvet over its top, as over a doorway. */
-.dressed > ul { padding: 108px 52px 20px; }
-.valance { position: absolute; inset: -14px -12px auto; height: 108px; z-index: 1; pointer-events: none; filter: drop-shadow(0 12px 12px rgb(30 2 6 / 0.5)); }
-.valance-swags { position: relative; display: flex; height: 100%; overflow: hidden; }
-.valance-swags > * { flex: 1 1 0; min-width: 0; }
-.valance-swag { display: block; width: 100%; height: 100%; }
-.valance-wide { display: contents; }
-.valance-swags > .valance-wide { display: block; }
-.valance-narrow { display: none; }
-.valance-rail { position: absolute; left: -4px; right: -4px; top: -4px; height: 14px; border-radius: 7px; border-bottom: 2px solid #ffe9a8; background: linear-gradient(to bottom, #f0334c, #a30b23 55%, #5c0511); }
-.valance-tail { position: absolute; top: 0; width: 56px; height: 190px; }
-.valance-tail-left { left: 0; }
-.valance-tail-right { right: 0; transform: scaleX(-1); }
-.valance-rosette { position: absolute; top: 14px; width: 40px; height: 40px; transform: translateX(-50%); }
-/* The rosettes at the two ends sit over the tails. */
-.valance > .valance-rosette:first-of-type { margin-left: 24px; }
-.valance > .valance-rosette:last-of-type { margin-left: -24px; }
-/* A gleam that passes across the cloth. */
-.valance-swags > .valance-shine { position: absolute; top: 0; bottom: 45%; left: 0; width: 22%; background: linear-gradient(100deg, transparent, rgb(255 225 225 / 0.28), transparent); transform: translateX(-120%); }
-@media (prefers-reduced-motion: no-preference) {
-  .valance-swags > .valance-shine { animation: gleam 6s ease-in-out infinite; }
-}
-@keyframes gleam { 0%, 35% { transform: translateX(-120%); } 100% { transform: translateX(560%); } }
-@media (max-width: 639px) {
-  .dressed > ul { padding: 72px 28px 12px; }
-  .valance { height: 72px; inset-inline: -8px; }
-  .valance-swags > .valance-wide, .valance > .valance-wide { display: none; }
-  .valance-narrow { display: contents; }
-  .valance-tail { width: 32px; height: 128px; }
-  .valance-rosette { width: 28px; height: 28px; top: 8px; }
-  .valance > .valance-rosette:first-of-type { margin-left: 14px; }
-  .valance > .valance-rosette:last-of-type { margin-left: -14px; }
-}

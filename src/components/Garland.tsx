@@ -131,10 +131,10 @@ function Bow() {
 const stops = (colours: string[]) => colours.map((c, i) => <stop key={i} offset={i / (colours.length - 1)} stopColor={c} />);
 
 /** A Christmas garland across the top of a box: red velvet, pine, beads, warm lights and ornaments. */
-export default function Garland() {
+export default function Garland({ small }: { small?: boolean }) {
   if (useFestival()?.id !== "christmas") return null;
   return (
-    <div aria-hidden="true" className="garland">
+    <div aria-hidden="true" className={`garland ${small ? "garland-small" : ""}`}>
       <svg width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">{stops(["#6e0814", "#c4102c", "#870a1b"])}</linearGradient>
@@ -152,7 +152,7 @@ export default function Garland() {
       <div className="garland-row">
         {Array.from({ length: 8 }, (_, i) => <Tile key={i} index={i} />)}
       </div>
-      <Bow />
+      {!small && <Bow />}
     </div>
   );
 }
