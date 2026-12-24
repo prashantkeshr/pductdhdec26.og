@@ -7,7 +7,6 @@ import { opensOnClick } from "@/lib/hub";
 import { CATEGORY_LABELS, products, STATUS_DOT, STATUS_LABEL, type Product } from "@/lib/products";
 import { useReducedMotion } from "@/lib/reducedMotion";
 import AppIcon from "./AppIcon";
-import { Lights } from "./Festive";
 
 /** Pixels per second. */
 const SPEED = 36;
@@ -121,7 +120,6 @@ export default function IconBelt({ onSelect }: { onSelect(slug: string): void })
     // Leaving is judged on the wrapper, so the pointer can travel from an icon up into its card.
     <div ref={wrapper} aria-hidden="true" className="relative"
       onPointerLeave={(e) => { if (e.pointerType === "mouse") hide(); }}>
-      <Lights className="top-0 z-10 px-6" />
       {card && (
         <div className="absolute bottom-full z-30 max-w-full pb-3" style={{ left: card.left, width: CARD_WIDTH }}>
           <BeltCard product={card.product} onOpen={() => open(card.product.slug)} />
