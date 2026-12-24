@@ -716,28 +716,8 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 html:has(.velvet-room), body:has(.velvet-room) { overflow-x: clip; }
 .velvet-room ul { padding-inline: 58px; }
 .drapery { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.drapery img { position: absolute; max-width: none; filter: drop-shadow(0 8px 8px rgb(10 0 2 / 0.6)); }
-.drape-swag { top: -34px; width: calc(50% + 26px); height: 124px; }
-.drape-swag.drape-left { left: -14px; transform: rotate(-1.6deg); }
-.drape-swag.drape-right { right: -14px; transform: scaleX(-1) rotate(-1.6deg); }
-.drape-fall { top: -16px; width: 76px; height: calc(100% + 30px); }
-.drape-fall.drape-left { left: -22px; }
-.drape-fall.drape-right { right: -22px; transform: scaleX(-1); }
-.drape-end { top: -62px; width: 58px; height: 84px; transform-origin: 50% 8px; }
-.drape-end.drape-left { left: 6px; top: -14px; transform: rotate(138deg); }
-.drape-end.drape-right { right: 6px; top: -14px; transform: rotate(-138deg); }
-.drape-middle { left: calc(50% - 30px); top: -30px; width: 60px; height: 82px; }
+.drapery canvas { position: absolute; max-width: none; filter: drop-shadow(0 8px 8px rgb(10 0 2 / 0.6)); }
 @media (max-width: 639px) {
   .velvet-room { margin-top: 48px; }
   .velvet-room ul { padding-inline: 30px; }
-  .drape-swag { top: -20px; width: calc(50% + 16px); height: 76px; }
-  .drape-swag.drape-left { left: -8px; }
-  .drape-swag.drape-right { right: -8px; }
-  .drape-fall { top: -10px; width: 40px; }
-  .drape-fall.drape-left { left: -12px; }
-  .drape-fall.drape-right { right: -12px; }
-  .drape-end { width: 34px; height: 50px; }
-  .drape-end.drape-left { left: -4px; top: -8px; }
-  .drape-end.drape-right { right: -4px; top: -8px; }
-  .drape-middle { left: calc(50% - 18px); top: -18px; width: 36px; height: 50px; }
 }
