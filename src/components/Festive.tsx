@@ -7,7 +7,8 @@ const never = () => () => {};
 
 /** Null on the server and while hydrating: the build date must not decide what visitors see. */
 export function useFestival() {
-  return useSyncExternalStore(never, () => festivalFor(new Date(), window.location.search), () => null);
+  // Held back for the first release: the page goes out without decoration.
+  return useSyncExternalStore<ReturnType<typeof festivalFor>>(never, () => null, () => null);
 }
 
 /** A string of lights along the top of the nearest positioned box. */
