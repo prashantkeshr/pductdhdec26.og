@@ -709,15 +709,3 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 }
 @keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(0.4); } 82% { opacity: 1; transform: scale(1.2); } }
 @keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-
-/* The icon box at Christmas: velvet swagged over the top and falling down both sides. */
-.velvet-room { margin-top: 72px; }
-/* The corner ends may reach past the screen's edge; that must not make the page scroll sideways. */
-html:has(.velvet-room), body:has(.velvet-room) { overflow-x: clip; }
-.velvet-room ul { padding-inline: 58px; }
-.drapery { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.drapery canvas { position: absolute; max-width: none; filter: drop-shadow(0 8px 8px rgb(10 0 2 / 0.6)); }
-@media (max-width: 639px) {
-  .velvet-room { margin-top: 48px; }
-  .velvet-room ul { padding-inline: 30px; }
-}
