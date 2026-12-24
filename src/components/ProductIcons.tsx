@@ -5,7 +5,7 @@ import { products } from "@/lib/products";
 import AppIcon from "./AppIcon";
 import { useFestival } from "./Festive";
 import Garland from "./Garland";
-import VelvetCloth from "./VelvetCloth";
+import VelvetDrapery from "./VelvetDrapery";
 
 /** Everything Dhurta makes, books included, as small icons in one place. */
 export default function ProductIcons({ onSelect }: { onSelect(slug: string): void }) {
@@ -14,7 +14,7 @@ export default function ProductIcons({ onSelect }: { onSelect(slug: string): voi
   return (
     // The cloth lies over the outside of the box; only the box itself is clipped.
     <div className={`relative mb-10 ${christmas ? "velvet-room" : ""}`}>
-    {christmas && <VelvetCloth />}
+    {christmas && <VelvetDrapery />}
     <div className="glass overflow-hidden rounded-2xl">
     <Garland small />
     <ul aria-label="Every Dhurta product" className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1 rounded-2xl p-3 sm:p-4">
