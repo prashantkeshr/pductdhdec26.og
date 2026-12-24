@@ -710,29 +710,7 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 @keyframes glint { 0%, 70%, 100% { opacity: 0; transform: scale(0.4); } 82% { opacity: 1; transform: scale(1.2); } }
 @keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 
-/* The icon box at Christmas: a short velvet cloth over its top edge. */
-.wd-room { margin-top: 56px; }
-.wd { position: absolute; inset: -28px -10px auto; height: 80px; z-index: 1; pointer-events: none; filter: drop-shadow(0 9px 8px rgb(20 1 4 / 0.55)); }
-.wd-swags { position: absolute; left: 10px; right: 10px; top: 0; height: 100%; display: flex; }
-.wd-swags > * { flex: 1 1 0; min-width: 0; }
-.wd-swags > .wd-third { display: block; }
-.wd-swag { display: block; width: 100%; height: 100%; }
-.wd-rail { position: absolute; left: 4px; right: 4px; top: -3px; height: 9px; border-radius: 5px; background: linear-gradient(to bottom, #ffe9a8, #c8922c 50%, #6b4a10); }
-.wd-tail { position: absolute; top: 0; width: 50px; height: 112px; }
-.wd-left { left: 0; }
-.wd-right { right: 0; transform: scaleX(-1); }
-.wd-knot { position: absolute; top: -7px; width: 38px; height: 45px; transform: translateX(-50%); }
-/* The end knots sit over the tails; the swag inset is what 0% and 100% allow for. */
-.wd > .wd-knot:first-of-type { margin-left: 16px; }
-.wd > .wd-knot:last-of-type { margin-left: -16px; }
-.wd > .wd-narrow { display: none; }
-@media (max-width: 639px) {
-  .wd-room { margin-top: 40px; }
-  .wd { inset: -18px -6px auto; height: 56px; }
-  .wd-swags > .wd-third, .wd > .wd-third { display: none; }
-  .wd > .wd-narrow { display: block; }
-  .wd-tail { width: 30px; height: 76px; }
-  .wd-knot { width: 28px; height: 33px; top: -5px; }
-  .wd > .wd-knot:first-of-type { margin-left: 10px; }
-  .wd > .wd-knot:last-of-type { margin-left: -10px; }
-}
+/* The icon box at Christmas: dark velvet draped over its top edge. */
+.velvet-room { margin-top: 56px; }
+.velvet-cloth { position: absolute; inset: 0 0 auto; height: 0; z-index: 1; pointer-events: none; filter: drop-shadow(0 8px 7px rgb(10 0 2 / 0.65)); }
+.velvet-cloth canvas { position: absolute; max-width: none; }

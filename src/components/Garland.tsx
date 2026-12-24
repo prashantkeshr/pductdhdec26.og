@@ -117,7 +117,7 @@ function Tile({ index }: { index: number }) {
   );
 }
 
-export function Bow() {
+function Bow() {
   return (
     <svg viewBox="-80 -40 160 150" className="garland-bow" fill="none">
       <path d="M-6 8C-18 40-34 66-46 92l14-4 6 14C-16 74-4 46 4 12ZM6 8C12 44 26 70 44 88l-15 0-2 15C10 80 0 48-4 12Z" fill="url(#velvet)" stroke="url(#gilt)" strokeWidth="1.2" />
