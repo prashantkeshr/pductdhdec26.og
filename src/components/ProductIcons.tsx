@@ -3,12 +3,19 @@
 import { BOOK_COVERS } from "@/lib/logos";
 import { products } from "@/lib/products";
 import AppIcon from "./AppIcon";
+import { useFestival } from "./Festive";
 import Garland from "./Garland";
+import WindowDressing from "./WindowDressing";
 
 /** Everything Dhurta makes, books included, as small icons in one place. */
 export default function ProductIcons({ onSelect }: { onSelect(slug: string): void }) {
+  const christmas = useFestival()?.id === "christmas";
+
   return (
-    <div className="glass mb-10 overflow-hidden rounded-2xl">
+    // The dressing hangs outside the box; only the box itself is clipped.
+    <div className={`relative mb-10 ${christmas ? "wd-room" : ""}`}>
+    {christmas && <WindowDressing />}
+    <div className="glass overflow-hidden rounded-2xl">
     <Garland small />
     <ul aria-label="Every Dhurta product" className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1 rounded-2xl p-3 sm:p-4">
       {products.map((p) => (
@@ -29,6 +36,7 @@ export default function ProductIcons({ onSelect }: { onSelect(slug: string): voi
         </li>
       ))}
     </ul>
+    </div>
     </div>
   );
 }
