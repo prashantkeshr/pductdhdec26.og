@@ -121,6 +121,13 @@ export default function HeroEcosystem({ onSelect }: { onSelect(slug: string): vo
   // Outlives `active`, so the caption keeps its text while it fades out.
   const [last, setLast] = useState<Product | null>(null);
   const products = hubProducts();
+  const stage = useRef<HTMLDivElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(stage.current!);
+    return () => observer.disconnect();
+  }, []);
   const active = hovered ?? picked;
   const remember = (slug: string) => setLast(products.find((p) => p.slug === slug) ?? null);
   const hover = (slug: string) => { setHovered(slug); remember(slug); };
@@ -146,6 +153,8 @@ export default function HeroEcosystem({ onSelect }: { onSelect(slug: string): vo
   return (
     // Hover ends on leaving the whole hub, not one node, so the caption link stays reachable.
     <div
+      ref={stage}
+      data-offscreen={offscreen || undefined}
       className="w-full max-w-[560px] mx-auto"
       onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(null); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPicked(null); }}

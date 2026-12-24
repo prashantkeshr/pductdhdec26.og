@@ -39,7 +39,7 @@ export default function SearchSpotlight() {
               </Link>
             </div>
             <div className="min-w-0 lg:col-span-7">
-              <DeviceFrames screens={screens} current={0} />
+              <DeviceFrames screens={screens} current={0} lazy />
             </div>
           </div>
         </Window>

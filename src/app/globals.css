@@ -163,6 +163,8 @@ h1, h2, h3 { font-weight: 600; }
   html { scroll-behavior: auto; }
 }
 
+[data-offscreen] :is(.hub-float, .hub-ring, .hub-dial) { animation-play-state: paused !important; }
+
 /* AppIcon: glow, squircle container and stroke layers. --accent is the product color;
    it is mixed toward white or slate so strokes keep 3:1 on either surface. */
 .app-icon {
@@ -391,6 +393,9 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .dock-actions .dock-tip { left: auto; right: 0; transform: none; }
 /* Headroom for magnified icons and their names, which the scroller would otherwise clip. */
 .dock-scroll { padding-top: 46px; scrollbar-width: none; }
+@media (max-width: 767px) {
+  .dock-scroll { mask-image: linear-gradient(to right, transparent 1px, #000 12px, #000 calc(100% - 28px), transparent calc(100% - 3px)); }
+}
 /* Room at both ends for the row to spread under a mouse. */
 @media (pointer: fine) and (min-width: 640px) {
   .dock-scroll { padding-inline: 32px; }
@@ -567,11 +572,9 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
   .rw-wrist { animation: rw-wrist 7s ease-in-out infinite; }
   .rw-art [class*="rw-"] { animation-play-state: paused; }
   .rw-art[data-running] [class*="rw-"] { animation-play-state: running; }
-  /* On a small or touch screen only the two or three parts marked rw-key move in each drawing.
-     The same query is in Research.tsx, which also runs one drawing at a time there. */
-  @media (max-width: 639px), (pointer: coarse) {
-    .rw-art [class*="rw-"]:not(.rw-key) { animation: none; }
-  }
+  /* Only the two or three parts marked rw-key move in each drawing, and Research.tsx runs one
+     drawing at a time: more than that makes scrolling stutter. */
+  .rw-art [class*="rw-"]:not(.rw-key) { animation: none; }
 }
 
 /* Get in touch and the books: drawings that trace themselves once, a lit panel and a standing cover.

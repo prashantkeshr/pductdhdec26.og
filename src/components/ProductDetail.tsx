@@ -52,19 +52,17 @@ function Tabs({ tabs }: { tabs: DetailTab[] }) {
   );
 }
 
-/** A product still being built says so once, in its tagline: no status chip, description or preview. */
+/** A product still being built says so once, in its status chip: no tagline, description or preview. */
 const unbuilt = (product: Product) => product.status === "coming-soon";
 
 function Badges({ product }: { product: Product }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className={CHIP}>{CATEGORY_LABELS[product.category]}</span>
-      {!unbuilt(product) && (
-        <span className={CHIP}>
-          <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[product.status]}`} />
-          {STATUS_LABEL[product.status]}
-        </span>
-      )}
+      <span className={CHIP}>
+        <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[product.status]}`} />
+        {unbuilt(product) ? "In development" : STATUS_LABEL[product.status]}
+      </span>
     </div>
   );
 }
@@ -113,6 +111,9 @@ function Demo({ product }: { product: Product }) {
   if (unbuilt(product)) {
     return <div className="sketch-art rounded-xl border border-outline-variant bg-surface-lowest p-4 sm:p-8"><SketchArt /></div>;
   }
+  // Where there is no interactive demo, the real screens stand in for a drawing.
+  const shots = SCREENS.filter((s) => s.slug === product.slug);
+  if (shots.length && !hasDemo(product)) return <DeviceFrames screens={shots} current={0} lazy />;
   // The bare illustration is only a drawing, so it needs less height than a demo.
   return (
     <div className={`${hasDemo(product) ? "h-[23rem]" : "h-60"} shrink-0 overflow-hidden rounded-xl border border-outline-variant`}>
@@ -172,7 +173,7 @@ export default function ProductDetail(props: Props) {
             <div className="flex min-w-0 flex-col gap-2">
               <h1 className="break-words font-headline text-headline-m text-on-surface md:text-headline">{product.name}</h1>
               <Badges product={product} />
-              <p className="text-title-md text-on-surface">{product.tagline}</p>
+              {!unbuilt(product) && <p className="text-title-md text-on-surface">{product.tagline}</p>}
               {!unbuilt(product) && <p className="max-w-prose text-body-lg text-on-surface-variant">{product.description}</p>}
             </div>
           </div>
@@ -215,8 +216,14 @@ export default function ProductDetail(props: Props) {
         <AppIcon product={product} size={56} layoutId={props.iconLayoutId} />
         <div className="drawer-rise flex min-w-0 flex-1 flex-col gap-1.5">
           <Dialog.Title className="break-words font-headline text-title-lg font-semibold text-on-surface">{product.name}</Dialog.Title>
-          <Dialog.Description className="text-body-md text-on-surface-variant">{product.tagline}</Dialog.Description>
-          <Badges product={product} />
+          {unbuilt(product) ? (
+            <Dialog.Description asChild><div><Badges product={product} /></div></Dialog.Description>
+          ) : (
+            <>
+              <Dialog.Description className="text-body-md text-on-surface-variant">{product.tagline}</Dialog.Description>
+              <Badges product={product} />
+            </>
+          )}
         </div>
         <Dialog.Close aria-label="Close details"
           className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:border-secondary">

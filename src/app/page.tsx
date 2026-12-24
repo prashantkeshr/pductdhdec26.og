@@ -6,6 +6,8 @@ import HeroDevices from "@/components/HeroDevices";
 import HeroEcosystem from "@/components/HeroEcosystem";
 import SearchSpotlight from "@/components/SearchSpotlight";
 import SectionHeading from "@/components/SectionHeading";
+import AppIcon from "@/components/AppIcon";
+import { hubProducts } from "@/lib/select";
 import BentoShowcase from "@/components/BentoShowcase";
 import Research from "@/components/Research";
 import Books from "@/components/Books";
@@ -53,10 +55,22 @@ function Ecosystem({ onSelect }: { onSelect(slug: string): void }) {
   return (
     <section id="ecosystem" className="scroll-mt-16 border-b border-outline-variant">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
+        <div className="flex flex-col gap-8 lg:col-span-5">
           <SectionHeading title="The Dhurta ecosystem">
             The main apps around one centre. Pick an icon for its details.
           </SectionHeading>
+          {/* The icons by name, where there is room beside the orbit. */}
+          <ul aria-label="Apps in the orbit" className="hidden grid-cols-2 gap-2 lg:grid">
+            {hubProducts().map((p) => (
+              <li key={p.slug} className="min-w-0">
+                <button type="button" onClick={() => onSelect(p.slug)}
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-outline-variant bg-surface-mid p-2.5 text-left text-label-lg font-semibold text-on-surface hover:border-secondary">
+                  <AppIcon product={p} size={32} />
+                  <span className="min-w-0 truncate">{p.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="min-w-0 lg:col-span-7">
           <HeroEcosystem onSelect={onSelect} />
