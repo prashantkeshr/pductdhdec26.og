@@ -624,3 +624,8 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
 @media (prefers-reduced-motion: no-preference) {
   .belt-card { animation: overlay-in 160ms ease-out; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-chip-art { transition: transform 160ms ease-out; }
+  .product-chip:is(:hover, :focus-visible) .product-chip-art { transform: translateY(-3px) scale(1.12); }
+}

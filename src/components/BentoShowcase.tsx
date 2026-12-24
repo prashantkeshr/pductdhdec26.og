@@ -7,6 +7,7 @@ import { bentoTiles, cardIconId, type BentoTile } from "@/lib/bento";
 import { onShowAll } from "@/lib/dock";
 import { CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, products, type ProductCategory } from "@/lib/products";
 import AppIcon from "./AppIcon";
+import ProductIcons from "./ProductIcons";
 import { getDemo } from "./demos";
 import SectionHeading from "./SectionHeading";
 
@@ -119,6 +120,8 @@ export default function BentoShowcase({ onSelect }: { onSelect: OnSelect }) {
           ))}
         </div>
       </div>
+
+      <ProductIcons onSelect={(slug) => onSelect(slug, "")} />
 
       <ul key={grid} className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5 ${filtered ? "bento-enter" : ""}`}>
         {bentoTiles(shown).map((tile, i) => (
