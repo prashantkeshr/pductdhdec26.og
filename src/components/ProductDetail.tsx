@@ -5,10 +5,14 @@ import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { detailTabs, type DetailTab } from "@/lib/detail";
+import { SCREENS } from "@/lib/screens";
 import { CATEGORY_LABELS, STATUS_DOT, STATUS_LABEL, type Product } from "@/lib/products";
 import { getPlatforms } from "@/lib/select";
 import AppIcon from "./AppIcon";
+import DeviceFrames from "./DeviceFrames";
 import { getDemo, hasDemo } from "./demos";
+import SketchArt from "./SketchArt";
+import { Window } from "./WindowFrame";
 
 const CHIP = "inline-flex items-center gap-1.5 rounded-full border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant";
 const HEADING = "font-mono text-mono-sm uppercase text-on-surface-variant";
@@ -48,14 +52,19 @@ function Tabs({ tabs }: { tabs: DetailTab[] }) {
   );
 }
 
+/** A product still being built says so once, in its tagline: no status chip, description or preview. */
+const unbuilt = (product: Product) => product.status === "coming-soon";
+
 function Badges({ product }: { product: Product }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className={CHIP}>{CATEGORY_LABELS[product.category]}</span>
-      <span className={CHIP}>
-        <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[product.status]}`} />
-        {STATUS_LABEL[product.status]}
-      </span>
+      {!unbuilt(product) && (
+        <span className={CHIP}>
+          <span aria-hidden="true" className={`size-1.5 rounded-full ${STATUS_DOT[product.status]}`} />
+          {STATUS_LABEL[product.status]}
+        </span>
+      )}
     </div>
   );
 }
@@ -101,11 +110,38 @@ function Features({ product }: { product: Product }) {
 }
 
 function Demo({ product }: { product: Product }) {
+  if (unbuilt(product)) {
+    return <div className="sketch-art rounded-xl border border-outline-variant bg-surface-lowest p-4 sm:p-8"><SketchArt /></div>;
+  }
   // The bare illustration is only a drawing, so it needs less height than a demo.
   return (
     <div className={`${hasDemo(product) ? "h-[23rem]" : "h-60"} shrink-0 overflow-hidden rounded-xl border border-outline-variant`}>
       {getDemo(product, { bare: true })}
     </div>
+  );
+}
+
+/** A Dhurta window frame holding the product's features by group. */
+function WorkspaceWindow({ product }: { product: Product }) {
+  if (!product.featureGroups) return null;
+  return (
+    <Window title="Dhurta workspace">
+      <div className="flex flex-col gap-4 p-4 sm:p-6">
+        {product.featureGroups.map((group) => (
+          <div key={group.title} className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-high/60 p-4">
+            <h3 className="font-headline text-title-md text-on-surface">{group.title}</h3>
+            <ul className="flex flex-col gap-2 text-body-md text-on-surface">
+              {group.items.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check size={16} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 shrink-0 text-tertiary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Window>
   );
 }
 
@@ -137,21 +173,37 @@ export default function ProductDetail(props: Props) {
               <h1 className="break-words font-headline text-headline-m text-on-surface md:text-headline">{product.name}</h1>
               <Badges product={product} />
               <p className="text-title-md text-on-surface">{product.tagline}</p>
-              <p className="max-w-prose text-body-lg text-on-surface-variant">{product.description}</p>
+              {!unbuilt(product) && <p className="max-w-prose text-body-lg text-on-surface-variant">{product.description}</p>}
             </div>
           </div>
           <OpenApp product={product} />
         </div>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <Features product={product} />
+        {product.featureGroups ? (
+          // Its screens with the feature window beside them.
+          <>
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-7">
+                <DeviceFrames screens={SCREENS.filter((s) => s.slug === product.slug)} current={0} />
+              </div>
+              <div className="min-w-0 lg:col-span-5">
+                <WorkspaceWindow product={product} />
+              </div>
+            </div>
             <Platforms product={product} />
             {extra}
+          </>
+        ) : (
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <Features product={product} />
+              <Platforms product={product} />
+              {extra}
+            </div>
+            <div className="min-w-0 lg:col-span-7">
+              <Demo product={product} />
+            </div>
           </div>
-          <div className="min-w-0 lg:col-span-7">
-            <Demo product={product} />
-          </div>
-        </div>
+        )}
       </div>
     );
   }
@@ -179,7 +231,7 @@ export default function ProductDetail(props: Props) {
             Full page <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
-        <p className="text-body-lg text-on-surface-variant">{product.description}</p>
+        {!unbuilt(product) && <p className="text-body-lg text-on-surface-variant">{product.description}</p>}
         <Platforms product={product} />
         <Demo product={product} />
         <Features product={product} />

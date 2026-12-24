@@ -53,3 +53,16 @@ export function nextInView(
   }
   return next;
 }
+
+/**
+ * Where a scrolling dock should move to: the start when nothing is marked, the marked item centred
+ * when it is out of sight, and null to stay put.
+ */
+export function dockScroll(
+  item: { offsetLeft: number; offsetWidth: number } | null,
+  box: { scrollLeft: number; clientWidth: number },
+): number | null {
+  if (!item) return box.scrollLeft ? 0 : null;
+  const hidden = item.offsetLeft < box.scrollLeft || item.offsetLeft + item.offsetWidth > box.scrollLeft + box.clientWidth;
+  return hidden ? item.offsetLeft - (box.clientWidth - item.offsetWidth) / 2 : null;
+}

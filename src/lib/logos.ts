@@ -16,6 +16,11 @@ export const LOGOS: Record<string, string> = Object.fromEntries(
     techpedia: "png",
     prayogika: "svg",
     browser: "webp",
+    search: "png",
+    motoryx: "svg",
+    panchang: "svg",
+    eport: "svg",
+    black: "png",
   }).map(([slug, ext]) => [slug, `/products/${slug}.${ext}`]),
 );
 

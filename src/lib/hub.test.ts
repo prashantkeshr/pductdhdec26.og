@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { HUB_SLUGS } from "./select";
 import { HUB_RINGS, hubPosition, opensOnClick } from "./hub";
 
-const positions = HUB_SLUGS.map((_, i) => hubPosition(i));
+const positions = HUB_SLUGS.map((_, i) => hubPosition(i, HUB_SLUGS.length));
 const radius = ({ x, y }: { x: number; y: number }) => Math.hypot(x - 50, y - 50);
 
 describe("hubPosition", () => {
@@ -12,8 +12,8 @@ describe("hubPosition", () => {
   });
 
   it("runs clockwise", () => {
-    expect(positions[2]).toEqual({ x: 50 + HUB_RINGS.outer, y: 50 });
-    expect(positions[4]).toEqual({ x: 50, y: 50 + HUB_RINGS.outer });
+    const turns = positions.map(({ x, y }) => (Math.atan2(x - 50, 50 - y) + 2 * Math.PI) % (2 * Math.PI));
+    expect(turns).toEqual([...turns].sort((a, b) => a - b));
   });
 
   it("keeps a 56px icon inside and clear of its neighbours on a 282px stage", () => {

@@ -4,12 +4,13 @@ import { MAGNIFY } from "@/lib/dock";
 import { hubProducts } from "@/lib/select";
 import FloatingDock from "./FloatingDock";
 
-const html = renderToStaticMarkup(<FloatingDock onSelect={() => {}} />);
+const html = renderToStaticMarkup(<FloatingDock onSelect={() => {}} onSearch={() => {}} />);
 
 describe("FloatingDock", () => {
-  it("offers All and the eight hub products, each as a named link", () => {
+  it("offers All and the hub products as named links, then search and back to top", () => {
     const names = [...html.matchAll(/<a\b[^>]*aria-label="([^"]+)"/g)].map((m) => m[1]);
     expect(names).toEqual(["All products", ...hubProducts().map((p) => p.name)]);
+    expect([...html.matchAll(/<button\b[^>]*aria-label="([^"]+)"/g)].map((m) => m[1])).toEqual(["Search products", "Back to top"]);
     expect(html).toContain('href="#products"');
     for (const p of hubProducts()) expect(html).toMatch(new RegExp(`href="/products/${p.slug}/?"`));
   });

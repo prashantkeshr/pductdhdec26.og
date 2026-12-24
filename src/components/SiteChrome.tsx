@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
+import { CATEGORY_LABELS, products, type ProductCategory } from "@/lib/products";
 import { ORG_LOGO } from "@/lib/logos";
 import { upcomingProducts } from "@/lib/select";
 import SiteMenu from "./SiteMenu";
@@ -15,6 +16,7 @@ export function BrandMark({ size = 32 }: { size?: number }) {
 const NAV = [
   { href: "#ecosystem", label: "Ecosystem" },
   { href: "#products", label: "Products" },
+  { href: "#dhurta-search", label: "Dhurta Search" },
   { href: "#research", label: "Research" },
   { href: "#books", label: "Books" },
   { href: "#roadmap", label: "Roadmap" },
@@ -34,10 +36,10 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary" className="hidden xl:flex items-center gap-6">
           {NAV.map((n) => (
             <a key={n.href} href={`${prefix}${n.href}`}
-              className="font-body text-label-lg font-semibold text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              className="whitespace-nowrap font-body text-label-lg font-semibold text-on-surface-variant hover:text-on-surface transition-colors duration-150">
               {n.label}
             </a>
           ))}
@@ -62,18 +64,65 @@ export function SiteNav({ onHome = true, onSearch }: { onHome?: boolean; onSearc
   );
 }
 
-export function SiteFooter({ productCount }: { productCount: number }) {
+const productGroups = (Object.keys(CATEGORY_LABELS) as ProductCategory[])
+  .map((key) => ({ key, label: CATEGORY_LABELS[key], items: products.filter((p) => p.category === key) }))
+  .filter((g) => g.items.length > 0);
+
+const footerLink = "inline-block py-1 text-body-md text-on-surface-variant hover:text-on-surface hover:underline";
+
+export function SiteFooter() {
   return (
-    <footer className="border-t border-outline-variant bg-surface-lowest">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <span className="font-body text-body-md text-on-surface-variant">
-          © {new Date().getFullYear()} Dhurta Organization · products.dhurta.org
-        </span>
-        <div className="flex flex-wrap items-center gap-6">
-          <a href="/#products" className="font-body text-label-sm font-semibold text-on-surface-variant hover:text-on-surface">{productCount} products</a>
-          <a href="/#research" className="font-body text-label-sm font-semibold text-on-surface-variant hover:text-on-surface">Research</a>
-          <a href="/#books" className="font-body text-label-sm font-semibold text-on-surface-variant hover:text-on-surface">Books</a>
-          <a href="https://dhurta.org/contact/" target="_blank" rel="noopener noreferrer" className="font-body text-label-sm font-semibold text-on-primary-container hover:underline">Contact us</a>
+    <footer className="relative overflow-hidden border-t border-outline-variant bg-surface-lowest">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#00f5d4] via-[#2563eb] to-[#7b2cbf]" />
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-4 pt-14 pb-8 sm:px-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex max-w-md flex-col gap-4">
+            <span className="flex items-center gap-3">
+              <BrandMark size={44} />
+              <span className="font-headline text-headline-md font-semibold text-on-surface">Dhurta</span>
+            </span>
+            <p className="text-pretty text-body-lg text-on-surface-variant">Apps, platforms, tools and research from one family.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="https://dhurta.org/contact/" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-label-lg font-semibold text-on-primary hover:bg-primary-hover">
+              Contact us <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-high px-5 py-2.5 text-label-lg font-semibold text-on-surface hover:border-secondary">
+              dhurta.org <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="All products" className="border-t border-outline-variant pt-10">
+          <div className="columns-2 gap-6 md:columns-4">
+            {productGroups.map((g) => (
+              <div key={g.key} className="mb-8 min-w-0 break-inside-avoid">
+                <h2 className="mb-2 font-mono text-mono-md text-on-surface">{g.label}</h2>
+                <ul>
+                  {g.items.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/products/${p.slug}/`} prefetch={false} className={`${footerLink} break-words`}>{p.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        <div className="flex flex-col gap-4 border-t border-outline-variant pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <span className="text-body-md text-on-surface-variant">
+            © {new Date().getFullYear()} Dhurta Organization · products.dhurta.org
+          </span>
+          <nav aria-label="Sections">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {NAV.map((n) => (
+                <li key={n.href}><a href={`/${n.href}`} className={footerLink}>{n.label}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

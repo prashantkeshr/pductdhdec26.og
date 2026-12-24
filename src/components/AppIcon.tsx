@@ -1,10 +1,11 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { GLYPHS } from "@/lib/glyphs";
 import { LOGOS } from "@/lib/logos";
 import type { Product } from "@/lib/products";
+import { useReducedMotion } from "@/lib/reducedMotion";
 
 const SQUIRCLE = "M50 0C89 0 100 11 100 50S89 100 50 100 0 89 0 50 11 0 50 0Z";
 

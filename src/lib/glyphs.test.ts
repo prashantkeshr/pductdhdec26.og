@@ -14,8 +14,8 @@ describe("product icons", () => {
   });
 
   it("keeps a glyph only for a product without a logo", () => {
-    expect(Object.keys(GLYPHS)).toEqual(["books-cs"]);
-    for (const d of GLYPHS["books-cs"]) expect(d).toMatch(/^M/);
+    expect(Object.keys(GLYPHS)).toEqual(["books-cs", "sketch"]);
+    for (const d of Object.values(GLYPHS).flat()) expect(d).toMatch(/^M/);
   });
 
   it("has no logo entry for an unknown product, and no unused logo file", () => {

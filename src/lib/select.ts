@@ -1,6 +1,7 @@
 import { products, type Platform, type Product } from "./products";
 
 export const HUB_SLUGS = [
+  "search",
   "senses",
   "suite",
   "telepathy",
@@ -32,6 +33,11 @@ export function searchProducts(query: string): Product[] {
 /** Listed platforms win; otherwise "Web" is claimed only for a product with an address. */
 export function getPlatforms(p: Product): Platform[] {
   return p.platforms ?? (p.url ? ["Web"] : []);
+}
+
+/** The address to show in a frame: none where `url` is a store or download page (`linkLabel`). */
+export function embedUrl(p: Product): string | null {
+  return p.linkLabel ? null : p.url;
 }
 
 export function upcomingProducts(list: Product[] = products): Product[] {

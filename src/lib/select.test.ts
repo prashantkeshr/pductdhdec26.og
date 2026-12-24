@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { products, type Product } from "./products";
-import { HUB_SLUGS, getPlatforms, hubProducts, searchProducts, upcomingProducts } from "./select";
+import { HUB_SLUGS, embedUrl, getPlatforms, hubProducts, searchProducts, upcomingProducts } from "./select";
 
 const bySlug = (slug: string): Product => {
   const found = products.find((p) => p.slug === slug);
@@ -9,8 +9,9 @@ const bySlug = (slug: string): Product => {
 };
 
 describe("hubProducts", () => {
-  it("returns the eight hub products in hub order", () => {
+  it("returns the hub products in hub order, Dhurta Search first", () => {
     expect(hubProducts().map((p) => p.slug)).toEqual([...HUB_SLUGS]);
+    expect(HUB_SLUGS[0]).toBe("search");
   });
 });
 
@@ -52,9 +53,19 @@ describe("getPlatforms", () => {
   });
 });
 
+describe("embedUrl", () => {
+  it("frames a web app", () => {
+    expect(embedUrl(bySlug("search"))).toBe("https://search.dhurta.com/");
+  });
+
+  it.each(["black", "browser", "sketch", "books-cs"])("frames nothing for %s", (slug) => {
+    expect(embedUrl(bySlug(slug))).toBeNull();
+  });
+});
+
 describe("upcomingProducts", () => {
-  it("is empty now that nothing is coming soon", () => {
-    expect(upcomingProducts()).toEqual([]);
+  it("lists Dhurta Sketch", () => {
+    expect(upcomingProducts().map((p) => p.slug)).toEqual(["sketch"]);
   });
 
   it("returns only coming-soon products", () => {
@@ -64,6 +75,26 @@ describe("upcomingProducts", () => {
 });
 
 describe("product data", () => {
+  it("has 21 products besides the book", () => {
+    expect(products.filter((p) => p.category !== "books")).toHaveLength(21);
+  });
+
+  it.each([
+    ["search", "platforms", "live", "https://search.dhurta.com/"],
+    ["motoryx", "platforms", "beta", "https://motorx.eport.live/"],
+    ["panchang", "apps", "beta", "https://tithi.hle.co.in/"],
+    ["eport", "platforms", "beta", "https://eport.live/"],
+    ["black", "developer", "live", "https://apps.microsoft.com/detail/9N408TJZ6G49"],
+    ["sketch", "apps", "coming-soon", null],
+  ])("lists %s as %s, %s", (slug, category, status, url) => {
+    expect(bySlug(slug!)).toMatchObject({ category, status, url });
+  });
+
+  it("claims no platform for Sketch and only Windows for the developer browser", () => {
+    expect(getPlatforms(bySlug("sketch"))).toEqual([]);
+    expect(getPlatforms(bySlug("black"))).toEqual(["Windows"]);
+  });
+
   it.each([
     ["senses", "senses.dhurta.org"],
     ["suite", "suite.dhurta.org"],

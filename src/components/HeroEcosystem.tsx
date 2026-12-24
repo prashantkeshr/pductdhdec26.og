@@ -32,7 +32,7 @@ function plainClick(e: MouseEvent, run: () => void) {
 }
 
 function HubNode({ product, index, active, onHover, onPick, onSelect }: NodeProps) {
-  const point = hubPosition(index);
+  const point = hubPosition(index, hubProducts().length);
   const press = useRef({ pointerType: "mouse", wasShowing: false });
   const descriptionId = `hub-about-${product.slug}`;
 

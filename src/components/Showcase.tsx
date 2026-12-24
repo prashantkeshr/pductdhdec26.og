@@ -69,7 +69,7 @@ export default function Showcase({ children, dock }: {
         openDetail: (slug) => open(slug),
         openFromCard: open,
       })}
-      {dock && <FloatingDock onSelect={(slug) => open(slug)} />}
+      {dock && <FloatingDock onSelect={(slug) => open(slug)} onSearch={() => { remember(); dispatch({ type: "openSearch" }); }} />}
       <AppDetailDrawer
         item={product ? { product, iconLayoutId: cardIcon?.slug === product.slug ? cardIcon.layoutId : undefined } : null}
         onClose={() => dispatch({ type: "close", kind: "detail" })}

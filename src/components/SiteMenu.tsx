@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-/** The section links below lg, where the header has no room for them: a button and the list it shows. */
+/** The section links below xl, where the header has no room for them: a button and the list it shows. */
 export default function SiteMenu({ links }: { links: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -28,7 +28,7 @@ export default function SiteMenu({ links }: { links: { href: string; label: stri
   };
 
   return (
-    <div ref={root} className="lg:hidden" onKeyDown={onKeyDown}
+    <div ref={root} className="xl:hidden" onKeyDown={onKeyDown}
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={toggle} type="button" aria-label="Menu" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
         className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-sm bg-surface-high border border-outline-variant text-on-surface hover:border-secondary cursor-pointer">

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { LayoutGrid } from "lucide-react";
-import { MAGNIFY, itemCenter, magnify, nextInView, pointerInRow, showAll } from "@/lib/dock";
+import { ArrowUp, LayoutGrid, Search } from "lucide-react";
+import { MAGNIFY, dockScroll, itemCenter, magnify, nextInView, pointerInRow, showAll } from "@/lib/dock";
 import { useReducedMotion } from "@/lib/reducedMotion";
 import { hubProducts } from "@/lib/select";
 import AppIcon from "./AppIcon";
@@ -57,7 +57,7 @@ function useHeroPassed() {
   const [passed, setPassed] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("ecosystem");
+    const hero = document.getElementById("hero");
     if (!hero) return;
     const observer = new IntersectionObserver(
       ([entry]) => setPassed(!entry.isIntersecting),
@@ -69,6 +69,12 @@ function useHeroPassed() {
   }, []);
 
   return passed;
+}
+
+/** Back up to the hero. Focus goes too: the dock hides there, and would otherwise drop it. */
+function toTop(reduced: boolean) {
+  document.getElementById("hero")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
 }
 
 /** Jumps, without smooth scrolling: the drawer locks the page at once and would cut a scroll short. */
@@ -86,15 +92,17 @@ interface ItemProps {
   pointer: MotionValue<number | null>;
   label: string;
   current?: boolean;
+  /** Lights the marked item in the product's colour. */
+  accent?: string;
   children: (className: string) => ReactNode;
 }
 
-function DockItem({ index, pointer, label, current, children }: ItemProps) {
+function DockItem({ index, pointer, label, current, accent, children }: ItemProps) {
   const scale = useSpring(useTransform(pointer, (x) => magnify(x, centers).items[index].scale), SPRING);
   const x = useSpring(useTransform(pointer, (p) => magnify(p, centers).items[index].shift), SPRING);
 
   return (
-    <motion.li className="dock-item relative flex size-11 shrink-0" style={{ x }} data-current={current || undefined}>
+    <motion.li className="dock-item relative flex size-11 shrink-0" style={{ x, ...(accent && { "--accent": accent }) }} data-current={current || undefined}>
       <motion.span className="flex size-11 origin-bottom" style={{ scale }}>
         {children("dock-link flex size-11 items-center justify-center rounded-xl")}
       </motion.span>
@@ -103,13 +111,14 @@ function DockItem({ index, pointer, label, current, children }: ItemProps) {
   );
 }
 
-export default function FloatingDock({ onSelect }: { onSelect(slug: string): void }) {
+export default function FloatingDock({ onSelect, onSearch }: { onSelect(slug: string): void; onSearch(): void }) {
   const reduced = useReducedMotion();
   const inView = useCardsInView();
   const shown = useHeroPassed();
   /** Pointer position along the row of items; null when nothing is magnified. */
   const pointer = useMotionValue<number | null>(null);
   const background = useSpring(useTransform(pointer, (x) => magnify(x, centers).grow), SPRING);
+  const aside = useTransform(background, (grow) => grow / 2);
   const scroller = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLUListElement>(null);
   const plate = useRef<HTMLDivElement>(null);
@@ -117,15 +126,13 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
 
   useEffect(() => { if (reduced) pointer.set(null); }, [reduced, pointer]);
 
-  // On narrow screens the dock scrolls; bring the first marked product into it.
+  // On narrow screens the dock scrolls; bring the first marked product into it, or go back to the start.
   const first = products.find((p) => inView.has(p.slug))?.slug;
   useEffect(() => {
     const box = scroller.current;
-    const item = box?.querySelector<HTMLElement>("[data-current]");
-    if (!box || !item) return;
-    const left = item.offsetLeft - (box.clientWidth - item.offsetWidth) / 2;
-    const hidden = item.offsetLeft < box.scrollLeft || item.offsetLeft + item.offsetWidth > box.scrollLeft + box.clientWidth;
-    if (hidden) box.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
+    if (!box) return;
+    const left = dockScroll(box.querySelector<HTMLElement>("[data-current]"), box);
+    if (left !== null) box.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
   }, [first, reduced]);
 
   const follow = (e: PointerEvent) => {
@@ -141,7 +148,7 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
   return (
     // Hidden is also inert: out of the tab order and out of reach while it fades.
     <nav aria-label="Product dock" inert={!shown} data-hidden={!shown || undefined}
-      className="dock pointer-events-none fixed inset-x-0 z-30 flex justify-center px-3">
+      className="dock pointer-events-none fixed inset-x-0 z-30 flex items-end justify-center px-2 sm:px-3">
       <div className="relative min-w-0 max-w-full">
         <motion.div ref={plate} aria-hidden="true" className="dock-plate pointer-events-auto absolute bottom-0 h-[62px] rounded-[1.25rem]"
           style={{ scaleX: stretch }} />
@@ -164,7 +171,7 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
               )}
             </DockItem>
             {products.map((p, i) => (
-              <DockItem key={p.slug} index={i + 1} pointer={pointer} label={p.name} current={inView.has(p.slug)}>
+              <DockItem key={p.slug} index={i + 1} pointer={pointer} label={p.name} current={inView.has(p.slug)} accent={p.color}>
                 {(className) => (
                   <Link
                     href={`/products/${p.slug}/`}
@@ -186,6 +193,21 @@ export default function FloatingDock({ onSelect }: { onSelect(slug: string): voi
           </ul>
         </div>
       </div>
+      {/* Outside the scroller, so both stay in reach on a phone. They step aside as the row magnifies. */}
+      <motion.ul className="dock-actions dock-plate pointer-events-auto" style={{ x: aside }}>
+        <li className="dock-item relative flex">
+          <button type="button" onClick={onSearch} aria-label="Search products" className="dock-link dock-action">
+            <Search size={20} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <span aria-hidden="true" className="dock-tip">Search</span>
+        </li>
+        <li className="dock-item relative flex">
+          <button type="button" onClick={() => toTop(reduced)} aria-label="Back to top" className="dock-link dock-action">
+            <ArrowUp size={20} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <span aria-hidden="true" className="dock-tip">Back to top</span>
+        </li>
+      </motion.ul>
     </nav>
   );
 }

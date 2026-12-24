@@ -9,9 +9,9 @@ export interface Point {
 // Rounded so the server and the browser print the same style string.
 const round = (n: number) => Math.round(n * 100) / 100;
 
-/** Eight places, clockwise from the top, alternating outer (even) and inner (odd). */
-export function hubPosition(index: number): Point {
-  const angle = (index * Math.PI) / 4;
+/** `count` places spaced evenly clockwise from the top, alternating outer (even) and inner (odd). */
+export function hubPosition(index: number, count: number): Point {
+  const angle = (index * 2 * Math.PI) / count;
   const r = index % 2 ? HUB_RINGS.inner : HUB_RINGS.outer;
   return { x: round(50 + r * Math.sin(angle)), y: round(50 - r * Math.cos(angle)) };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAGNIFY, itemCenter, magnify, nextInView, onShowAll, pointerInRow, showAll } from "./dock";
+import { MAGNIFY, itemCenter, magnify, nextInView, onShowAll, pointerInRow, showAll, dockScroll } from "./dock";
 
 describe("pointerInRow", () => {
   it("puts a pointer over an item's center on that item, past the row's padding", () => {
@@ -72,5 +72,19 @@ describe("nextInView", () => {
   it("returns the same set when nothing changes, so React can skip the render", () => {
     const current = new Set(["suite"]);
     expect(nextInView(current, [seen("suite", true), seen("veda", false)])).toBe(current);
+  });
+});
+
+describe("dockScroll", () => {
+  const box = { scrollLeft: 200, clientWidth: 300 };
+
+  it("goes back to the start when no card is marked", () => {
+    expect(dockScroll(null, box)).toBe(0);
+    expect(dockScroll(null, { ...box, scrollLeft: 0 })).toBeNull();
+  });
+
+  it("centres a marked item that is out of sight, and leaves one in view alone", () => {
+    expect(dockScroll({ offsetLeft: 600, offsetWidth: 44 }, box)).toBe(472);
+    expect(dockScroll({ offsetLeft: 300, offsetWidth: 44 }, box)).toBeNull();
   });
 });

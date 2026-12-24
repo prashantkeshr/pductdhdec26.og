@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { STATUS_LABEL } from "@/lib/products";
 import { upcomingProducts } from "@/lib/select";
 import AppIcon from "./AppIcon";
 import SectionHeading from "./SectionHeading";
+import SketchArt from "./SketchArt";
 
 const upcoming = upcomingProducts();
 
@@ -15,17 +15,17 @@ export default function Roadmap() {
         <div className="mb-10">
           <SectionHeading title="Coming next">Products in development across the Dhurta ecosystem.</SectionHeading>
         </div>
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+        <ul className="flex flex-col gap-4 lg:gap-5">
           {upcoming.map((p) => (
             <li key={p.slug} className="flex min-w-0">
               <Link href={`/products/${p.slug}/`}
-                className="flex w-full flex-col gap-3 rounded-2xl border border-outline-variant bg-surface-mid p-6 hover:border-secondary active:border-secondary">
-                <div className="flex items-center justify-between gap-3">
+                className="grid w-full grid-cols-1 items-center gap-6 rounded-2xl border border-outline-variant bg-surface-mid p-6 hover:border-secondary active:border-secondary md:grid-cols-2 md:p-8">
+                <div className="flex min-w-0 flex-col items-start gap-3">
                   <AppIcon product={p} size={48} />
-                  <span className="font-mono text-mono-sm text-on-surface-variant">{STATUS_LABEL[p.status]}</span>
+                  <h3 className="font-headline text-headline-md text-on-surface">{p.name}</h3>
+                  <p className="text-body-lg text-on-surface-variant">{p.tagline}</p>
                 </div>
-                <h3 className="font-headline text-title-lg text-on-surface">{p.name}</h3>
-                <p className="text-body-md text-on-surface-variant">{p.tagline}</p>
+                {p.slug === "sketch" && <div className="sketch-art min-w-0"><SketchArt /></div>}
               </Link>
             </li>
           ))}

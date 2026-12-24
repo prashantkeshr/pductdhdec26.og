@@ -17,7 +17,7 @@ export default function NotFound() {
           See all products
         </Link>
       </main>
-      <SiteFooter productCount={products.filter((p) => p.category !== "books").length} />
+      <SiteFooter />
     </div>
   );
 }

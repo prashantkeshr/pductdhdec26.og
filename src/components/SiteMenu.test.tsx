@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SiteNav } from "./SiteChrome";
 
-describe("SiteNav below lg", () => {
+describe("SiteNav below xl", () => {
   const html = renderToStaticMarkup(<SiteNav />);
 
   it("has a closed menu button that names the list it controls", () => {

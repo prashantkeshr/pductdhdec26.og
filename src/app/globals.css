@@ -333,19 +333,72 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 @media (prefers-reduced-motion: no-preference) {
   .dock { transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 200ms; }
 }
+:root { --glass-edge: rgb(255 255 255 / 0.14); }
+[data-theme="light"] { --glass-edge: rgb(255 255 255 / 0.95); }
+/* Glass with depth: a sheen over the top half, a lit top edge, a shaded lower lip and a deep shadow. */
 .dock-plate {
   inset-inline: 0;
-  background: color-mix(in srgb, var(--color-surface-mid) 68%, transparent);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--color-outline-variant);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px -12px rgb(2 6 23 / 0.45);
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--glass-edge) 55%, transparent), transparent 48%),
+    radial-gradient(70% 90% at 50% 120%, rgb(37 99 235 / 0.22), transparent 70%),
+    color-mix(in srgb, var(--color-surface-mid) 70%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--color-outline) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -10px 18px -14px rgb(2 6 23 / 0.55),
+    0 2px 6px rgb(2 6 23 / 0.18),
+    0 22px 44px -14px rgb(2 6 23 / 0.55);
 }
+/* A soft band of reflected light along the floor. */
+.dock-plate::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--color-tertiary) 70%, transparent), color-mix(in srgb, var(--color-secondary) 70%, transparent), transparent);
+}
+[data-theme="light"] .dock-plate { box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 -10px 18px -14px rgb(15 23 42 / 0.25), 0 18px 36px -14px rgb(15 23 42 / 0.35); }
+.dock-actions {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 62px;
+  margin-left: 6px;
+  padding-inline: 4px;
+  border-radius: 1.25rem;
+}
+.dock-action {
+  display: flex;
+  width: 36px;
+  height: 44px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  color: var(--color-on-surface);
+}
+.dock-action:hover, .dock-action:active { background: color-mix(in srgb, var(--color-on-surface) 10%, transparent); }
+@media (min-width: 640px) {
+  .dock-actions { margin-left: 8px; padding-inline: 8px; }
+  .dock-action { width: 44px; }
+}
+/* The last names open leftwards, so they stay on screen. */
+.dock-actions .dock-tip { left: auto; right: 0; transform: none; }
 /* Headroom for magnified icons and their names, which the scroller would otherwise clip. */
 .dock-scroll { padding-top: 46px; scrollbar-width: none; }
 /* Room at both ends for the row to spread under a mouse. */
 @media (pointer: fine) and (min-width: 640px) {
   .dock-scroll { padding-inline: 32px; }
-  .dock-plate { inset-inline: 32px; }
+  .dock-plate:not(.dock-actions) { inset-inline: 32px; }
+}
+/* Closes up the headroom beside the row where the row cannot be scrolling under it. */
+@media (pointer: fine) and (min-width: 768px) {
+  .dock-actions { margin-left: -22px; }
 }
 .dock-link:focus-visible { outline-offset: -1px; }
 .dock-all {
@@ -353,15 +406,23 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   border: 1px solid var(--color-outline-variant);
   color: var(--color-on-surface);
 }
-/* In view: the dot under the icon. */
+/* In view: a lit tile behind the icon and a bar under it, both in the product's colour. */
+.dock-item[data-current]::before {
+  content: "";
+  position: absolute;
+  inset: -4px -3px -9px;
+  border-radius: 0.9rem;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 38%, transparent));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
 .dock-item[data-current]::after {
   content: "";
   position: absolute;
   bottom: -8px;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
   background: var(--color-on-surface);
 }
 .dock-tip {
@@ -391,3 +452,143 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .has-dock footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .bento-item { scroll-margin-top: 80px; }
+
+/* Hero devices. */
+/* Devices. Their sizes are shares of the stage, so they scale down to 320px. */
+.devices { position: relative; width: 100%; max-width: 660px; margin-inline: auto; padding-bottom: 5%; perspective: 1600px; }
+.laptop { width: 88%; transform-origin: 50% 100%; }
+.laptop-lid {
+  position: relative;
+  padding: 2.2% 1.8% 2.4%;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(160deg, #2b3346, #0b0f19 40%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 40px 70px -30px rgb(2 6 23 / 0.75);
+}
+.laptop-camera { position: absolute; top: 1.3%; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: #475569; }
+.laptop-display { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: #05080f; }
+.laptop-base {
+  position: relative;
+  width: 108%;
+  margin-left: -4%;
+  height: 12px;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(to bottom, #aab4c6, #55607a 30%, #232b3d);
+}
+.laptop-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 42%;
+  width: 16%;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: #313a4f;
+}
+.phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24%;
+  padding: 1.1%;
+  border-radius: 13% / 6%;
+  background: linear-gradient(160deg, #46506a, #0b0f19 35%);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: -18px 28px 50px -18px rgb(2 6 23 / 0.8);
+}
+.phone-display { position: relative; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 11% / 5.1%; background: #05080f; }
+.phone-island { position: absolute; top: 3%; left: 35%; width: 30%; height: 3%; border-radius: 99px; background: #000; }
+.device-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; }
+.device-shot[data-on] { opacity: 1; }
+
+.screen-pick[aria-pressed="true"] { background: var(--color-surface-high); }
+.screen-pick:not([aria-pressed="true"]) .app-icon { opacity: 0.72; }
+[data-theme="light"] .screen-pick:not([aria-pressed="true"]) .app-icon { opacity: 0.86; }
+.screen-pick:hover .app-icon { opacity: 1; }
+.screen-track { display: block; width: 24px; height: 2px; overflow: hidden; border-radius: 2px; }
+.screen-fill { display: block; width: 100%; height: 100%; background: var(--color-tertiary); transform-origin: left; }
+
+@keyframes screen-time { from { transform: scaleX(0); } }
+@keyframes lid-open { from { transform: rotateX(-68deg); opacity: 0; } }
+@keyframes phone-arrive { from { transform: translate(14%, 10%); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* The one staged moment: the laptop opens, then the phone slides in beside it. */
+  .laptop { animation: lid-open 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .phone { animation: phone-arrive 800ms cubic-bezier(0.16, 1, 0.3, 1) 450ms backwards; }
+  .device-shot { transition: opacity 900ms ease; }
+  .screen-fill { animation: screen-time 5s linear forwards; }
+  .hero-devices[data-paused] .screen-fill { animation-play-state: paused; }
+}
+
+/* Line drawing for a product with no screen yet. */
+.sketch-art { --demo-ink: var(--color-secondary); }
+.sketch-art .demo-art { stroke-width: 1.25; opacity: 0.9; }
+
+/* Research wall. Each drawing sits on its own lit plate and moves only by transform, opacity and
+   stroke, and only while in view. */
+.rw-art {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-outline-variant);
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-outline) 12%, transparent) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--color-outline) 12%, transparent) 1px, transparent 1px) 0 0 / 24px 100%,
+    radial-gradient(60% 70% at 20% 10%, rgb(37 99 235 / 0.16), transparent 70%),
+    radial-gradient(60% 70% at 85% 90%, rgb(123 44 191 / 0.16), transparent 70%),
+    var(--color-surface-lowest);
+}
+.rw-halo { opacity: 0.16; }
+[data-theme="light"] .rw-halo { opacity: 0.1; }
+@keyframes rw-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes rw-turn { to { transform: rotate(360deg); } }
+@keyframes rw-blink { 50% { opacity: 0.25; } }
+@keyframes rw-bob { 50% { transform: translateY(-5px); } }
+@keyframes rw-wave { to { transform: translateX(40px); } }
+@keyframes rw-convey { 0%, 45% { transform: translateX(0); } 100% { transform: translateX(104px); } }
+@keyframes rw-press { 0%, 45%, 100% { transform: translateY(0); } 22% { transform: translateY(46px); } }
+@keyframes rw-belt { to { stroke-dashoffset: -14; } }
+@keyframes rw-scan { 50% { transform: translateY(40px); } }
+@keyframes rw-shoulder { 40%, 60% { transform: rotate(12deg); } }
+@keyframes rw-elbow { 40%, 60% { transform: rotate(16deg); } }
+@keyframes rw-wrist { 40%, 60% { transform: rotate(-18deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rw-pulse { animation: rw-pulse 3s linear infinite; }
+  .rw-blink { animation: rw-blink 3s ease-in-out infinite; }
+  .rw-bob { animation: rw-bob 6s ease-in-out infinite; }
+  .rw-spin { animation: rw-turn 12s linear infinite; }
+  .rw-reverse { animation-direction: reverse; }
+  .rw-wave { animation: rw-wave 1.2s linear infinite; }
+  .rw-convey { animation: rw-convey 3s ease-in-out infinite; }
+  .rw-press { animation: rw-press 3s ease-in-out infinite; }
+  .rw-belt { animation: rw-belt 0.75s linear infinite; }
+  .rw-scan { animation: rw-scan 3.5s ease-in-out infinite; }
+  .rw-shoulder { animation: rw-shoulder 7s ease-in-out infinite; }
+  .rw-elbow { animation: rw-elbow 7s ease-in-out infinite; }
+  .rw-wrist { animation: rw-wrist 7s ease-in-out infinite; }
+  .rw-art [class*="rw-"] { animation-play-state: paused; }
+  .rw-art[data-running] [class*="rw-"] { animation-play-state: running; }
+  /* On a small or touch screen only the two or three parts marked rw-key move in each drawing.
+     The same query is in Research.tsx, which also runs one drawing at a time there. */
+  @media (max-width: 639px), (pointer: coarse) {
+    .rw-art [class*="rw-"]:not(.rw-key) { animation: none; }
+  }
+}
+
+/* Get in touch and the books: drawings that trace themselves once, a lit panel and a standing cover.
+   Without script or motion the drawings show in full. */
+.line-art { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.line-art path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .line-art[data-draw="waiting"] path { stroke-dashoffset: 1; }
+  .line-art[data-draw="drawn"] path { transition: stroke-dashoffset 1400ms ease-in-out calc(var(--i) * 90ms); }
+}
+.section-panel {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgb(37 99 235 / 0.14), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgb(123 44 191 / 0.14), transparent 70%),
+    var(--color-surface-mid);
+}
+.book-stand {
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: 4px 0 0 -1px var(--color-surface-highest), 8px 1px 0 -2px var(--color-outline), 18px 30px 40px -18px rgb(2 6 23 / 0.6);
+}

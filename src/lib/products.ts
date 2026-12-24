@@ -27,6 +27,8 @@ export interface Product {
   linkLabel?: string;
   tags: string[];
   platforms?: Platform[];
+  /** Features under headings, shown in a workspace window on the product page. */
+  featureGroups?: { title: string; items: string[] }[];
   workflows?: string[];
   architecture?: string[];
 }
@@ -282,6 +284,103 @@ export const products: Product[] = [
     linkLabel: "Visit site",
     platforms: ["Windows", "macOS", "Linux", "Android"],
     tags: ["browser", "privacy", "desktop"],
+  },
+  {
+    slug: "search",
+    name: "Dhurta Search",
+    tagline: "Your Search. Your Device. Your Control.",
+    description:
+      "A privacy-first, AI-powered search engine for web, images, videos, news and shopping. No tracking and no cookies.",
+    category: "platforms",
+    status: "live",
+    color: "#e0a52f",
+    featured: false,
+    tech: ["React", "TypeScript", "Vite", "PWA"],
+    features: ["Private search with AI mode", "Web, images, videos, news and shopping", "No tracking or cookies", "Installable app", "Themes and search engines to choose", "Bookmarks and history stored locally"],
+    url: "https://search.dhurta.com/",
+    featureGroups: [
+      { title: "Search", items: ["Private search with AI mode", "Web, images, videos, news and shopping"] },
+      { title: "Privacy", items: ["No tracking or cookies"] },
+      { title: "Yours", items: ["Installable app", "Themes and search engines to choose", "Bookmarks and history stored locally"] },
+    ],
+    tags: ["search", "privacy", "ai"],
+  },
+  {
+    slug: "motoryx",
+    name: "Motoryx",
+    tagline: "Every machine that moves.",
+    description:
+      "A vehicle encyclopedia with photos and specifications for cars, motorcycles, trucks, buses, construction, farm and mining machines, aircraft, helicopters, drones, missiles and trains.",
+    category: "platforms",
+    status: "beta",
+    color: "#ff6b1a",
+    featured: false,
+    tech: ["React", "TypeScript", "Vite"],
+    features: ["Cars, motorcycles, trucks and buses", "Construction, farm and mining machines", "Aircraft, drones, missiles and trains", "Photos and specifications"],
+    url: "https://motorx.eport.live/",
+    tags: ["vehicles", "encyclopedia", "reference"],
+  },
+  {
+    slug: "panchang",
+    name: "KAAL Panchang",
+    tagline: "Time, tradition and cosmos.",
+    description:
+      "Indian Panchang, calendar, astronomy and celestial intelligence: Tithi, Nakshatra, Muhurat, Choghadiya, festivals, Kundli and more.",
+    category: "apps",
+    status: "beta",
+    color: "#c9a35b",
+    featured: false,
+    tech: ["React", "TypeScript", "Vite"],
+    features: ["Tithi, Nakshatra, Yoga and Karana", "Muhurat and Choghadiya", "Festivals, Vrat and holidays", "Kundli birth charts"],
+    url: "https://tithi.hle.co.in/",
+    tags: ["panchang", "calendar", "astronomy"],
+  },
+  {
+    slug: "eport",
+    name: "eport",
+    tagline: "Connecting global trade. Simplifying international commerce.",
+    description:
+      "An independent platform for international trade information, export-import education, maritime intelligence and trade documentation.",
+    category: "platforms",
+    status: "beta",
+    color: "#4a93c4",
+    featured: false,
+    tech: ["TypeScript", "Vite"],
+    features: ["Every figure shown with its source", "No accounts, nothing uploaded", "Country profiles and trade indicators", "Independent of any government"],
+    url: "https://eport.live/",
+    tags: ["trade", "maritime", "reference"],
+  },
+  {
+    slug: "black",
+    name: "Dhurta Developer Browser",
+    tagline: "The developer and advanced privacy edition of Dhurta Browser.",
+    description:
+      "A developer browser with Tor and VPN routing, anti-fingerprinting and zero telemetry, plus CSS inspector overlays, isolated storage containers and an MCP server bridge.",
+    category: "developer",
+    status: "live",
+    color: "#c79a3b",
+    featured: false,
+    tech: ["Electron", "React", "TypeScript", "Vite"],
+    features: ["Tor and VPN routing", "Anti-fingerprinting", "CSS inspector and storage containers", "Zero telemetry"],
+    url: "https://apps.microsoft.com/detail/9N408TJZ6G49",
+    linkLabel: "Get it from Microsoft",
+    platforms: ["Windows"],
+    tags: ["browser", "privacy", "developer"],
+  },
+  {
+    slug: "sketch",
+    name: "Dhurta Sketch",
+    tagline: "In development.",
+    description:
+      "A Dhurta app that is still being built.",
+    category: "apps",
+    status: "coming-soon",
+    color: "#c06bd0",
+    featured: false,
+    tech: [],
+    features: [],
+    url: null,
+    tags: ["sketch"],
   },
   {
     slug: "books-cs",
