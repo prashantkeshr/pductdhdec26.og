@@ -4,6 +4,8 @@ import { useFestival } from "./Festive";
 
 const TILE = 360;
 
+const stops = (colours: string[]) => colours.map((c, i) => <stop key={i} offset={i / (colours.length - 1)} stopColor={c} />);
+
 /** Pine needles along a gently waving branch, gathered into one path per shade of green. */
 const PINE = (() => {
   const shades = ["", "", ""];
@@ -117,9 +119,14 @@ function Tile({ index }: { index: number }) {
   );
 }
 
-function Bow() {
+/** A satin bow. It brings its own colours, so it can sit on any box. */
+export function Bow() {
   return (
-    <svg viewBox="-80 -40 160 150" className="garland-bow" fill="none">
+    <svg aria-hidden="true" viewBox="-80 -40 160 150" className="garland-bow" fill="none">
+      <defs>
+        <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">{stops(["#6e0814", "#c4102c", "#870a1b"])}</linearGradient>
+        <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">{stops(["#fff0bd", "#d4a23a", "#f3d27a"])}</linearGradient>
+      </defs>
       <path d="M-6 8C-18 40-34 66-46 92l14-4 6 14C-16 74-4 46 4 12ZM6 8C12 44 26 70 44 88l-15 0-2 15C10 80 0 48-4 12Z" fill="url(#velvet)" stroke="url(#gilt)" strokeWidth="1.2" />
       <path d="M0 0C-24-34-72-36-70-8S-30 26 0 6ZM0 0C24-34 72-36 70-8S30 26 0 6Z" fill="url(#velvet)" stroke="url(#gilt)" strokeWidth="1.5" />
       <path d="M-6 0C-24-14-48-20-58-10M6 0C24-14 48-20 58-10" stroke="#4d0610" strokeOpacity="0.55" strokeWidth="4" strokeLinecap="round" />
@@ -128,13 +135,11 @@ function Bow() {
   );
 }
 
-const stops = (colours: string[]) => colours.map((c, i) => <stop key={i} offset={i / (colours.length - 1)} stopColor={c} />);
-
 /** A Christmas garland across the top of a box: red velvet, pine, beads, warm lights and ornaments. */
-export default function Garland({ small }: { small?: boolean }) {
+export default function Garland() {
   if (useFestival()?.id !== "christmas") return null;
   return (
-    <div aria-hidden="true" className={`garland ${small ? "garland-small" : ""}`}>
+    <div aria-hidden="true" className="garland">
       <svg width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">{stops(["#6e0814", "#c4102c", "#870a1b"])}</linearGradient>
@@ -152,7 +157,7 @@ export default function Garland({ small }: { small?: boolean }) {
       <div className="garland-row">
         {Array.from({ length: 8 }, (_, i) => <Tile key={i} index={i} />)}
       </div>
-      {!small && <Bow />}
+      <Bow />
     </div>
   );
 }
