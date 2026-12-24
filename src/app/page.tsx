@@ -3,6 +3,8 @@
 import { products } from "@/lib/products";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import HeroDevices from "@/components/HeroDevices";
+import { Greeting } from "@/components/Festive";
+import Garland from "@/components/Garland";
 import HeroEcosystem from "@/components/HeroEcosystem";
 import IconBelt from "@/components/IconBelt";
 import SearchSpotlight from "@/components/SearchSpotlight";
@@ -21,8 +23,10 @@ const apps = products.filter((p) => p.category !== "books");
 function Hero() {
   return (
     <section id="hero" tabIndex={-1} className="relative overflow-hidden border-b border-outline-variant bg-surface-low scroll-mt-16 focus:outline-none">
+      <Garland />
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-5 flex flex-col gap-6">
+          <Greeting />
           <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-high/80 backdrop-blur-md border border-outline-variant">
             <span className="w-2 h-2 rounded-full bg-tertiary" />
             <span className="font-mono text-mono-sm text-on-surface">DHURTA · {apps.length} PRODUCTS</span>
