@@ -595,3 +595,9 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
   border-radius: 4px 8px 8px 4px;
   box-shadow: 4px 0 0 -1px var(--color-surface-highest), 8px 1px 0 -2px var(--color-outline), 18px 30px 40px -18px rgb(2 6 23 / 0.6);
 }
+
+/* Scrolling cost. Each drawing gets its own layer, so it is painted once and then only moved; the
+   demos in large cards are not rendered, blinking carets included, while off screen. Both boxes keep
+   their size either way, so nothing shifts. */
+.rw-art svg { will-change: transform; }
+.bento-preview { content-visibility: auto; }
