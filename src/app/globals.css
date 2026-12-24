@@ -625,7 +625,67 @@ html:has(.has-dock) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bot
   .belt-card { animation: overlay-in 160ms ease-out; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .product-chip-art { transition: transform 160ms ease-out; }
-  .product-chip:is(:hover, :focus-visible) .product-chip-art { transform: translateY(-3px) scale(1.12); }
+/* All products: glass tiles over drifting colour. The glass is drawn with gradients, so twenty
+   tiles cost no backdrop blur. Off screen the whole block is skipped, drift included. */
+.launcher {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+  border: 1px solid color-mix(in srgb, var(--color-outline) 34%, transparent);
+  background: color-mix(in srgb, var(--color-surface-mid) 70%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 48px -28px rgb(2 6 23 / 0.6);
 }
+/* Fine dot grid, and a pool of light that follows the mouse. */
+.launcher::before, .launcher::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.launcher::before {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-outline) 45%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(80% 80% at 50% 50%, #000, transparent);
+}
+.launcher::after {
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--light-x, 50%) var(--light-y, 50%), color-mix(in srgb, var(--color-secondary) 18%, transparent), transparent 70%);
+}
+.launcher:hover::after { opacity: 1; }
+.launcher-aurora { position: absolute; inset: 0; pointer-events: none; }
+.launcher-aurora span { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; }
+.launcher-aurora span:nth-child(1) { left: -12%; top: -45%; background: radial-gradient(closest-side, rgb(0 245 212 / 0.22), transparent); }
+.launcher-aurora span:nth-child(2) { right: -12%; top: -20%; background: radial-gradient(closest-side, rgb(123 44 191 / 0.3), transparent); }
+.launcher-aurora span:nth-child(3) { left: 25%; bottom: -55%; background: radial-gradient(closest-side, rgb(37 99 235 / 0.28), transparent); }
+
+/* The tile: tinted by the product's colour, lit along its top edge. */
+.product-chip-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--glass-edge) 90%, transparent), transparent 46%),
+    radial-gradient(90% 75% at 50% 115%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 72%),
+    color-mix(in srgb, var(--color-surface-high) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -8px 14px -10px color-mix(in srgb, var(--accent) 80%, transparent),
+    0 12px 22px -14px color-mix(in srgb, var(--accent) 90%, rgb(2 6 23));
+}
+/* A streak of reflected light that crosses the tile on hover. */
+.product-chip-art::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.45) 50%, transparent 60%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launcher-aurora span { animation: launcher-drift 16s ease-in-out infinite alternate; }
+  .launcher-aurora span:nth-child(2) { animation-duration: 21s; animation-delay: -7s; }
+  .launcher-aurora span:nth-child(3) { animation-duration: 26s; animation-delay: -13s; }
+  .product-chip-art { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .product-chip:is(:hover, :focus-visible) .product-chip-art { transform: translateY(-5px) scale(1.12); }
+  .product-chip:is(:hover, :focus-visible) .product-chip-art::after { transform: translateX(110%); transition: transform 600ms ease-out; }
+}
+@keyframes launcher-drift { to { transform: translate3d(14%, 18%, 0) scale(1.2); } }
