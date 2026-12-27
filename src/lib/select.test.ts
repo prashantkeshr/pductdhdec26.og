@@ -58,14 +58,14 @@ describe("embedUrl", () => {
     expect(embedUrl(bySlug("search"))).toBe("https://search.dhurta.com/");
   });
 
-  it.each(["black", "browser", "sketch", "books-cs"])("frames nothing for %s", (slug) => {
+  it.each(["black", "browser", "books-cs"])("frames nothing for %s", (slug) => {
     expect(embedUrl(bySlug(slug))).toBeNull();
   });
 });
 
 describe("upcomingProducts", () => {
-  it("lists Dhurta Sketch", () => {
-    expect(upcomingProducts().map((p) => p.slug)).toEqual(["sketch"]);
+  it("has nothing waiting now that Sketch is live", () => {
+    expect(upcomingProducts()).toEqual([]);
   });
 
   it("returns only coming-soon products", () => {
@@ -75,8 +75,8 @@ describe("upcomingProducts", () => {
 });
 
 describe("product data", () => {
-  it("has 21 products besides the book", () => {
-    expect(products.filter((p) => p.category !== "books")).toHaveLength(21);
+  it("has 22 products besides the book", () => {
+    expect(products.filter((p) => p.category !== "books")).toHaveLength(22);
   });
 
   it.each([
@@ -85,13 +85,14 @@ describe("product data", () => {
     ["panchang", "apps", "beta", "https://tithi.hle.co.in/"],
     ["eport", "platforms", "beta", "https://eport.live/"],
     ["black", "developer", "live", "https://apps.microsoft.com/detail/9N408TJZ6G49"],
-    ["sketch", "apps", "coming-soon", null],
+    ["sketch", "apps", "live", "https://sketch.dhurta.com/"],
+    ["host", "apps", "beta", "https://host.dhurta.com/"],
   ])("lists %s as %s, %s", (slug, category, status, url) => {
     expect(bySlug(slug!)).toMatchObject({ category, status, url });
   });
 
-  it("claims no platform for Sketch and only Windows for the developer browser", () => {
-    expect(getPlatforms(bySlug("sketch"))).toEqual([]);
+  it("names the platforms of Host and only Windows for the developer browser", () => {
+    expect(getPlatforms(bySlug("host"))).toEqual(["Web", "Windows"]);
     expect(getPlatforms(bySlug("black"))).toEqual(["Windows"]);
   });
 

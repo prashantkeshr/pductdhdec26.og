@@ -13,10 +13,4 @@ export const GLYPHS: Record<string, string[]> = {
     "M5 18.5v-13A2.5 2.5 0 0 1 7.5 3H19v18H7.5a2.5 2.5 0 0 1 0-5H19",
     rect(9.5, 7, 5, 5, 1),
   ],
-  // Pencil over a freehand line: drawing.
-  sketch: [
-    "M15.5 3.5a2.1 2.1 0 0 1 3 3L9 16l-4 1 1-4Z",
-    "M13.5 5.5l3 3",
-    "M4 20.5c3-2 5 1 8 0s5-2.5 8-.5",
-  ],
 };

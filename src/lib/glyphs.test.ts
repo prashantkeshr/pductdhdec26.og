@@ -14,7 +14,7 @@ describe("product icons", () => {
   });
 
   it("keeps a glyph only for a product without a logo", () => {
-    expect(Object.keys(GLYPHS)).toEqual(["books-cs", "sketch"]);
+    expect(Object.keys(GLYPHS)).toEqual(["books-cs"]);
     for (const d of Object.values(GLYPHS).flat()) expect(d).toMatch(/^M/);
   });
 

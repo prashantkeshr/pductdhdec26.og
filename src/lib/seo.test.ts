@@ -14,7 +14,7 @@ describe("structured data", () => {
     expect(type("suite")).toMatchObject({ "@type": "SoftwareApplication", url: "https://suite.dhurta.org/", operatingSystem: "Web" });
     expect(type("black")).toMatchObject({ operatingSystem: "Windows" });
     expect(type("books-cs")).toMatchObject({ "@type": "Book" });
-    expect(type("sketch")).toMatchObject({ "@type": "CreativeWork" });
+    expect(productData({ ...find("movi"), status: "coming-soon" })["@graph"][0]).toMatchObject({ "@type": "CreativeWork" });
   });
 });
 

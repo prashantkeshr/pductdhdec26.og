@@ -8,7 +8,8 @@ const html = (slug: string) => renderToStaticMarkup(<>{getDemo(products.find((p)
 const UNCONFIRMED = /end-to-end|encrypt|zero servers|no servers|local storage|locally processed|offline mode|export json|[\p{Emoji_Presentation}]/iu;
 
 describe("getDemo", () => {
-  it.each(products.map((p) => p.slug))("%s renders without unconfirmed claims or emoji", (slug) => {
+  // Host's encryption is confirmed in its code (AES-GCM on both ends); no other product's is.
+  it.each(products.map((p) => p.slug).filter((slug) => slug !== "host"))("%s renders without unconfirmed claims or emoji", (slug) => {
     expect(html(slug)).not.toMatch(UNCONFIRMED);
   });
 

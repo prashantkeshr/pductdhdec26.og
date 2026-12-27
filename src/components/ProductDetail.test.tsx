@@ -25,13 +25,22 @@ describe("Dhurta workspace window", () => {
     for (const f of products.find((p) => p.slug === "search")!.features) expect(html).toContain(f);
   });
 
-  it("is on no other page", () => {
-    for (const p of products.filter((p) => p.slug !== "search")) expect(render(p.slug)).not.toContain("Dhurta workspace");
+  it("shows every Sketch and Host feature, with screens of each", () => {
+    for (const slug of ["sketch", "host"]) {
+      const html = render(slug);
+      expect(html).toContain("Dhurta workspace");
+      expect(html).toContain(`src="/screens/${slug}-desktop.webp"`);
+      expect(html).toContain(`src="/screens/${slug}-mobile.webp"`);
+      for (const f of products.find((p) => p.slug === slug)!.features) expect(html).toContain(f);
+    }
   });
 
-  it("offers the developer browser from the store and Sketch nowhere", () => {
+  it("is on no other page", () => {
+    for (const p of products.filter((p) => !["search", "sketch", "host"].includes(p.slug))) expect(render(p.slug)).not.toContain("Dhurta workspace");
+  });
+
+  it("offers the developer browser from the store", () => {
     expect(render("black")).toContain("Get it from Microsoft");
-    expect(render("sketch")).not.toContain("Open app");
   });
 });
 
@@ -43,8 +52,10 @@ describe("pages with their own layout", () => {
     expect(html).not.toContain("line-illustration");
   });
 
-  it("says Sketch is in development once", () => {
-    const html = render("sketch");
+  it("says an unreleased product is in development once, with nowhere to open it", () => {
+    const soon = { ...products.find((p) => p.slug === "movi")!, status: "coming-soon" as const, url: null, features: [] };
+    const html = renderToStaticMarkup(<ProductDetail product={soon} variant="page" />);
+    expect(html).not.toContain("Open app");
     expect(html.match(/in development/gi)).toHaveLength(1);
     expect(html).not.toMatch(/coming soon|being built/i);
   });

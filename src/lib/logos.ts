@@ -21,6 +21,8 @@ export const LOGOS: Record<string, string> = Object.fromEntries(
     panchang: "svg",
     eport: "svg",
     black: "png",
+    sketch: "png",
+    host: "png",
   }).map(([slug, ext]) => [slug, `/products/${slug}.${ext}`]),
 );
 

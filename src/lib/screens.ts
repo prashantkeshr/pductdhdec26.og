@@ -1,4 +1,4 @@
-/** Screenshots of the live public sites, taken 2026-12-24. Desktop is 1280x800, mobile 390x844. */
+/** Screenshots of the live public sites, taken 2026-12-24 (Sketch and Host 2026-12-27). Desktop is 1280x800, mobile 390x844. */
 const SHOTS: [slug: string, name: string][] = [
   ["eport", "eport"],
   ["suite", "Dhurta Suite"],
@@ -6,6 +6,8 @@ const SHOTS: [slug: string, name: string][] = [
   ["motorx", "Motorx"],
   ["veda", "Veda"],
   ["search", "Dhurta Search"],
+  ["sketch", "Dhurta Sketch"],
+  ["host", "Dhurta Host"],
 ];
 
 export const SCREENS = SHOTS.map(([slug, name]) => ({
